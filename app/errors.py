@@ -6,67 +6,112 @@
 
 #SECTION - Exception is base class for errors / built in class in python. 
 # Classes that inherit from it can be raised and caught with try/except.
-class InventoryError(Exception):
+class ClipServiceError(Exception):
     status_code = 400
 
     
-    # turns the error into a dict, so Flask can send it back as JSON
+    # turns the error into a dict
+    # so Flask can send it back as JSON
+    # key str "error"
+    # value "str version of the super message" 
     def to_dict(self):
-        pass
-
+        return {"error": str(self)}
 
 
 
 #SECTION - this class is mean for duplicate error (SKU that already exists)
-class DuplicateSKUError(InventoryError):
+class DuplicateSlugError(ClipServiceError):
     status_code = 409
 
-    def __init__(self, sku):
+    def __init__(self, slug):
         
         #* private variable
-        self.__sku = sku 
+        self.__slug = slug 
         
         # pass the message to Exception, which stores it in args / built in class in python. Its meant to saves the error message
         # stores the message inside the error object (in args).
-        super().__init__(f"sku already exists: {sku}")
+        super().__init__(f"slug already exists: {slug}")
 
-    # method anyone can call that allows u to see the private attibute sku 
+    # method anyone can call that allows u to see the private attibute slug 
     @property
-    def sku(self):
-        return self.__sku
+    def slug(self):
+        return self.__slug
 
 
 
 
-
-class ProductNotFoundError(InventoryError):
-    def __init__(self, product_id):
+class ShowNotFoundError(ClipServiceError):
+    
+    status_code = 404
+    
+    def __init__(self, slug):
         
         #* private variable
-        self.__product_id = product_id 
+        self.__slug = slug 
         
-        super().__init__(f"product_id not found: {product_id}")
+        super().__init__(f"show not found: {slug}")
         
     @property
-    def product_id(self):
-        return self.__product_id
+    def slug(self):
+        return self.__slug
 
 
 
 
-
-class InsufficientStockError(InventoryError):
-    def __init__(self, product_id, stock, delta):
-        pass
-
+class ClipNotFoundError(ClipServiceError):
+    
+    status_code = 404
+    
+    def __init__(self, clip_id):
+        self.__clip_id = clip_id
+        
+        super().__init__(f"clip not found: {clip_id}")
+        
+        
     @property
-    def product_id(self):
-        pass
+    def clip_id(self):
+        return self.__clip_id
+        
+        
 
-    @property
-    def stock(self):
-        pass
 
+class InvalidFileError(ClipServiceError):
+    
+    status_code = 400
+    
+    
+    def __init__(self, reason):
+        self.__reason = reason 
+        
+        super().__init__(f"invalid file error: {reason}")
+        
+        
     @property
-    def delta(self):
-        pass
+    def reason(self):
+        return self.__reason
+        
+        
+        
+class FileTooLargeError(ClipServiceError):
+    
+    status_code = 413
+    
+    
+    def __init__(self, size, limit):
+        self.__size = size 
+        self.__limit = limit
+        
+        #! this is added to the value for the hashmap in Clip Service Error 
+        super().__init__(f"file is too large: {size} bytes (limit {limit})") 
+        
+    
+    @property 
+    def size(self):
+        return self.__size
+    
+    @property 
+    def limit(self):
+        return self.__limit 
+        
+        
+    
