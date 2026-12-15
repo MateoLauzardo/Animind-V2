@@ -1,0 +1,231 @@
+import threading 
+from abc import ABC, abstractmethod
+
+from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError
+
+
+
+##SECTION - (ABSTARCT) FOR ALL THE SHOWS 
+class ShowRepository(ABC):
+        
+    @abstractmethod 
+    def create(self, slug, title, thumbnail_key=None):
+        pass
+    
+    @abstractmethod
+    def get(self, show_id):
+        pass
+    
+    @abstractmethod 
+    def get_by_slug(self, slug):
+        pass 
+    
+    @abstractmethod
+    def list(self, limit, offset):
+        pass 
+    
+
+
+##SECTION - (ABSTARCT) FOR ALL THE CLIPS
+class ClipRepository(ABC):
+    
+    @abstractmethod
+    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None):
+        pass 
+    
+    @abstractmethod
+    def get(self, clip_id):
+        pass 
+    
+    @abstractmethod
+    def list_by_show(self, show_id, limit, offset):
+        pass 
+    
+    @abstractmethod   
+    def increment_downloads(self, clip_id):
+        pass 
+    
+    @abstractmethod
+    def delete(self, clip_id):
+        pass 
+
+
+
+## SECTION - create, get, get_by_slug, list shows ALL in memory
+#NOTE - "Slug is for urls" basically the same as title but with "-" -> one-piece
+class InMemoryShowRepository(ShowRepository):
+    
+    def __init__(self):
+        self.__id_counter = 1 
+        self.__shows = {}
+    
+     
+    def create(self, slug, title, thumbnail_key=None):
+                
+        
+        
+            
+        # self.__shows = {
+        #     1: {"id": 1, "slug": "one-piece", "title": "One Piece", "thumbnail_key": None},
+        #     2: {"id": 2, "slug": "jjk", "title": "Jujutsu Kaisen", "thumbnail_key": "thumbs/jjk.jpg"},
+        # }
+            
+        
+
+        
+        for show in self.__shows.values():
+        
+            if show["slug"] == slug:
+                raise DuplicateSlugError(slug)
+        
+    
+        # show is not created create ANOTHER dict inside dict to store it 
+        self.__shows[self.__id_counter] = {
+            "id": self.__id_counter,
+            "slug": slug,
+            "title": title,
+            "thumbnail_key": thumbnail_key
+        }
+            
+        new_id = self.__id_counter 
+            
+        self.__id_counter += 1
+        
+        
+        return dict(self.__shows[new_id])
+            
+    
+    def get(self, show_id):
+        
+        if show_id not in self.__shows:
+            raise ShowNotFoundError(show_id)
+        else:
+            return dict(self.__shows[show_id])
+            
+
+    def get_by_slug(self, slug):
+        
+        for show in self.__shows.values():
+            if show["slug"] == slug:
+                return dict(show)
+        
+        raise ShowNotFoundError(slug)
+        
+        
+    # this methods takes a limit and offset and starting from offset all the way to limit shows ranges of shows added 
+    def list(self, limit, offset):
+        
+        sectioned_list = []
+        
+        # this sorts and returns keys 
+        ids = sorted(self.__shows)
+        
+        for show_id in ids[offset: limit+offset]:
+            sectioned_list.append(dict(self.__shows[show_id ]))
+            
+        return sectioned_list 
+            
+        
+        
+## SECTION - create, get, list_by_show, increment_downloads, delete from shows ALL in memory      
+class InMemoryClipRepository(ClipRepository):
+    def __init__(self):
+        self.__clip_dict = {}
+        self.__id_counter = 1 
+        self.__thread_lock = threading.Lock()
+
+
+
+        
+    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None):
+            
+        #     1: {
+        #     "id": 1,
+        #     "show_id": 1,
+        #     "title": "Gear 5 reveal",
+        #     "file_key": "clips/a1.mp4",
+        #     "size_bytes": 4500000,
+        #     "duration_seconds": 42,
+        #     "download_count": 0,
+        # },
+        
+        
+        self.__clip_dict[self.__id_counter] = {
+            "id": self.__id_counter, 
+            "show_id": show_id,
+            "title": title,
+            "file_key": file_key,
+            "size_bytes": size_bytes,
+            "duration_seconds": duration_seconds,
+            "download_count": 0
+        }
+        
+        current_id = self.__id_counter
+        self.__id_counter += 1
+        
+        return dict(self.__clip_dict[current_id])
+
+
+    
+    def get(self, clip_id):
+        if clip_id not in self.__clip_dict: 
+            raise ClipNotFoundError(clip_id)
+        else:
+            return dict(self.__clip_dict[clip_id])
+          
+    
+    
+    def list_by_show(self, show_id, limit, offset):
+        
+        # a list that holds a dict OF everything that shares show_id 
+        list_shows = []
+       
+        for show_with_id in self.__clip_dict.values(): 
+            if show_id == show_with_id["show_id"]:
+                list_shows.append(dict(show_with_id))
+            
+            
+        # sorted dict by sorting by ID 
+        list_shows_sorted = sorted(list_shows, key=lambda clip: clip["id"])
+            
+       
+        return list_shows_sorted[offset : offset + limit]
+
+            
+        
+#NOTE - Thread info in here    
+    def increment_downloads(self, clip_id):
+        
+        #NOTE - programs get multiple request. You can have 7 threads running at once 
+        # what is does is that lets say two instances are trying to update count at 
+        # same time. This makes it so have to wait for one to finish than nxt one can go.
+        with self.__thread_lock:
+
+            
+            if clip_id not in self.__clip_dict:
+                raise ClipNotFoundError(clip_id)
+            
+            download_current_count = self.__clip_dict[clip_id]["download_count"]
+            
+            download_current_count += 1 
+            
+            # update count 
+            self.__clip_dict[clip_id]["download_count"] = download_current_count
+            
+            return self.__clip_dict[clip_id]["download_count"]
+        
+        
+    
+    def delete(self, clip_id):
+        
+        if clip_id not in self.__clip_dict:
+            raise ClipNotFoundError(clip_id)
+        
+        return self.__clip_dict.pop(clip_id)
+        
+
+        
+
+        
+    
+    

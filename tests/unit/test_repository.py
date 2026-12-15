@@ -1,0 +1,252 @@
+
+import threading
+
+import pytest
+
+from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError
+from app.repository import InMemoryClipRepository, InMemoryShowRepository
+
+
+
+#! SHOW TEST 
+
+##SECTION - It is checking if you create shows if the ids are in order 
+def test_create_show_give_ids_in_order():
+    shows = InMemoryShowRepository()
+    
+    first = shows.create("one-piece", "One Piece")
+    second = shows.create("jjk", "Jujutsu Kaisen")
+    
+    ## NOTE -> "assert" checks if something is true, if not test failes 
+    # so its checking if the first id is 1 and if check passess test continues 
+    assert first["id"] == 1 
+    assert second["id"] == 2 
+    
+
+##SECTION -  It checks that creating the same slug twice raises an error 
+def test_duplicate_slug_raises():
+    
+    # 1.) we create instance
+    shows = InMemoryShowRepository()
+    
+    # 2.) we create show 
+    shows.create("jjk", "Jujutsu Kaisen")
+    
+    # 3.) we are checking if creating same show again raises the error
+    # it must! 
+    with pytest.raises(DuplicateSlugError):
+        shows.create("jjk", "Duplicate")
+        
+        
+##SECTION - testing the "get" method in class InMemoryShowRepository 
+def test_get_show_by_id():
+
+    shows = InMemoryShowRepository() 
+    
+    first = shows.create("one-piece", "One Piece")
+    
+    assert shows.get(1) == first 
+             
+    
+##SECTION - testing if the custom error "ShowNotFoundError" works if you try to get an ID that isnt there 
+def test_get_missing_show_raises():
+    
+    # 1.) we create instance
+    shows = InMemoryShowRepository()
+        
+    # 2.) we create show 
+    shows.create("jjk", "Jujutsu Kaisen")
+        
+    # 3.) we are checking if show not found error works, we are getting id = 2
+    # but that shouldnt be there 
+    with pytest.raises(ShowNotFoundError):
+        shows.get(2)
+    
+
+##SECTION - testing the get_by_slug for show     
+def test_get_show_by_slug():
+    
+    shows = InMemoryShowRepository()
+        
+    # 2.) we create show 
+    first = shows.create("jjk", "Jujutsu Kaisen")
+    
+    assert shows.get_by_slug("jjk") == first
+
+
+##SECTION - testing if show not found error works
+def test_get_missing_slug_raises():
+    shows = InMemoryShowRepository()
+    shows.create("jjk", "Jujutsu Kaisen")
+
+    with pytest.raises(ShowNotFoundError):
+        shows.get_by_slug("naruto")
+        
+    
+##SECTIOM - testing if "list" method works in InMemoryShowRepository
+def test_list_shows_paginates():
+    shows = InMemoryShowRepository()
+    shows.create("one-piece", "One Piece")
+    shows.create("jjk", "Jujutsu Kaisen")
+    shows.create("naruto", "Naruto")
+
+    page = shows.list(limit=2, offset=1)
+
+    slugs = []
+    for show in page:
+        slugs.append(show["slug"])
+
+    assert slugs == ["jjk", "naruto"]
+
+
+
+
+#! CLIP TEST 
+
+##SECTION - new clips start with 0 downloads
+def test_create_clip_starts_with_zero_downloads():
+    clips = InMemoryClipRepository()
+
+    clip = clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    assert clip["id"] == 1
+    assert clip["download_count"] == 0
+
+
+##SECTION - testing the "get" method for clips
+def test_get_clip_by_id():
+    clips = InMemoryClipRepository()
+    first = clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    assert clips.get(1) == first
+
+
+##SECTION - getting a clip that isn't there raises ClipNotFoundError
+def test_get_missing_clip_raises():
+    clips = InMemoryClipRepository()
+
+    with pytest.raises(ClipNotFoundError):
+        clips.get(99)
+
+
+##SECTION - list_by_show only returns clips for that show
+def test_list_by_show_only_returns_that_show():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+    clips.create(2, "Domain expansion", "clips/b2.mp4", 3200000, 30)
+    clips.create(1, "Luffy vs Kaido", "clips/c3.mp4", 8000000, 95)
+
+    page = clips.list_by_show(1, limit=10, offset=0)
+
+    titles = []
+    for clip in page:
+        titles.append(clip["title"])
+
+    assert titles == ["Gear 5 reveal", "Luffy vs Kaido"]
+
+
+##SECTION - list_by_show respects limit and offset
+def test_list_by_show_paginates():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Clip A", "clips/a.mp4", 100, 1)
+    clips.create(1, "Clip B", "clips/b.mp4", 100, 1)
+    clips.create(1, "Clip C", "clips/c.mp4", 100, 1)
+
+    page = clips.list_by_show(1, limit=1, offset=1)
+
+    assert len(page) == 1
+    assert page[0]["title"] == "Clip B"
+
+
+##SECTION - a show with no clips returns an empty list, not an error
+def test_list_by_show_empty_returns_empty_list():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    assert clips.list_by_show(99, limit=10, offset=0) == []
+
+
+##SECTION - increment_downloads adds 1 each time
+def test_increment_downloads_adds_one():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    assert clips.increment_downloads(1) == 1
+    assert clips.increment_downloads(1) == 2
+    assert clips.get(1)["download_count"] == 2
+
+
+##SECTION - increment_downloads on a missing clip raises
+def test_increment_missing_clip_raises():
+    clips = InMemoryClipRepository()
+
+    with pytest.raises(ClipNotFoundError):
+        clips.increment_downloads(99)
+
+
+##SECTION - 50 threads downloading at once = exactly 50 (the lock works)
+def test_increment_downloads_is_thread_safe():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    def download():
+        clips.increment_downloads(1)
+
+    threads = []
+    for _ in range(50):
+        threads.append(threading.Thread(target=download))
+
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    assert clips.get(1)["download_count"] == 50
+
+
+##SECTION - delete returns the clip, then it's gone
+def test_delete_returns_clip_and_removes_it():
+    clips = InMemoryClipRepository()
+    created = clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    deleted = clips.delete(1)
+
+    assert deleted == created
+    with pytest.raises(ClipNotFoundError):
+        clips.get(1)
+
+
+##SECTION - deleting a clip that isn't there raises
+def test_delete_missing_clip_raises():
+    clips = InMemoryClipRepository()
+
+    with pytest.raises(ClipNotFoundError):
+        clips.delete(99)
+
+
+##SECTION - IDs are never reused after a delete
+def test_ids_not_reused_after_delete():
+    clips = InMemoryClipRepository()
+    clips.create(1, "Clip A", "clips/a.mp4", 100, 1)
+    clips.create(1, "Clip B", "clips/b.mp4", 100, 1)
+
+    clips.delete(2)
+    third = clips.create(1, "Clip C", "clips/c.mp4", 100, 1)
+
+    assert third["id"] == 3
+
+
+##SECTION - changing a returned dict does NOT change what's stored
+def test_returned_dicts_are_copies():
+    shows = InMemoryShowRepository()
+    clips = InMemoryClipRepository()
+    shows.create("jjk", "Jujutsu Kaisen")
+    clips.create(1, "Gear 5 reveal", "clips/a1.mp4", 4500000, 42)
+
+    show_copy = shows.get(1)
+    show_copy["title"] = "Changed"
+    clip_copy = clips.get(1)
+    clip_copy["download_count"] = 999
+
+    assert shows.get(1)["title"] == "Jujutsu Kaisen"
+    assert clips.get(1)["download_count"] == 0

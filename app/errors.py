@@ -3,7 +3,6 @@
 
 
 
-
 #SECTION - Exception is base class for errors / built in class in python. 
 # Classes that inherit from it can be raised and caught with try/except.
 class ClipServiceError(Exception):
@@ -89,6 +88,7 @@ class InvalidFileError(ClipServiceError):
     @property
     def reason(self):
         return self.__reason
+        
         
         
         
