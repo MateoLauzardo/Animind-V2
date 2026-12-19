@@ -79,7 +79,7 @@ class InvalidFileError(ClipServiceError):
     status_code = 400
     
     
-    def __init__(self, reason):
+    def __init__(self, reason:str):
         self.__reason = reason 
         
         super().__init__(f"invalid file error: {reason}")
@@ -97,7 +97,7 @@ class FileTooLargeError(ClipServiceError):
     status_code = 413
     
     
-    def __init__(self, size, limit):
+    def __init__(self, size:int, limit:int):
         self.__size = size 
         self.__limit = limit
         
@@ -115,3 +115,33 @@ class FileTooLargeError(ClipServiceError):
         
         
     
+    
+class StoredFileNotFoundError(ClipServiceError):
+    
+    status_code = 404 
+    
+    def __init__(self, key):
+        self.__key = key 
+        
+        super().__init__(f"file not found: {self.__key}")
+        
+    @property
+    def key(self):
+        return  self.__key
+            
+         
+         
+        
+class InvalidSlugError(ClipServiceError):
+    
+    status_code = 400 
+    
+    def __init__(self, slug):
+        self.__slug = slug 
+        
+        super().__init__(f"invalid slug: {self.__slug}")
+        
+        
+    @property
+    def slug(self):
+        return self.__slug

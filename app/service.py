@@ -1,0 +1,52 @@
+
+
+from app.validation import validate_slug
+from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError
+import uuid
+from app.validation import validate_slug, validate_video, validate_size
+
+MAX_CLIP_BYTES = 100 * 1024 * 1024
+
+
+
+
+class ClipService():
+
+    
+    #!SECTION - important, passing in multiple instances / objects 
+    def __init__(self, shows, clips, storage):
+        self.shows = shows  # InMemoryShowRepository object 
+        self.clips = clips 
+        self.storage = storage  # a InMemoryFileStorage object / in storage.py
+        
+    
+    #!SECTION - important, runs function, if function returns it STOPS and raises NOT creating show. 
+    def create_show(self, slug, title):
+        
+        validate_slug(slug)
+        
+        # create show 
+        return self.shows.create(slug, title)
+        
+    
+    #!SECTION - important, upload one video clip to one show
+    # order matters: find show -> validate -> save the file -> save the clip row
+    # validate BEFORE saving so a bad upload leaves nothing behind in storage
+    # the file_key links the two: the clip row remembers it, storage uses it to find the video
+    def upload_clip(self, show_slug, title, filename, data):
+        
+        # 1.) find the show (raises ShowNotFoundError if missing)
+        show = self.shows.get_by_slug(show_slug)
+        
+        # 2.) check it's a real .mp4 and not too big
+        validate_video(filename, data)
+        validate_size(data, MAX_CLIP_BYTES)
+        
+        # 3.) unique key: show slug + random id
+        file_key = f"{show['slug']}/{uuid.uuid4().hex}.mp4"
+        
+        # 4.) save the bytes
+        self.storage.save(file_key, data)
+        
+        # 5.) save the clip row, pointing at the stored file
+        return self.clips.create(show["id"], title, file_key, len(data))

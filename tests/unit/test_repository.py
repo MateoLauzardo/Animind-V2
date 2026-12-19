@@ -1,11 +1,10 @@
-
 import threading
 
 import pytest
 
-from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError
+from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError, InvalidSlugError, InvalidFileError, FileTooLargeError
 from app.repository import InMemoryClipRepository, InMemoryShowRepository
-
+from app.validation import validate_slug, validate_video, validate_size
 
 
 #! SHOW TEST 
@@ -250,3 +249,129 @@ def test_returned_dicts_are_copies():
 
     assert shows.get(1)["title"] == "Jujutsu Kaisen"
     assert clips.get(1)["download_count"] == 0
+    
+    
+    
+#! VALIDATION TEST 1-3
+
+
+#! SLUG TEST 1.)
+##SECTION - good slugs should pass without raising anything
+def test_valid_slugs_pass():
+
+    good_slugs = ["naruto", "one-piece-2", "a", "123"]
+
+    # if validate_slug raises, the test fails by itself
+    for slug in good_slugs:
+        validate_slug(slug)
+
+
+##SECTION - capital letters are not allowed
+def test_slug_with_capital_raises():
+
+    with pytest.raises(InvalidSlugError):
+        validate_slug("Naruto")
+
+
+##SECTION - spaces are not allowed
+def test_slug_with_space_raises():
+
+    with pytest.raises(InvalidSlugError):
+        validate_slug("naruto shippuden")
+
+
+##SECTION - symbols are not allowed (only letters, digits and hyphens)
+def test_slug_with_symbol_raises():
+
+    bad_slugs = ["naruto!", "one_piece", "jjk/2"]
+
+    for slug in bad_slugs:
+        with pytest.raises(InvalidSlugError):
+            validate_slug(slug)
+
+
+##SECTION - empty string raises
+def test_empty_slug_raises():
+
+    with pytest.raises(InvalidSlugError):
+        validate_slug("")
+
+
+##SECTION - None raises
+def test_none_slug_raises():
+
+    with pytest.raises(InvalidSlugError):
+        validate_slug(None)
+
+
+##SECTION - things that aren't strings raise our error, not a TypeError
+def test_non_string_slug_raises():
+
+    not_strings = [5, 3.5, ["a"]]
+
+    for slug in not_strings:
+        with pytest.raises(InvalidSlugError):
+            validate_slug(slug)
+
+
+
+#! VIDEO TEST 2.)
+##SECTION - .mp4 files with data pass
+def test_mp4_passes():
+
+    validate_video("clip.mp4", b"data")
+
+
+##SECTION - the extension check ignores capitals
+def test_mp4_uppercase_passes():
+
+    validate_video("clip.MP4", b"data")
+    validate_video("Clip.Mp4", b"data")
+
+
+##SECTION - other file types raise
+def test_non_mp4_raises():
+
+    bad_files = ["clip.mov", "clip.avi", "clip", "clip.mp4.exe"]
+
+    for filename in bad_files:
+        with pytest.raises(InvalidFileError):
+            validate_video(filename, b"data")
+
+
+##SECTION - a .mp4 with no data raises
+def test_empty_video_data_raises():
+
+    with pytest.raises(InvalidFileError):
+        validate_video("clip.mp4", b"")
+
+
+
+#! SIZE TEST 3.)
+##SECTION - smaller than the limit passes
+def test_size_below_limit_passes():
+
+    validate_size(b"x" * 9, 10)
+
+
+##SECTION - exactly the limit still passes
+def test_size_exactly_at_limit_passes():
+
+    validate_size(b"x" * 10, 10)
+
+
+##SECTION - one byte over the limit raises
+def test_size_one_byte_over_raises():
+
+    with pytest.raises(FileTooLargeError):
+        validate_size(b"x" * 11, 10)
+
+
+##SECTION - the error remembers the size and the limit
+def test_too_large_error_has_size_and_limit():
+
+    with pytest.raises(FileTooLargeError) as error:
+        validate_size(b"x" * 11, 10)
+
+    assert error.value.size == 11
+    assert error.value.limit == 10

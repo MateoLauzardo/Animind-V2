@@ -4,6 +4,8 @@ from abc import ABC, abstractmethod
 from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError
 
 
+#Repository: the data about things, like titles, sizes and download counts. In the real app it lives in the database (Postgres). The in-memory version is the fake used for tests.
+
 
 ##SECTION - (ABSTARCT) FOR ALL THE SHOWS 
 class ShowRepository(ABC):
@@ -60,7 +62,7 @@ class InMemoryShowRepository(ShowRepository):
         self.__shows = {}
     
      
-    def create(self, slug, title, thumbnail_key=None):
+    def create(self, slug:str, title:str, thumbnail_key=None):
                 
         
         
