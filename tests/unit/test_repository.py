@@ -2,9 +2,9 @@ import threading
 
 import pytest
 
-from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError, InvalidSlugError, InvalidFileError, FileTooLargeError
 from app.repository import InMemoryClipRepository, InMemoryShowRepository
-from app.validation import validate_slug, validate_video, validate_size
+from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError, InvalidSlugError, InvalidFileError, FileTooLargeError, InvalidPaginationError
+from app.validation import validate_slug, validate_video, validate_size, validate_pagination
 
 
 #! SHOW TEST 
@@ -375,3 +375,48 @@ def test_too_large_error_has_size_and_limit():
 
     assert error.value.size == 11
     assert error.value.limit == 10
+    
+    
+
+#! PAGINATION TEST 4.)
+
+##SECTION - normal limit and offset pass
+def test_valid_pagination_passes():
+
+    validate_pagination(10, 0)
+    validate_pagination(1, 5)
+    validate_pagination(100, 0)
+
+
+##SECTION - limit of 0 or less raises
+def test_pagination_limit_too_small_raises():
+
+    bad_limits = [0, -1]
+
+    for limit in bad_limits:
+        with pytest.raises(InvalidPaginationError):
+            validate_pagination(limit, 0)
+
+
+##SECTION - limit over the max (100) raises
+def test_pagination_limit_too_big_raises():
+
+    with pytest.raises(InvalidPaginationError):
+        validate_pagination(101, 0)
+
+
+##SECTION - negative offset raises
+def test_pagination_negative_offset_raises():
+
+    with pytest.raises(InvalidPaginationError):
+        validate_pagination(10, -1)
+
+
+##SECTION - things that aren't whole numbers raise our error, not a TypeError
+def test_pagination_non_int_raises():
+
+    with pytest.raises(InvalidPaginationError):
+        validate_pagination("10", 0)
+
+    with pytest.raises(InvalidPaginationError):
+        validate_pagination(10, None)

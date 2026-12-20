@@ -64,16 +64,11 @@ class InMemoryShowRepository(ShowRepository):
      
     def create(self, slug:str, title:str, thumbnail_key=None):
                 
-        
-        
-            
+         
         # self.__shows = {
         #     1: {"id": 1, "slug": "one-piece", "title": "One Piece", "thumbnail_key": None},
         #     2: {"id": 2, "slug": "jjk", "title": "Jujutsu Kaisen", "thumbnail_key": "thumbs/jjk.jpg"},
         # }
-            
-        
-
         
         for show in self.__shows.values():
         

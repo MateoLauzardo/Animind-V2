@@ -3,7 +3,7 @@
 from app.validation import validate_slug
 from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError
 import uuid
-from app.validation import validate_slug, validate_video, validate_size
+from app.validation import validate_slug, validate_video, validate_size, validate_pagination
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 
@@ -50,3 +50,17 @@ class ClipService():
         
         # 5.) save the clip row, pointing at the stored file
         return self.clips.create(show["id"], title, file_key, len(data))
+    
+    
+    
+    
+    def list_shows(self, limit, offset):
+        
+        validate_pagination(limit, offset)
+        
+        return self.shows.list(limit, offset)
+    
+
+
+        
+    

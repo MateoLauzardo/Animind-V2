@@ -1,5 +1,5 @@
 import re 
-from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError
+from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError, InvalidPaginationError
 
 
 # slug = a short url friendly version of name written in lowercase with hyphens instead of spaces. This slug will be used in URL later 
@@ -35,3 +35,17 @@ def validate_size(data, limit):
     
     if len(data) > limit:
         raise FileTooLargeError(len(data), limit)
+    
+    
+
+MAX_PAGE_SIZE = 100
+def validate_pagination(limit, offset):
+
+    if not isinstance(limit, int) or not isinstance(offset, int):
+        raise InvalidPaginationError("limit and offset must be whole numbers")
+
+    if limit < 1 or limit > MAX_PAGE_SIZE:
+        raise InvalidPaginationError(f"limit must be between 1 and {MAX_PAGE_SIZE}")
+
+    if offset < 0:
+        raise InvalidPaginationError("offset cannot be negative")

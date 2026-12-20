@@ -145,3 +145,17 @@ class InvalidSlugError(ClipServiceError):
     @property
     def slug(self):
         return self.__slug
+    
+    
+    
+class InvalidPaginationError(ClipServiceError):
+
+    status_code = 400
+
+    def __init__(self, reason):
+        self.__reason = reason
+        super().__init__(f"invalid pagination: {reason}")
+
+    @property
+    def reason(self):
+        return self.__reason

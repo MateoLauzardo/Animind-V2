@@ -6,6 +6,8 @@ from app.errors import (
     InvalidFileError,
     InvalidSlugError,
     ShowNotFoundError,
+    InvalidPaginationError
+
 )
 from app.repository import InMemoryClipRepository, InMemoryShowRepository
 from app.service import ClipService
@@ -128,3 +130,55 @@ def test_upload_clip_same_filename_gets_different_keys():
     assert first["file_key"] != second["file_key"]
     assert storage.read(first["file_key"]) == b"first"
     assert storage.read(second["file_key"]) == b"second"
+
+
+
+#! LIST SHOWS TEST
+
+##SECTION - list_shows returns the shows we created
+def test_list_shows_returns_shows():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    service.create_show("jjk", "Jujutsu Kaisen")
+
+    shows = service.list_shows(10, 0)
+
+    slugs = []
+    for show in shows:
+        slugs.append(show["slug"])
+
+    assert slugs == ["naruto", "jjk"]
+
+
+##SECTION - no shows gives an empty list, not an error
+def test_list_shows_empty_returns_empty_list():
+    service, storage = make_service()
+
+    assert service.list_shows(10, 0) == []
+
+
+##SECTION - limit and offset are respected
+def test_list_shows_paginates():
+    service, storage = make_service()
+    service.create_show("one-piece", "One Piece")
+    service.create_show("jjk", "Jujutsu Kaisen")
+    service.create_show("naruto", "Naruto")
+
+    shows = service.list_shows(2, 1)
+
+    slugs = []
+    for show in shows:
+        slugs.append(show["slug"])
+
+    assert slugs == ["jjk", "naruto"]
+
+
+##SECTION - a bad limit or offset raises
+def test_list_shows_bad_pagination_raises():
+    service, storage = make_service()
+
+    with pytest.raises(InvalidPaginationError):
+        service.list_shows(0, 0)
+
+    with pytest.raises(InvalidPaginationError):
+        service.list_shows(10, -1)
