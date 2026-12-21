@@ -1,14 +1,16 @@
 import pytest
 
 from app.errors import (
+    ClipNotFoundError,
     DuplicateSlugError,
     FileTooLargeError,
     InvalidFileError,
+    InvalidPaginationError,
     InvalidSlugError,
     ShowNotFoundError,
-    InvalidPaginationError
-
+    StoredFileNotFoundError,
 )
+
 from app.repository import InMemoryClipRepository, InMemoryShowRepository
 from app.service import ClipService
 from app.storage import InMemoryFileStorage
@@ -182,3 +184,166 @@ def test_list_shows_bad_pagination_raises():
 
     with pytest.raises(InvalidPaginationError):
         service.list_shows(10, -1)
+        
+    
+
+#! LIST CLIPS TEST
+
+##SECTION - list_clips returns the clips we uploaded to that show
+def test_list_clips_returns_clips():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    service.upload_clip("naruto", "Rasengan", "a.mp4", b"video")
+    service.upload_clip("naruto", "Chidori", "b.mp4", b"video")
+
+    clips = service.list_clips("naruto", 10, 0)
+
+    titles = []
+    for clip in clips:
+        titles.append(clip["title"])
+
+    assert titles == ["Rasengan", "Chidori"]
+
+
+##SECTION - only that show's clips come back, not other shows'
+def test_list_clips_only_returns_that_show():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    service.create_show("jjk", "Jujutsu Kaisen")
+    service.upload_clip("naruto", "Rasengan", "a.mp4", b"video")
+    service.upload_clip("jjk", "Domain expansion", "b.mp4", b"video")
+
+    clips = service.list_clips("naruto", 10, 0)
+
+    assert len(clips) == 1
+    assert clips[0]["title"] == "Rasengan"
+
+
+##SECTION - a show with no clips gives an empty list, not an error
+def test_list_clips_empty_returns_empty_list():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+
+    assert service.list_clips("naruto", 10, 0) == []
+
+
+##SECTION - a show that doesn't exist raises
+def test_list_clips_missing_show_raises():
+    service, storage = make_service()
+
+    with pytest.raises(ShowNotFoundError):
+        service.list_clips("missing", 10, 0)
+
+
+##SECTION - limit and offset are respected
+def test_list_clips_paginates():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    service.upload_clip("naruto", "Clip A", "a.mp4", b"video")
+    service.upload_clip("naruto", "Clip B", "b.mp4", b"video")
+    service.upload_clip("naruto", "Clip C", "c.mp4", b"video")
+
+    clips = service.list_clips("naruto", 1, 1)
+
+    assert len(clips) == 1
+    assert clips[0]["title"] == "Clip B"
+
+
+##SECTION - a bad limit or offset raises
+def test_list_clips_bad_pagination_raises():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+
+    with pytest.raises(InvalidPaginationError):
+        service.list_clips("naruto", 0, 0)
+
+    with pytest.raises(InvalidPaginationError):
+        service.list_clips("naruto", 10, -1)
+        
+    
+    
+#! DOWNLOAD CLIP TEST
+
+##NOTE - add ClipNotFoundError to the errors import at the top of test_service.py
+
+
+##SECTION - download returns the clip and the exact bytes we uploaded
+def test_download_clip_returns_clip_and_bytes():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+
+    clip, data = service.download_clip(uploaded["id"])
+
+    assert clip["title"] == "Rasengan"
+    assert data == b"video-bytes"
+
+
+##SECTION - every download adds 1 to the count
+def test_download_clip_increments_count():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+
+    service.download_clip(uploaded["id"])
+    service.download_clip(uploaded["id"])
+
+    assert service.clips.get(uploaded["id"])["download_count"] == 2
+
+
+##SECTION - a clip that doesn't exist raises
+def test_download_missing_clip_raises():
+    service, storage = make_service()
+
+    with pytest.raises(ClipNotFoundError):
+        service.download_clip(99)
+
+
+##SECTION - if the file is gone from storage, it raises and the count does NOT go up
+def test_download_missing_file_does_not_count():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    storage.delete(uploaded["file_key"])
+
+    with pytest.raises(StoredFileNotFoundError):
+        service.download_clip(uploaded["id"])
+
+    assert service.clips.get(uploaded["id"])["download_count"] == 0
+
+
+
+#! DELETE CLIP TEST
+
+##SECTION - delete removes the clip row AND the file
+def test_delete_clip_removes_clip_and_file():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+
+    deleted = service.delete_clip(uploaded["id"])
+
+    assert deleted["id"] == uploaded["id"]
+    assert storage.exists(uploaded["file_key"]) == False
+    with pytest.raises(ClipNotFoundError):
+        service.clips.get(uploaded["id"])
+
+
+##SECTION - deleting a clip that doesn't exist raises
+def test_delete_missing_clip_raises():
+    service, storage = make_service()
+
+    with pytest.raises(ClipNotFoundError):
+        service.delete_clip(99)
+
+
+##SECTION - deleting twice: the second one raises
+def test_delete_clip_twice_raises():
+    service, storage = make_service()
+    service.create_show("naruto", "Naruto")
+    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+
+    service.delete_clip(uploaded["id"])
+
+    with pytest.raises(ClipNotFoundError):
+        service.delete_clip(uploaded["id"])

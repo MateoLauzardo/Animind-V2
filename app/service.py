@@ -15,8 +15,8 @@ class ClipService():
     
     #!SECTION - important, passing in multiple instances / objects 
     def __init__(self, shows, clips, storage):
-        self.shows = shows  # InMemoryShowRepository object 
-        self.clips = clips 
+        self.shows = shows  # InMemoryShowRepository object in repo.py 
+        self.clips = clips # InMemoryClipRepository object 
         self.storage = storage  # a InMemoryFileStorage object / in storage.py
         
     
@@ -53,7 +53,6 @@ class ClipService():
     
     
     
-    
     def list_shows(self, limit, offset):
         
         validate_pagination(limit, offset)
@@ -62,5 +61,39 @@ class ClipService():
     
 
 
+    def list_clips(self, slug, limit, offset):
+
+        validate_pagination(limit, offset)
+
+        show = self.shows.get_by_slug(slug)
+
+        return self.clips.list_by_show(show["id"], limit, offset)
         
     
+    
+    ##SECTION - get a clip's video bytes and add 1 to its download count
+    # read the file FIRST, so a missing file doesn't count as a download
+    def download_clip(self, clip_id):
+
+        clip = self.clips.get(clip_id)
+
+        data = self.storage.read(clip["file_key"])
+
+        self.clips.increment_downloads(clip_id)
+
+        return clip, data
+
+
+
+    ##SECTION - delete a clip row and its video file
+    def delete_clip(self, clip_id):
+
+        deleted = self.clips.delete(clip_id)
+
+        if self.storage.exists(deleted["file_key"]):
+            self.storage.delete(deleted["file_key"])
+
+        return deleted
+    
+
+     

@@ -420,3 +420,6 @@ def test_pagination_non_int_raises():
 
     with pytest.raises(InvalidPaginationError):
         validate_pagination(10, None)
+        
+        
+        
