@@ -1,5 +1,7 @@
 
 import os 
+import boto3
+
 
 # function goal is to return the database address (the URL) that the repositories use 
 # to connect to Postgres
@@ -16,4 +18,37 @@ def get_database_url():
     if not db_url: 
         raise RuntimeError("DATABASE_URL environment variable is not set.")
     
-    return db_url        
+    return db_url   
+
+
+
+# reads the four s3 settings from env varaible and returns them in one dict 
+def get_s3_settings():
+    
+    
+    
+    s3_settings = {} 
+    
+    bucket = os.getenv("S3_BUCKET")
+    endpoint_url = os.getenv("S3_ENDPOINT_URL")
+    access_key = os.getenv("S3_ACCESS_KEY")
+    secret_key = os.getenv("S3_SECRET_KEY")
+    
+    
+    if not bucket:
+        raise RuntimeError("S3_BUCKET environment variable is not set.")
+    if not endpoint_url:
+        raise RuntimeError("S3_ENDPOINT_URL environment variable is not set.")
+    
+    
+    s3_settings = {
+                    "bucket": bucket, 
+                   "endpoint_url": endpoint_url, 
+                   "access_key": access_key, 
+                   "secret_key": secret_key
+                }
+    
+    
+    return s3_settings
+    
+         

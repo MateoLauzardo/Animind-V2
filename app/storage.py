@@ -1,7 +1,10 @@
 from abc import ABC, abstractmethod
 from app.errors import StoredFileNotFoundError, InvalidFileError
 
-# the video files themselves. In the real app they live in MinIO. The in-memory version is the fake used for tests.
+
+
+##!SECTION the video files themselves. In the real app they live in MinIO. 
+# The in-memory version is the fake used for tests.
 
 class FileStorage(ABC):
         
@@ -21,7 +24,9 @@ class FileStorage(ABC):
     def exists(self, key):
         pass 
     
-    
+
+
+# this is the fake / in memory version 
 class InMemoryFileStorage(FileStorage):
     
     
@@ -58,4 +63,7 @@ class InMemoryFileStorage(FileStorage):
         else:
             return True 
      
+    
+    
+    
     

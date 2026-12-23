@@ -33,3 +33,8 @@ def test_get_database_url_empty_raises(monkeypatch):
     
     with pytest.raises(RuntimeError):
         get_database_url()
+        
+        
+        
+        
+        

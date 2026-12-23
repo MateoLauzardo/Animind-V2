@@ -15,10 +15,16 @@ class ClipService():
     
     #!SECTION - important, passing in multiple instances / objects 
     def __init__(self, shows, clips, storage):
-        self.shows = shows  # any ShowRepository (in-memory or Postgres)
-        self.clips = clips # any ClipRepository (in-memory or Postgres)
-        self.storage = storage  # any FileStorage (in-memory now, S3 later)
+        self.shows = shows  # any ShowRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
+        self.clips = clips # any ClipRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
+        self.storage = storage  # any FileStorage (in-memory now, S3 later) ALL INHERTING FROM main.py 
         
+    
+    
+    # -----------------------------------------------------------------------------
+
+    
+    
     
     #!SECTION - important, runs function, if function returns it STOPS and raises NOT creating show. 
     def create_show(self, slug, title):
@@ -29,6 +35,19 @@ class ClipService():
         return self.shows.create(slug, title)
         
     
+
+    def list_shows(self, limit, offset):
+        
+        validate_pagination(limit, offset)
+        
+        return self.shows.list(limit, offset)
+    
+
+
+    # -----------------------------------------------------------------------------
+
+
+
     #!SECTION - important, upload one video clip to one show
     # order matters: find show -> validate -> save the file -> save the clip row
     # validate BEFORE saving so a bad upload leaves nothing behind in storage
@@ -52,14 +71,6 @@ class ClipService():
         return self.clips.create(show["id"], title, file_key, len(data))
     
     
-    
-    def list_shows(self, limit, offset):
-        
-        validate_pagination(limit, offset)
-        
-        return self.shows.list(limit, offset)
-    
-
 
     def list_clips(self, slug, limit, offset):
 
