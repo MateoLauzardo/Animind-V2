@@ -96,8 +96,7 @@ class PostgresShowRepository(ShowRepository):
         
         
         
-        
-        
+      
         
 class PostgresClipRepository(ClipRepository):
     

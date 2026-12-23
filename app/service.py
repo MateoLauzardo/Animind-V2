@@ -15,9 +15,9 @@ class ClipService():
     
     #!SECTION - important, passing in multiple instances / objects 
     def __init__(self, shows, clips, storage):
-        self.shows = shows  # InMemoryShowRepository object in repo.py 
-        self.clips = clips # InMemoryClipRepository object 
-        self.storage = storage  # a InMemoryFileStorage object / in storage.py
+        self.shows = shows  # any ShowRepository (in-memory or Postgres)
+        self.clips = clips # any ClipRepository (in-memory or Postgres)
+        self.storage = storage  # any FileStorage (in-memory now, S3 later)
         
     
     #!SECTION - important, runs function, if function returns it STOPS and raises NOT creating show. 
