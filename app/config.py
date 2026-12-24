@@ -59,3 +59,9 @@ def get_admin_key():
     if not admin_key:
         raise RuntimeError("ADMIN_API_KEY environment variable is not set.")
     return admin_key
+
+
+
+# the cache is optional, so if REDIS_URL isn't set we return None instead of raising
+def get_redis_url():
+    return os.getenv("REDIS_URL")

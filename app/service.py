@@ -7,6 +7,10 @@ from app.validation import validate_slug, validate_video, validate_size, validat
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 
+# how long a cached list is kept before we ask the repository again
+SHOWS_CACHE_SECONDS = 60
+CLIPS_CACHE_SECONDS = 60
+
 
 
 
@@ -14,10 +18,11 @@ class ClipService():
 
     
     #!SECTION - important, passing in multiple instances / objects 
-    def __init__(self, shows, clips, storage):
+    def __init__(self, shows, clips, storage, cache=None):
         self.shows = shows  # any ShowRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
         self.clips = clips # any ClipRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
         self.storage = storage  # any FileStorage (in-memory now, S3 later) ALL INHERTING FROM main.py 
+        self.cache = cache  # any Cache (in-memory or Redis), or None which means nothing is cached
         
     
     
@@ -32,7 +37,13 @@ class ClipService():
         validate_slug(slug)
         
         # create show 
-        return self.shows.create(slug, title)
+        new_show = self.shows.create(slug, title)
+        
+        # the cached show lists are now out of date, so clear them
+        if self.cache is not None:
+            self.cache.delete_prefix("shows:")
+        
+        return new_show
         
     
 
@@ -40,7 +51,23 @@ class ClipService():
         
         validate_pagination(limit, offset)
         
-        return self.shows.list(limit, offset)
+        # every page has its own key
+        key = f"shows:{limit}:{offset}"
+        
+        # look in the cache first
+        # "is not None" matters, because an empty list is a real answer too
+        if self.cache is not None:
+            cached = self.cache.get(key)
+            if cached is not None:
+                return cached
+        
+        # not in the cache, so ask the repository and remember the answer
+        shows = self.shows.list(limit, offset)
+        
+        if self.cache is not None:
+            self.cache.set(key, shows, SHOWS_CACHE_SECONDS)
+        
+        return shows
     
 
 
@@ -68,7 +95,13 @@ class ClipService():
         self.storage.save(file_key, data)
         
         # 5.) save the clip row, pointing at the stored file
-        return self.clips.create(show["id"], title, file_key, len(data))
+        new_clip = self.clips.create(show["id"], title, file_key, len(data))
+        
+        # 6.) the cached clip lists may be out of date, so clear them
+        if self.cache is not None:
+            self.cache.delete_prefix("clips:")
+        
+        return new_clip
     
     
 
@@ -76,9 +109,24 @@ class ClipService():
 
         validate_pagination(limit, offset)
 
+        # check the show exists BEFORE the cache, so a missing show always raises and is never cached
         show = self.shows.get_by_slug(slug)
 
-        return self.clips.list_by_show(show["id"], limit, offset, status="approved")
+        key = f"clips:{slug}:{limit}:{offset}"
+
+        # look in the cache first
+        if self.cache is not None:
+            cached = self.cache.get(key)
+            if cached is not None:
+                return cached
+
+        # not in the cache, so ask the repository and remember the answer
+        clips = self.clips.list_by_show(show["id"], limit, offset, status="approved")
+
+        if self.cache is not None:
+            self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
+
+        return clips
         
     
     
@@ -104,6 +152,11 @@ class ClipService():
 
         deleted = self.clips.delete(clip_id)
 
+        # clear the cached clip lists right after the row is gone,
+        # so the clip disappears even if deleting the file below fails
+        if self.cache is not None:
+            self.cache.delete_prefix("clips:")
+
         if self.storage.exists(deleted["file_key"]):
             self.storage.delete(deleted["file_key"])
 
@@ -116,4 +169,11 @@ class ClipService():
         return self.clips.list_by_status("pending", limit, offset)
 
     def approve_clip(self, clip_id):
-        return self.clips.approve(clip_id)
+
+        approved = self.clips.approve(clip_id)
+
+        # the clip is public now, so clear the cached clip lists to make it appear
+        if self.cache is not None:
+            self.cache.delete_prefix("clips:")
+
+        return approved
