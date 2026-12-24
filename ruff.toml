@@ -1,0 +1,7 @@
+# Don't check the virtual environment, that is other people's code
+extend-exclude = [".venv"]
+
+# The settings below are about which problems ruff looks for
+[lint]
+# E9 = code Python can't even read (syntax errors), F = real mistakes like unused imports or unknown names
+select = ["E9", "F"]

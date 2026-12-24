@@ -1,9 +1,9 @@
 
 
 from app.validation import validate_slug
-from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError, ClipNotFoundError
+from app.errors import ClipNotFoundError
 import uuid
-from app.validation import validate_slug, validate_video, validate_size, validate_pagination
+from app.validation import validate_video, validate_size, validate_pagination
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 

@@ -1,7 +1,7 @@
 import psycopg
 from psycopg.rows import dict_row
 
-from app.errors import DuplicateSlugError, ShowNotFoundError, InvalidSlugError, ClipNotFoundError
+from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError
 from app.repository import ShowRepository, ClipRepository
 
 
@@ -188,6 +188,7 @@ class PostgresClipRepository(ClipRepository):
                 clips = cur.fetchall()
 
                 return clips
+
 
 
 

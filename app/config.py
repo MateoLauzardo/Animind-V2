@@ -1,6 +1,5 @@
 
 import os 
-import boto3
 
 
 # function goal is to return the database address (the URL) that the repositories use 
