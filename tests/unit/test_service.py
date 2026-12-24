@@ -2,18 +2,23 @@ import pytest
 
 from app.errors import (
     ClipNotFoundError,
+    StoredFileNotFoundError,
     DuplicateSlugError,
+    InvalidPaginationError,
     FileTooLargeError,
     InvalidFileError,
-    InvalidPaginationError,
     InvalidSlugError,
     ShowNotFoundError,
-    StoredFileNotFoundError,
 )
-
 from app.repository import InMemoryClipRepository, InMemoryShowRepository
 from app.service import ClipService
 from app.storage import InMemoryFileStorage
+
+
+##SECTION - uploads a clip AND approves it, because the public only sees approved clips
+def upload_approved(service, slug, title, filename, data):
+    clip = service.upload_clip(slug, title, filename, data)
+    return service.approve_clip(clip["id"])
 
 
 # builds a fresh service (and hands back the storage so tests can look inside it)
@@ -137,6 +142,9 @@ def test_upload_clip_same_filename_gets_different_keys():
 
 #! LIST SHOWS TEST
 
+##NOTE - add InvalidPaginationError to the errors import at the top of test_service.py
+
+
 ##SECTION - list_shows returns the shows we created
 def test_list_shows_returns_shows():
     service, storage = make_service()
@@ -184,17 +192,20 @@ def test_list_shows_bad_pagination_raises():
 
     with pytest.raises(InvalidPaginationError):
         service.list_shows(10, -1)
-        
-    
+
+
 
 #! LIST CLIPS TEST
+
+##NOTE - ShowNotFoundError and InvalidPaginationError must be in the errors import at the top of test_service.py
+
 
 ##SECTION - list_clips returns the clips we uploaded to that show
 def test_list_clips_returns_clips():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
-    service.upload_clip("naruto", "Rasengan", "a.mp4", b"video")
-    service.upload_clip("naruto", "Chidori", "b.mp4", b"video")
+    upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video")
+    upload_approved(service, "naruto", "Chidori", "b.mp4", b"video")
 
     clips = service.list_clips("naruto", 10, 0)
 
@@ -210,8 +221,8 @@ def test_list_clips_only_returns_that_show():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
     service.create_show("jjk", "Jujutsu Kaisen")
-    service.upload_clip("naruto", "Rasengan", "a.mp4", b"video")
-    service.upload_clip("jjk", "Domain expansion", "b.mp4", b"video")
+    upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video")
+    upload_approved(service, "jjk", "Domain expansion", "b.mp4", b"video")
 
     clips = service.list_clips("naruto", 10, 0)
 
@@ -239,9 +250,9 @@ def test_list_clips_missing_show_raises():
 def test_list_clips_paginates():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
-    service.upload_clip("naruto", "Clip A", "a.mp4", b"video")
-    service.upload_clip("naruto", "Clip B", "b.mp4", b"video")
-    service.upload_clip("naruto", "Clip C", "c.mp4", b"video")
+    upload_approved(service, "naruto", "Clip A", "a.mp4", b"video")
+    upload_approved(service, "naruto", "Clip B", "b.mp4", b"video")
+    upload_approved(service, "naruto", "Clip C", "c.mp4", b"video")
 
     clips = service.list_clips("naruto", 1, 1)
 
@@ -259,9 +270,9 @@ def test_list_clips_bad_pagination_raises():
 
     with pytest.raises(InvalidPaginationError):
         service.list_clips("naruto", 10, -1)
-        
-    
-    
+
+
+
 #! DOWNLOAD CLIP TEST
 
 ##NOTE - add ClipNotFoundError to the errors import at the top of test_service.py
@@ -271,7 +282,7 @@ def test_list_clips_bad_pagination_raises():
 def test_download_clip_returns_clip_and_bytes():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
-    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    uploaded = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
 
     clip, data = service.download_clip(uploaded["id"])
 
@@ -283,7 +294,7 @@ def test_download_clip_returns_clip_and_bytes():
 def test_download_clip_increments_count():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
-    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    uploaded = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
 
     service.download_clip(uploaded["id"])
     service.download_clip(uploaded["id"])
@@ -303,7 +314,7 @@ def test_download_missing_clip_raises():
 def test_download_missing_file_does_not_count():
     service, storage = make_service()
     service.create_show("naruto", "Naruto")
-    uploaded = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    uploaded = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
     storage.delete(uploaded["file_key"])
 
     with pytest.raises(StoredFileNotFoundError):

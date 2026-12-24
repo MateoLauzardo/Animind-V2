@@ -40,9 +40,9 @@ class ClipRepository(ABC):
         pass 
     
     @abstractmethod
-    def list_by_show(self, show_id, limit, offset):
+    def list_by_show(self, show_id, limit, offset, status=None):
         pass 
-    
+        
     @abstractmethod   
     def increment_downloads(self, clip_id):
         pass 
@@ -50,6 +50,15 @@ class ClipRepository(ABC):
     @abstractmethod
     def delete(self, clip_id):
         pass 
+    
+    
+    @abstractmethod
+    def list_by_status(self, status, limit, offset):
+        pass
+
+    @abstractmethod
+    def approve(self, clip_id):
+        pass
 
 
 
@@ -144,6 +153,7 @@ class InMemoryClipRepository(ClipRepository):
         #     "size_bytes": 4500000,
         #     "duration_seconds": 42,
         #     "download_count": 0,
+        #     "status": "pending" 
         # },
         
         
@@ -154,7 +164,8 @@ class InMemoryClipRepository(ClipRepository):
             "file_key": file_key,
             "size_bytes": size_bytes,
             "duration_seconds": duration_seconds,
-            "download_count": 0
+            "download_count": 0,
+            "status": "pending"
         }
         
         current_id = self.__id_counter
@@ -171,26 +182,8 @@ class InMemoryClipRepository(ClipRepository):
             return dict(self.__clip_dict[clip_id])
           
     
-    
-    def list_by_show(self, show_id, limit, offset):
         
-        # a list that holds a dict OF everything that shares show_id 
-        list_shows = []
-       
-        for show_with_id in self.__clip_dict.values(): 
-            if show_id == show_with_id["show_id"]:
-                list_shows.append(dict(show_with_id))
-            
-            
-        # sorted dict by sorting by ID 
-        list_shows_sorted = sorted(list_shows, key=lambda clip: clip["id"])
-            
-       
-        return list_shows_sorted[offset : offset + limit]
-
-            
-        
-#NOTE - Thread info in here    
+    #NOTE - Thread info in here    
     def increment_downloads(self, clip_id):
         
         #NOTE - programs get multiple request. You can have 7 threads running at once 
@@ -220,6 +213,41 @@ class InMemoryClipRepository(ClipRepository):
         
         return self.__clip_dict.pop(clip_id)
         
+    
+
+    # replace list_by_show
+    def list_by_show(self, show_id, limit, offset, status=None):
+        list_shows = []
+        for show_with_id in self.__clip_dict.values():
+            if show_id == show_with_id["show_id"]:
+                if status is None or show_with_id["status"] == status:
+                    list_shows.append(dict(show_with_id))
+        list_shows_sorted = sorted(list_shows, key=lambda clip: clip["id"])
+        return list_shows_sorted[offset : offset + limit]
+
+    # add
+    def list_by_status(self, status, limit, offset):
+        matching = []
+        for clip in self.__clip_dict.values():
+            if clip["status"] == status:
+                matching.append(dict(clip))
+        matching_sorted = sorted(matching, key=lambda clip: clip["id"])
+        return matching_sorted[offset : offset + limit]
+
+    def approve(self, clip_id):
+        if clip_id not in self.__clip_dict:
+            raise ClipNotFoundError(clip_id)
+        self.__clip_dict[clip_id]["status"] = "approved"
+        return dict(self.__clip_dict[clip_id])
+            
+        
+        
+        
+
+
+
+
+
 
         
 

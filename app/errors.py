@@ -159,3 +159,11 @@ class InvalidPaginationError(ClipServiceError):
     @property
     def reason(self):
         return self.__reason
+    
+    
+       
+class UnauthorizedError(ClipServiceError):
+    status_code = 401
+
+    def __init__(self):
+        super().__init__("unauthorized")

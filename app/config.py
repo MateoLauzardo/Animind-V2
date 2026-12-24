@@ -52,3 +52,10 @@ def get_s3_settings():
     return s3_settings
     
          
+         
+        
+def get_admin_key():
+    admin_key = os.getenv("ADMIN_API_KEY")
+    if not admin_key:
+        raise RuntimeError("ADMIN_API_KEY environment variable is not set.")
+    return admin_key

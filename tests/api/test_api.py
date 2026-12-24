@@ -8,6 +8,17 @@ from app.service import ClipService
 from app.storage import InMemoryFileStorage
 
 
+ADMIN_KEY = "test-admin-key"
+ADMIN = {"X-Admin-Key": ADMIN_KEY}
+
+
+##SECTION - uploads a clip AND approves it, because the public only sees approved clips
+def upload_approved(service, slug, title, filename, data):
+    clip = service.upload_clip(slug, title, filename, data)
+    return service.approve_clip(clip["id"])
+
+
+
 ##SECTION - builds a fresh service for every test
 # tests can use it directly to set things up (like uploading a clip before the upload route exists)
 @pytest.fixture
@@ -19,7 +30,7 @@ def service():
 # "client" and "service" in the same test are the SAME service, so data set up with one shows up in the other
 @pytest.fixture
 def client(service):
-    app = create_app(service)
+    app = create_app(service, ADMIN_KEY)
     return app.test_client()
 
 
@@ -149,8 +160,8 @@ def test_list_shows_negative_offset_returns_400(client):
 def test_list_clips_returns_clips(client, service):
 
     service.create_show("naruto", "Naruto")
-    service.upload_clip("naruto", "Rasengan", "a.mp4", b"video")
-    service.upload_clip("naruto", "Chidori", "b.mp4", b"video")
+    upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video")
+    upload_approved(service, "naruto", "Chidori", "b.mp4", b"video")
 
     response = client.get("/shows/naruto/clips")
 
@@ -186,9 +197,9 @@ def test_list_clips_missing_show_returns_404(client):
 def test_list_clips_paginates(client, service):
 
     service.create_show("naruto", "Naruto")
-    service.upload_clip("naruto", "Clip A", "a.mp4", b"video")
-    service.upload_clip("naruto", "Clip B", "b.mp4", b"video")
-    service.upload_clip("naruto", "Clip C", "c.mp4", b"video")
+    upload_approved(service, "naruto", "Clip A", "a.mp4", b"video")
+    upload_approved(service, "naruto", "Clip B", "b.mp4", b"video")
+    upload_approved(service, "naruto", "Clip C", "c.mp4", b"video")
 
     response = client.get("/shows/naruto/clips?limit=1&offset=1")
 
@@ -224,7 +235,7 @@ def test_list_clips_negative_offset_returns_400(client, service):
 def test_download_clip_returns_video(client, service):
 
     service.create_show("naruto", "Naruto")
-    clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    clip = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
 
     response = client.get(f"/clips/{clip['id']}/download")
 
@@ -237,7 +248,7 @@ def test_download_clip_returns_video(client, service):
 def test_download_clip_is_an_attachment(client, service):
 
     service.create_show("naruto", "Naruto")
-    clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    clip = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
 
     response = client.get(f"/clips/{clip['id']}/download")
 
@@ -248,7 +259,7 @@ def test_download_clip_is_an_attachment(client, service):
 def test_download_clip_increments_count(client, service):
 
     service.create_show("naruto", "Naruto")
-    clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
+    clip = upload_approved(service, "naruto", "Rasengan", "a.mp4", b"video-bytes")
 
     client.get(f"/clips/{clip['id']}/download")
     client.get(f"/clips/{clip['id']}/download")
@@ -283,7 +294,7 @@ def test_delete_clip_returns_200(client, service):
     service.create_show("naruto", "Naruto")
     clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
 
-    response = client.delete(f"/clips/{clip['id']}")
+    response = client.delete(f"/clips/{clip['id']}", headers=ADMIN)
 
     assert response.status_code == 200
     assert response.get_json()["title"] == "Rasengan"
@@ -295,7 +306,7 @@ def test_delete_clip_removes_it_from_list(client, service):
     service.create_show("naruto", "Naruto")
     clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
 
-    client.delete(f"/clips/{clip['id']}")
+    client.delete(f"/clips/{clip['id']}", headers=ADMIN)
 
     response = client.get("/shows/naruto/clips")
     assert response.get_json() == []
@@ -307,7 +318,7 @@ def test_delete_clip_removes_file(client, service):
     service.create_show("naruto", "Naruto")
     clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
 
-    client.delete(f"/clips/{clip['id']}")
+    client.delete(f"/clips/{clip['id']}", headers=ADMIN)
 
     assert service.storage.exists(clip["file_key"]) == False
 
@@ -315,7 +326,7 @@ def test_delete_clip_removes_file(client, service):
 ##SECTION - deleting a clip that doesn't exist returns 404
 def test_delete_missing_clip_returns_404(client):
 
-    response = client.delete("/clips/99")
+    response = client.delete("/clips/99", headers=ADMIN)
 
     assert response.status_code == 404
     assert "error" in response.get_json()
@@ -327,7 +338,7 @@ def test_download_after_delete_returns_404(client, service):
     service.create_show("naruto", "Naruto")
     clip = service.upload_clip("naruto", "Rasengan", "a.mp4", b"video-bytes")
 
-    client.delete(f"/clips/{clip['id']}")
+    client.delete(f"/clips/{clip['id']}", headers=ADMIN)
     response = client.get(f"/clips/{clip['id']}/download")
 
     assert response.status_code == 404
@@ -371,16 +382,18 @@ def test_upload_clip_saves_file_in_storage(client, service):
     assert service.storage.read(file_key) == b"video-bytes"
 
 
-##SECTION - after uploading, the clip shows up in the show's clip list
+##SECTION - after uploading AND approving, the clip shows up in the show's clip list
 def test_upload_clip_appears_in_list(client, service):
 
     service.create_show("naruto", "Naruto")
 
-    client.post(
+    uploaded = client.post(
         "/shows/naruto/clips",
         data={"title": "Rasengan", "file": (io.BytesIO(b"video-bytes"), "a.mp4")},
         content_type="multipart/form-data",
     )
+
+    client.post(f"/clips/{uploaded.get_json()['id']}/approve", headers=ADMIN)
 
     response = client.get("/shows/naruto/clips")
 
@@ -444,3 +457,52 @@ def test_upload_clip_missing_show_returns_404(client):
 
     assert response.status_code == 404
     assert "error" in response.get_json()
+
+
+#! UPLOAD SIZE LIMIT TEST
+
+##SECTION - a request bigger than the limit gets a clean JSON 413, not an HTML error page
+def test_upload_over_request_limit_returns_413(client):
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
+    client.application.config["MAX_CONTENT_LENGTH"] = 100
+
+    response = client.post(
+        "/shows/jjk/clips",
+        data={"title": "Big clip", "file": (io.BytesIO(b"x" * 1000), "big.mp4")},
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 413
+    assert response.get_json() == {"error": "file too large"}
+
+
+##SECTION - a request under the limit still uploads normally
+def test_upload_under_request_limit_still_works(client):
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
+    client.application.config["MAX_CONTENT_LENGTH"] = 10000
+
+    response = client.post(
+        "/shows/jjk/clips",
+        data={"title": "Small clip", "file": (io.BytesIO(b"x" * 100), "small.mp4")},
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 201
+
+
+##SECTION - the real limit equals the service's 100 MB limit
+def test_content_length_matches_service_limit(client):
+    from app.service import MAX_CLIP_BYTES
+
+    assert client.application.config["MAX_CONTENT_LENGTH"] == MAX_CLIP_BYTES
+
+
+#! HEALTH TEST
+
+##SECTION - health answers ok without touching the database
+def test_health_returns_ok(client):
+
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}

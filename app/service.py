@@ -1,7 +1,7 @@
 
 
 from app.validation import validate_slug
-from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError
+from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError, ClipNotFoundError
 import uuid
 from app.validation import validate_slug, validate_video, validate_size, validate_pagination
 
@@ -78,15 +78,18 @@ class ClipService():
 
         show = self.shows.get_by_slug(slug)
 
-        return self.clips.list_by_show(show["id"], limit, offset)
+        return self.clips.list_by_show(show["id"], limit, offset, status="approved")
         
     
     
     ##SECTION - get a clip's video bytes and add 1 to its download count
     # read the file FIRST, so a missing file doesn't count as a download
-    def download_clip(self, clip_id):
+    def download_clip(self, clip_id, include_pending=False):
 
         clip = self.clips.get(clip_id)
+
+        if clip["status"] != "approved" and not include_pending:
+            raise ClipNotFoundError(clip_id)
 
         data = self.storage.read(clip["file_key"])
 
@@ -108,3 +111,9 @@ class ClipService():
     
 
      
+    def list_pending_clips(self, limit, offset):
+        validate_pagination(limit, offset)
+        return self.clips.list_by_status("pending", limit, offset)
+
+    def approve_clip(self, clip_id):
+        return self.clips.approve(clip_id)

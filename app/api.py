@@ -1,14 +1,27 @@
+import hmac
 from flask import Flask, Response, jsonify, request
-from app.errors import ClipServiceError, InvalidFileError
+from app.errors import ClipServiceError, InvalidFileError, UnauthorizedError
+from app.service import MAX_CLIP_BYTES
 
 
 
 
 #NOTE - service is a 'clipservice' object from service.py
-def create_app(service):
+def create_app(service, admin_key):
     
     # instance 
     app = Flask(__name__)
+    
+    
+    # True only if the request carries the right X-Admin-Key header.
+    # compare_digest takes the same time however wrong the key is, so it can't be guessed by timing.
+    def is_admin():
+        given = request.headers.get("X-Admin-Key", "")
+        return bool(admin_key) and hmac.compare_digest(given.encode(), admin_key.encode())
+
+    def require_admin():
+        if not is_admin():
+            raise UnauthorizedError()
     
 
     # Not a route/a decorator. "error" is an OBJECT. Whatever error that is raised from errors.py 
@@ -59,7 +72,8 @@ def create_app(service):
     @app.route("/clips/<int:clip_id>/download", methods=["GET"])
     def download_clip_route(clip_id:int):
 
-        clip, data = service.download_clip(clip_id)
+        clip, data = service.download_clip(clip_id, include_pending=is_admin())
+
 
         headers = {"Content-Disposition": f'attachment; filename="clip-{clip["id"]}.mp4"'}
         return Response(data, mimetype="video/mp4", headers=headers)
@@ -68,6 +82,8 @@ def create_app(service):
 
     @app.route("/clips/<int:clip_id>", methods=["DELETE"])
     def delete_clip_route(clip_id:int):
+        
+        require_admin()
 
         return jsonify(service.delete_clip(clip_id))
     
@@ -94,6 +110,43 @@ def create_app(service):
         return jsonify(new_clip_created), 201
     
    
+   
+    @app.route("/clips/<int:clip_id>/approve", methods=["POST"])
+    def approve_clip_route(clip_id:int):
+
+        require_admin()
+
+        return jsonify(service.approve_clip(clip_id))
+
+
+    @app.route("/admin/clips/pending", methods=["GET"])
+    def list_pending_clips_route():
+
+        require_admin()
+
+        limit = request.args.get("limit", default=10, type=int)
+        offset = request.args.get("offset", default=0, type=int)
+
+        return jsonify(service.list_pending_clips(limit, offset))
+   
+   
+   
     
+    @app.route("/health", methods=['GET'])
+    def health_route():
+                
+        return jsonify({"status": "ok"}), 200
+    
+    
+       
+    
+    app.config["MAX_CONTENT_LENGTH"] = MAX_CLIP_BYTES
+    @app.errorhandler(413)
+    def handle_too_large(error):
+        
+        return jsonify({"error": "file too large"}), 413
+       
+    
+       
     
     return app 
