@@ -431,7 +431,6 @@
 .clip-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: 48px; /* the same with and without the menu button */
   padding: 0 4px 4px 16px;
 }
@@ -475,10 +474,25 @@
   opacity: 1;
 }
 
+/* "Getting link…" takes the place of the size and the downloads, so nothing moves */
+.clip-waiting:not(:empty) + .details {
+  display: none;
+}
+
+/* The download didn't start. Above the button that covers the card */
+.clip-problem {
+  position: relative;
+}
+
+.clip-problem .message {
+  padding: 8px 16px 16px;
+}
+
 /* Clip menu */
 .menu-area {
   position: relative;
   z-index: 0;
+  margin-left: auto; /* at the right end of the footer */
 }
 
 .menu-area:has(.menu:not([hidden])) {
@@ -495,6 +509,18 @@
   border-radius: 8px;
   background: var(--raised);
   box-shadow: 0 8px 24px var(--image-shade);
+  animation: menu-in var(--quick) var(--ease);
+}
+
+.menu.above {
+  top: auto;
+  bottom: 48px;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .menu button {
@@ -515,6 +541,11 @@
 
 .menu button:hover {
   background: var(--line);
+}
+
+.menu button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
 }
 
 .menu button:focus-visible {
