@@ -32,4 +32,7 @@ One line per library or service, with why it is here. A PR that adds one adds it
 - **GitHub Actions:** CI (test, then docker-build)
 
 ## Frontend
-Not chosen yet (specs/context/plan.md, "Still to decide" 1).
+Approved by Mateo, 2026-12-26 (#2).
+- **Plain HTML, CSS and JavaScript**, no framework and no build step: the site is two views and a
+  pop-up, and the files work on any static host
+- **Node's built-in test runner** (`node --test`): frontend tests with no packages to install

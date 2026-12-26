@@ -3,6 +3,17 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **questions go through the lead.** Agents never ask Mateo to comment on a GitHub
+  issue or PR. They send the lead one short question with a default. The lead asks Mateo in chat, one
+  at a time, then posts the answer on the issue and records it here. That counts as the answer on the
+  issue. Issues stay as the record.
+- 2026-12-26, Mateo (#2): **frontend stack approved:** plain HTML, CSS and JavaScript, no framework, no
+  build step. Dev URL `http://localhost:3000`. API address in `frontend/js/config.js`. Tests with
+  `node --test`. There is no theme toggle and no localStorage theme key. This settles plan.md "Still
+  to decide" 1.
+- 2026-12-26, Mateo (#2): the frontend CI job (`node --test`) moves from Phase 5 to Phase 1.
+- 2026-12-26, Mateo (#2): the anime search page (trace.moe) is its own route, built in Phase 5.
+- 2026-12-26, Mateo (#2): Mateo makes the hosts-file fix for local video links himself.
 - 2026-12-26, Mateo: the site is **dark only**. No light mode, no theme switch and no light-mode
   screenshots. AGENTS.md, owners/mateo.md, the PR template, mission.md and the roadmap are updated.
   tooling/shoot.py takes one dark set and loses its theme key (#4). Replaces the theme key part of

@@ -96,8 +96,8 @@ Live data, for reference and fixtures only. Agents never call the live API.
 
 ## Still to decide
 Mateo decides. Until then agents use the default, marked Tentative.
-1. **Frontend stack.** Default: plain HTML/CSS/JavaScript with no build step (matches the current
-   site and GitHub Pages).
+1. **Frontend stack.** **Decided by Mateo, 2026-12-26** (#2, decisions.md): plain HTML, CSS and
+   JavaScript, no framework and no build step.
 2. **Look and structure.** **Decided by Mateo, 2026-12-26** (#1, decisions.md): dark only, with
    the layout and feel of animeclips.online.
 3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
