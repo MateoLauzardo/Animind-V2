@@ -4,9 +4,9 @@ import { wantsLessMovement } from "./motion.js";
 
 const TIME = 1600; // milliseconds
 
-// Mateo's own numbers, from the old site
+// Mateo's own numbers
 export const COUNTERS = [
-  { number: 150, name: "Anime" },
+  { number: 50, name: "Anime" },
   { number: 1000, name: "Anime clips" },
   { number: 10000, name: "Minutes of footage" },
 ];
