@@ -6,10 +6,11 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up anything.
-2. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
-3. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-4. Click each Mega show once: does it open the right folder? Agents never open the links.
-5. One small playable clip, uploaded and approved locally, to check the pop-up (Phase 2).
+2. Local setup: the `minio` hosts-file line, needed to check the pop-up (#60) with local clips. Mateo adds it.
+3. One small playable clip, uploaded and approved locally, to check the pop-up (#60).
+4. The thumbnails go live (#76): migration, deploy, the One Piece image, the script. The lead says when.
+5. The site goes public (#77): hosting, HTTPS, branch protection, one real trace.moe search.
+6. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
 
 ## Log
 - [done, copied and checked] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.

@@ -1,8 +1,37 @@
 # Roadmap
 
-Phases in the order they run: 0, 1, 4, 2, 3, 5 (Mateo moved the Mega shows up on 2026-12-26; the
-numbers stay the same). The lead files issues for the current phase only, about one per numbered task.
-Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
+**No phases** (Mateo, 2026-12-26: "no phases, just do the work"). All remaining work is filed as issues, in
+the one ordered list below. Phases 0, 1 and 4 are done and stay here as a record; their tags are
+`checkpoint-phase-0`, `-1` and `-4`. Phase names elsewhere in specs/ are only names.
+
+## All remaining work, in order
+Each agent takes the next issue of its lane that isn't blocked. The issue has the details.
+
+| Order | Issue | Lane | What | Blocked by |
+|---|---|---|---|---|
+| 1 | #51 | ui | tiles that tilt, glow and dim (PR #59) | |
+| 2 | #78 | ui | tiles rise into place when the page opens | #51 |
+| 3 | #52 | ui | smooth search, filter and sort | #78 |
+| 4 | #53 | ui | "Surprise me" button | #52 |
+| 5 | #60 | ui | clip pop-up with preview and download | |
+| 6 | #61 | ui | three-dots menu on clip cards | #60 |
+| 7 | #62 | ui | previous and next in the pop-up | #60 |
+| 8 | #64 | db | `clips.thumbnail_key` | |
+| 9 | #65 | backend | `thumbnail_url` on both lists | #64 |
+| 10 | #66 | backend | admin routes for thumbnails | #65 |
+| 11 | #67 | ui | thumbnails on the site | #65 |
+| 12 | #68 | backend | frame-grab script, run only by Mateo | #66 |
+| 13 | #63 | ui | anime image search page (trace.moe) | |
+| 14 | #69 | backend | popular clips | |
+| 15 | #70 | backend | clip search | |
+| 16 | #71 | backend | upload limit | |
+| 17 | #72 | ui | popular clips on the home page | #60, #69 |
+| 18 | #73 | ui | clips in the home page search | #60, #70 |
+| 19 | #74 | ui | every page at every width | #63, #67, #73 |
+| 20 | #75 | ui | accessibility of every page | #74 |
+
+Only Mateo: #76 (the thumbnails go live, after #66 and #68) and #77 (the site goes public).
+Backend-coder starts with #69 while #65 waits for the database.
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
@@ -75,75 +104,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
 - **Done when:** every show in the data file shows its image and opens its Mega folder, and no link was
   made up.
 
-## Home page extras (Mateo, 2026-12-26), between Phase 4 and Phase 2
-- **Lanes:** ui. In this order, each from main: #47 the grid column, #50 no "Opens on Mega" label, #56 the
-  scroll window, #51
-  livelier tiles, #52 smooth search, filter and sort, #53 "Surprise me".
-- They have no checkpoint tag of their own; the Phase 2 check covers them.
-
-## Phase 2: Clip pop-up
-- **Goal:** a visitor can watch and download a clip.
-- **Lanes:** ui
-- **Tasks:**
-  1. Pop-up with `<video controls>`. It asks for a fresh preview link on every open and stops the
-     video on close. Closes with Escape, and keyboard focus stays inside while it is open.
-  2. Download button: calls `download-url` only on click, once per click, then navigates to the link.
-  3. Error states: clip not found, the link can't be fetched, the video won't play or its link expired.
-  4. After the pop-up, each as its own issue: the three-dots menu on clip cards, and Previous and Next in
-     the pop-up (Mateo, 2026-12-26).
-- **Real-example test:** with clip 12 (Episode 25) in fixtures, opening the pop-up makes no
-  `download-url` call and one click on Download makes exactly one.
-- **Done when:** preview and download work against the local stack.
-
-## Phase 3: Thumbnails
-- **Goal:** AWS shows (One Piece) and their clips have images from the backend. Mega shows already have
-  theirs from the frontend data file (Phase 4).
-- **Lanes:** db, then backend, then ui, then the script. Contract: specs/context/thumbnail-contract.md
-  (approved 2026-12-25).
-- **Tasks:**
-  1. db-coder: add the nullable `clips.thumbnail_key` in a migration file and in schema.sql, with the
-     undo in a comment and database tests. Nothing for shows: the column exists.
-  2. backend-coder: `thumbnail_url` on both lists (a temporary link, or null when there is no key).
-  3. backend-coder: `PUT /admin/shows/<slug>/thumbnail` and `PUT /admin/clips/<id>/thumbnail`.
-     They need the admin key, use the existing error types, check the image type and that the file
-     is in storage, and clear the cached lists. Deleting a clip also deletes its thumbnail file.
-  4. ui-coder: the AWS show's thumbnail on the shows list and the clip thumbnails on the show page, with a
-     plain placeholder when the value is null or the image fails to load.
-  5. Frame-grab script in tooling/ that Mateo runs on his PC: a random time between 10% and 90% of
-     the video, one ffmpeg frame as a jpg about 640px wide, upload it as
-     `thumbnails/clips/<id>.jpg`, then call the clip route with the admin key. Agents write it and
-     test it with fakes, but never run it. The admin key is never stored in the repo. Lane:
-     `backend`, Tentative (decisions.md, 2026-12-26).
-- **Needs from Mateo:** run the migration on the local animind database and on RDS before deploying
-  the new API; install ffmpeg on his PC; pick and upload the image for One Piece; run the script for clips.
-- **Real-example test:** One Piece in the local stack or a fixture: clip 12 with a thumbnail returns
-  a link, a clip without one returns null, and all 15 still list. The script, with fakes, picks a
-  time between 10 and 90 seconds for a 100-second video.
-- **Done when:** the thumbnails show on both pages, the old API code still works on the new
-  database, and the script passes its tests with fakes.
-
-## Phase 5: Polish and stretch
-- **Goal:** ready for the public, plus backend extras one at a time.
-- **Lanes:** ui, backend, db if an item needs it
-- **Frontend tasks:**
-  1. Responsive check at 768px on every page.
-  2. Accessibility: keyboard use, focus, labels, contrast, image alt text.
-  3. Anime search page on its own route (decisions.md, 2026-12-26): upload a
-     screenshot, show the guessed anime, episode and timestamp from trace.moe. First read trace.moe's
-     current docs for its limits and errors and put them in the issue. Tests use a fake reply, never
-     the live service. Tell visitors that their image is sent to trace.moe. The
-     PR adds trace.moe to docs/tech-stack.md.
-- **Backend tasks, one at a time, each with its contract in decisions.md first:**
-  1. Search (clips; show search is in Phase 1, in the browser).
-  2. Popular clips, ordered by `download_count`.
-  3. Rate limiting for uploads.
-
-  Each one that visitors see gets a ui issue after its backend PR merges.
-- **Real-example test:** searching the One Piece data for "Episode 25" finds clip 12.
-- **Done when:** the three frontend tasks are merged and Mateo has accepted or dropped each backend item.
-
 ## Backlog
-Not in a phase. Not filed until its condition is true.
+Not filed until its condition is true.
 - **Tentative, `backend`, P2:** raise the maximum page size (`MAX_PAGE_SIZE` in app/validation.py,
   100 today), only if a show passes 100 clips. With tests in Mateo's style (AGENTS.md,
   Non-negotiable 7).

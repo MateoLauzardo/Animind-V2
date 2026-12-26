@@ -78,8 +78,8 @@ specs/context/thumbnail-contract.md, and decisions.md records the approval.
   shows a plain placeholder.
 - **Images:** `.jpg`, `.jpeg`, `.png` or `.webp`. Replacing an image keeps the old file. The server
   never makes frames (no ffmpeg). A script in tooling/ that Mateo runs on his PC makes them.
-- **Later phases:** search, popular clips (order by `download_count`), upload rate limiting. These
-  are still proposals.
+- **Also filed:** clip search (#70), popular clips (#69) and the upload limit (#71). Their contracts are the
+  lead's proposals, marked Tentative in decisions.md.
 
 ## Rules and settings
 | Setting | Default | Source | Tentative? |
