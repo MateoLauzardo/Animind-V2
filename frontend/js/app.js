@@ -1,4 +1,5 @@
 // Starts the site: shows the right page for the address, and again each time the address changes.
+import { makeAnimeSearchPage } from "./anime-search-page.js";
 import { makeBackLink, makeHeading } from "./elements.js";
 import { makeHomePage } from "./home-page.js";
 import { findPage } from "./router.js";
@@ -27,6 +28,8 @@ function showPage() {
     page = makeHomePage();
   } else if (address.name === "show") {
     page = makeShowPage(address.slug);
+  } else if (address.name === "anime-search") {
+    page = makeAnimeSearchPage();
   } else {
     page = makeNotFoundPage();
   }

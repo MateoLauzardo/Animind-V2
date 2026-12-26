@@ -619,6 +619,68 @@ html:has(.popup[open]) {
   }
 }
 
+/* Anime search page */
+.image-search {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.image-search > p,
+.search-result > p {
+  margin: 0;
+}
+
+.image-box {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 320px;
+  padding: 24px;
+  border: 2px dashed var(--control);
+  border-radius: 10px;
+}
+
+.image-box.dragging {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.image-preview {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* the whole image, whatever its shape */
+.image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 4px;
+}
+
+.image-preview p {
+  margin: 0;
+}
+
+.search-results {
+  width: 100%;
+}
+
+.search-results .message {
+  justify-items: start;
+  padding: 16px 0;
+}
+
+.search-result {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+}
+
 /* Loading, empty and error messages */
 .message {
   display: grid;
