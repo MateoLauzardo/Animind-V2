@@ -1,3 +1,231 @@
 # Style guide
 
-Waiting for Mateo's design references. The ui-coder must not build any visuals until this file is filled in.
+How the Animind site looks and behaves. Read it before changing anything visible in frontend/.
+
+Source: Mateo's answers in #1 and specs/decisions.md. He asked for a dark theme with the layout and
+feel of https://animeclips.online/clips/. Never copy that site's code, logo, text or images, and never
+download anything from it.
+
+Mateo approved this guide on 2026-12-26 (#3): a white accent, "Animind" as plain text, the device's own
+font, and the rest as written here.
+
+**Tentative** marks a detail an agent picked and Mateo didn't ask for himself. Build it as written; he can
+still change it.
+
+## What the reference shows
+From nine screenshots Mateo took on 2026-12-26. They stay on his PC as references only, and nothing in
+them goes into the site.
+- A near-black page. Panels are only slightly lighter, with thin, quiet borders.
+- A slim header that stays at the top while scrolling: name on the left, links in the middle.
+- A centred "collection" heading, with one centred row of small round controls under it: search,
+  filter (which opens a dark menu), then A to Z and Z to A. The chosen control is filled white.
+- Wide image tiles almost touching each other, across the full width of the window. Each image is
+  darkened, with the show title in white in the middle.
+- Colour comes almost only from the artwork.
+
+**Left out on purpose:** the news bar, events, perks, blog and newsletter (not wanted, or not asked
+for), the grain over the whole page (it would also cover the video), the large banner image (Mateo
+hasn't provided one), and their pixel lettering.
+**Not in the screenshots:** a hovered tile, the clip menu, the clip pop-up and the 768px layout. Those
+sections follow Mateo's written answer and stay Tentative.
+**One difference:** the reference tiles on the clips page are about 3:1. Mateo chose 16:9 for ours.
+
+## Principles
+1. **The artwork is the colour.** The page stays dark and quiet, so thumbnails stand out.
+2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
+3. **Always say where a click goes.** A visitor knows before clicking that a show opens on Mega.
+4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
+
+## Colours
+Dark only: no light mode and no theme switch. The page sets `color-scheme: dark`, so scrollbars and
+form controls are dark too. Mateo chose the white accent; the exact values are Tentative. Use the
+variable, never the hex value, outside the file that defines them.
+
+| Variable | Value | Use |
+|---|---|---|
+| `--bg` | `#0A0A0B` | page |
+| `--surface` | `#131315` | header, clip cards, search box, pop-up |
+| `--raised` | `#1E1E21` | menus, a hovered clip card, placeholders |
+| `--line` | `#2A2A2E` | dividers and clip card edges (decoration only) |
+| `--control` | `#7A808D` | borders of inputs and buttons |
+| `--text` | `#F2F3F5` | main text |
+| `--muted` | `#A9AFBA` | details such as size and duration |
+| `--accent` | `#F2F3F5` | fill of the main button and of the chosen filter and sort chips |
+| `--accent-hover` | `#D3D6DC` | main button on hover |
+| `--on-accent` | `#0A0A0B` | text on the accent |
+| `--danger` | `#FF8A80` | error icon and heading |
+| `--focus` | `#7CC4FF` | keyboard focus ring |
+
+**Contrast** (calculated with the WCAG formula). The lowest result for each colour is on `--raised`:
+text 14.9, muted 7.5, accent 14.9, danger 7.2, focus 8.8, control 4.2. Text on the accent is 17.8, and
+13.5 on hover. Text needs at least 4.5; borders and focus rings need at least 3. A new colour pair needs the same check.
+
+The accent is the same white as `--text`, so it only works as a fill, never as coloured text. In the
+header, the current page is `--text` with `aria-current="page"`, and the other links are `--muted`.
+
+Never show meaning by colour alone: a chosen filter also has a check mark, and an error also has words.
+
+## Type
+The device's own font (Mateo, #3). Nothing is downloaded.
+`system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+
+| Use | Size / line height | Weight |
+|---|---|---|
+| Page heading | 32 / 40px (26 / 32px under 600px wide) | 700 |
+| Section and pop-up heading | 20 / 28px | 600 |
+| Show card title | 20 / 28px | 600 |
+| Clip card title | 16 / 22px | 600 |
+| Body, buttons, inputs | 16 / 24px | 400, buttons 600 |
+| Details | 14 / 20px | 400 |
+
+- Set sizes in `rem`, so the browser's text size setting works.
+- Numbers that line up (duration, size) use `font-variant-numeric: tabular-nums`.
+- Headings and buttons use sentence case, not capitals.
+
+## Spacing and shape (Tentative)
+- Steps: 4, 8, 12, 16, 24, 32 and 48px. Nothing in between.
+- Page: at most 1280px wide, centred. Side margin 32px, or 16px under 600px wide. The show grid is the
+  exception: it uses the full window width, with no side margin.
+- Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
+  on filter and sort chips.
+- Shadows only on things that float: the menu and the pop-up.
+- Anything clickable is at least 44px high.
+
+## Page structure
+**Header**, on every page: the name "Animind" as plain text on the left (Mateo, #3), then
+links in the middle. "Shows" goes to the home page. "Anime search" is added only when that
+page is built. No login, perks, events or blog. The header is slim and stays at the top while scrolling,
+as in the reference. It is solid `--surface` with a `--line` edge below, so images never show through it.
+Set `scroll-padding-top` to its height, so it never covers the item with keyboard focus.
+
+**Home page**, top to bottom:
+1. Heading "Collection" and the number of shows displayed, centred.
+2. One centred row with the search box, the filter and the sort control.
+3. The show grid.
+
+**Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
+grid in the order the API gives.
+
+## Search, filter and sort
+- They work on the shows already loaded, as the visitor types. There is no submit button.
+- **Search box:** a visible label or icon plus an accessible name, "Search shows". It ignores capitals
+  and spaces at the ends. A clear button appears when it has text.
+- **Filter:** one group of chips where one is chosen: "All" (the default), "Watch here", "Opens on Mega".
+- **Sort:** two chips where one is chosen, "A to Z" (the default) and "Z to A". Z to A is in the
+  reference, but Mateo asked only for A to Z, so it is Tentative.
+- The number of shows updates with the results and is announced to screen readers
+  (`aria-live="polite"`).
+- Under 600px wide, the search box takes a full row and the filter and sort go below it.
+
+## Grid
+`grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, used for both shows and
+clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 24px apart, or 16px
+under 600px wide, because they have text below the image. A page never scrolls sideways.
+
+## Show card
+- The thumbnail fills the card, under a layer of black at 60%. The title is centred on top (20px, at
+  most 2 lines), with one label in the bottom left corner: "Watch here" or "Opens on Mega".
+- With that layer, `--text` has a contrast of at least 5.1 on any image, even a white one. Don't make
+  the layer lighter, on hover either. Text here is always `--text`, never `--muted` or `--accent`.
+- "Opens on Mega" has an arrow icon pointing out of the box, and its accessible name adds "opens in a
+  new tab".
+- **Thumbnail shape: 16:9** (Mateo, #3). Any other shape is cropped to fit: the image fills the box from
+  its centre (`object-fit: cover`). The file itself is never changed.
+- Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
+- The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
+  new tab with `rel="noopener noreferrer"`.
+- **Hover and focus** (Tentative): the image grows to 1.04 inside its box, under the black layer. On hover
+  the card also gets a 1px `--text` edge. `--control` is too faint on a bright image (1.4).
+- **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
+  the next card. `--focus` has a contrast of at least 3 there.
+- The edge and the ring are outlines, not borders, so nothing moves when they appear.
+
+**Mega message**, above the grid whenever Mega shows are displayed: "Shows marked Opens on Mega are
+stored on Mega, which limits free downloads." Wording is Tentative.
+
+## Clip card
+- A 16:9 thumbnail with the duration in a corner, then the title (at most 2 lines), then size and
+  download count, such as "399 MiB · 12 downloads".
+- `duration_seconds` can be null: then leave the duration out. Never show "0:00" or "unknown".
+- Clicking the card opens the pop-up.
+- **Hover and focus** (Tentative): the card changes to `--raised`, the image grows to 1.04 inside its box
+  and a play icon appears on it.
+- The duration and the play icon sit on black at 60% or darker, in `--text`, so they can be read on any
+  image.
+- **Menu button** (three dots, accessible name "Options for" and the clip title), always visible, with
+  "Quick preview" (opens the pop-up) and "Download".
+- The menu opens on click, closes on Escape or a click outside, and gives focus back to its button. The
+  arrow keys move between items.
+- Hovering never plays a video or asks the API for a link.
+
+## Thumbnail placeholder
+Used when `thumbnail_url` is null or missing, or the image fails to load. A plain `--raised` box in the
+same shape. No stock picture and no broken-image icon.
+- **Show card:** nothing else in the box, because the title and label already sit on top of it.
+- **Clip card:** the first letter of the title in `--muted`, because the title is below the image.
+
+## Pop-up
+- A `<dialog>` opened with `showModal()`. At most 960px wide, 24px from the edges, or the full screen
+  under 600px wide. The page behind is dimmed with black at 70% and doesn't scroll.
+- From top to bottom: the title and a Close button, the 16:9 player (`<video controls>`), then size,
+  duration and the main button, "Download".
+- It asks for a fresh preview link every time it opens. Tentative: the video doesn't start by itself.
+- Closes with the Close button, Escape or a click outside. Closing stops the video and gives focus back
+  to the card that opened it. Focus stays inside while it is open.
+- **Download:** one click asks for one download link. The button reads "Getting link…" and can't be
+  clicked again until the answer arrives.
+
+## Buttons and inputs
+- **Main button:** `--accent` with `--on-accent` text. At most one on screen per task.
+- **Second button:** no fill, a `--control` border and `--text`.
+- **Input:** `--surface` with a `--control` border.
+- **Focus:** a 2px `--focus` outline, 2px away from the item, using `:focus-visible`. Never remove it
+  without a replacement. Show cards draw it inside (see Show card).
+- **Disabled:** still readable, with the reason or progress in its text.
+- Icons are simple inline SVG drawn for this project, one line style, 20px. No icon library, no emoji.
+
+## Movement (Tentative)
+- Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
+- Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
+- With `prefers-reduced-motion: reduce`, nothing grows or slides. Changes happen at once.
+
+## Loading, empty and error states
+Every view that asks the API for something has all three. Wording is Tentative.
+
+**Loading:** grey card shapes in the real grid, so the page doesn't jump. They don't shimmer. In the
+pop-up, the player box says "Loading preview…".
+
+| Where | Case | Message | Action |
+|---|---|---|---|
+| Home | no shows at all | "No shows yet." | none |
+| Home | nothing matches | "No shows match your search." | "Clear search and filter" |
+| Home | can't load | "We couldn't load the shows." | "Try again" |
+| Show page | no clips | "This show has no clips yet." | "Back to shows" |
+| Show page | 404 | "We couldn't find that show." | "Back to shows" |
+| Show page | can't load | "We couldn't load the clips." | "Try again" |
+| Pop-up | clip not found (404) | "This clip is no longer available." | "Close" |
+| Pop-up | no link | "We couldn't get this video." | "Try again" |
+| Pop-up | won't play, or the link expired | "The video stopped working." | "Try again" (asks for a fresh link) |
+| Download | no link | "We couldn't start the download." | "Try again" |
+
+- An error appears where the content would have been, not in a browser alert. The rest of the page
+  keeps working.
+- Never show raw API text, a status code or HTML from an error page.
+- Errors use `role="alert"`.
+
+## Writing
+- Short, plain sentences. Say what happened and what to do next.
+- A button says what it does, and keeps the same name everywhere: "Download", never "Get it".
+- Sizes use MiB, rounded: "399 MiB". Durations read "23:40" or "1:02:05". Counts: "1 download",
+  "12 downloads".
+
+## Check before a PR
+- 1440px and 768px screenshots, and a look at 375px. No sideways scrolling, cut-off or overlapping text.
+- The whole page works with the keyboard alone, with focus always visible.
+- Every state above that the change touches has been opened in a real browser.
+- Thumbnails have empty alt text (`alt=""`), because the title is always written on or below them. A
+  screen reader would otherwise say it twice.
+
+## Not covered yet
+- The anime search page. It gets its own section before it is built, including the notice that the
+  visitor's image is sent to trace.moe.
