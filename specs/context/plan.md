@@ -5,7 +5,7 @@ settles one, recorded in specs/decisions.md.
 
 ## What it does, step by step
 1. **Shows list (home page):** the site calls `GET /shows?limit=100` and shows every show, stored and
-   Mega, in a grid with show search and A-Z sort. The default page of 10 would cut off the 38 Mega
+   Mega, in a grid with show search, A-Z sort and one filter ("Watch here" / "Opens on Mega"). The default page of 10 would cut off the 38 Mega
    shows.
 2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
    grid of clips.
@@ -98,9 +98,8 @@ Live data, for reference and fixtures only. Agents never call the live API.
 Mateo decides. Until then agents use the default, marked Tentative.
 1. **Frontend stack.** Default: plain HTML/CSS/JavaScript with no build step (matches the current
    site and GitHub Pages).
-2. **Look and structure.** **Decided by Mateo, 2026-12-26** (#1, decisions.md): dark theme, with the
-   layout and feel of animeclips.online. Still open: whether there is a light mode too. Default: dark
-   first, with a light mode, because AGENTS.md checks both.
+2. **Look and structure.** **Decided by Mateo, 2026-12-26** (#1, decisions.md): dark only, with
+   the layout and feel of animeclips.online.
 3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
    handles hosting and HTTPS.
 4. **Where the Mega link list lives.** Default: a data file in frontend/ that Mateo provides.
