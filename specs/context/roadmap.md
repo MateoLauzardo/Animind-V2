@@ -9,29 +9,24 @@ Each agent takes the next issue of its lane that isn't blocked. The issue has th
 
 | Order | Issue | Lane | What | Blocked by |
 |---|---|---|---|---|
-| 1 | #51 | ui | tiles that tilt, glow and dim (PR #59) | |
-| 2 | #78 | ui | tiles rise into place when the page opens | #51 |
-| 3 | #52 | ui | smooth search, filter and sort | #78 |
-| 4 | #53 | ui | "Surprise me" button | #52 |
-| 5 | #60 | ui | clip pop-up with preview and download | |
-| 6 | #61 | ui | three-dots menu on clip cards | #60 |
-| 7 | #62 | ui | previous and next in the pop-up | #60 |
-| 8 | #64 | db | `clips.thumbnail_key` | |
-| 9 | #65 | backend | `thumbnail_url` on both lists | #64 |
-| 10 | #66 | backend | admin routes for thumbnails | #65 |
-| 11 | #67 | ui | thumbnails on the site | #65 |
-| 12 | #68 | backend | frame-grab script, run only by Mateo | #66 |
-| 13 | #63 | ui | anime image search page (trace.moe) | |
-| 14 | #69 | backend | popular clips | |
-| 15 | #70 | backend | clip search | |
-| 16 | #71 | backend | upload limit | |
-| 17 | #72 | ui | popular clips on the home page | #60, #69 |
-| 18 | #73 | ui | clips in the home page search | #60, #70 |
-| 19 | #74 | ui | every page at every width | #63, #67, #73 |
-| 20 | #75 | ui | accessibility of every page | #74 |
+| 1 | #78 | ui | tiles rise into place when the page opens | |
+| 2 | #52 | ui | smooth search, filter and sort | #78 |
+| 3 | #53 | ui | "Surprise me" button | #52 |
+| 4 | #61 | ui | three-dots menu on clip cards | |
+| 5 | #62 | ui | previous and next in the pop-up | |
+| 6 | #65 | backend | `thumbnail_url` on the clip and show lists | |
+| 7 | #66 | backend | admin routes for thumbnails | #65 |
+| 8 | #67 | ui | thumbnails on the site | #65 |
+| 9 | #68 | backend | frame-grab script, run only by Mateo | #66 |
+| 10 | #70 | backend | clip search | |
+| 11 | #72 | ui | popular clips on the home page | |
+| 12 | #73 | ui | clips in the home page search | #70 |
+| 13 | #74 | ui | every page at every width | #67, #73 |
+| 14 | #75 | ui | accessibility of every page | #74 |
 
 Only Mateo: #76 (the thumbnails go live, after #66 and #68) and #77 (the site goes public).
-Backend-coder starts with #69 while #65 waits for the database.
+Also open: #84, ui-coder tries the pop-up on the local stack once Mateo's test clip is there.
+Merged from this list: #51, #60, #63, #64, #69, #71.
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.

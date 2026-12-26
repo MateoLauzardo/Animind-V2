@@ -217,16 +217,6 @@
   display: none; /* for browsers that don't know scrollbar-width */
 }
 
-/* The window waits a little lower until the visitor scrolls down to it (js/rise.js) */
-.show-window {
-  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
-}
-
-.show-window.waiting-to-rise {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
 /* The 16:9 box for an image. Without an image it is a plain placeholder */
 .thumbnail {
   position: relative;
@@ -742,16 +732,5 @@ html:has(.popup[open]) {
   .show-card img,
   .clip-card img {
     transform: none !important;
-  }
-
-  /* nothing grows, and the grid doesn't wait to rise */
-  .show-card img,
-  .clip-card img {
-    transform: none !important;
-  }
-
-  .show-window.waiting-to-rise {
-    opacity: 1;
-    transform: none;
   }
 }
