@@ -60,10 +60,13 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - After a db PR merges, backend work that needs it waits until the migration is on animind_test.
 
 ## Test run order
-- Nobody is waiting.
+The lead hands out the slot by message, in the order it is asked for.
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: merged: #51, #60 pop-up, #63 image search, #64 thumbnail column, #69 popular clips, #71 upload
+  limit. The reviewer ran main at 3826113: 330 backend and 122 frontend tests passed, none skipped, CI
+  green. ui-coder is on #78, backend-coder on #65. #84 waits for Mateo's hosts file line and test clip. GO.
 - 2026-12-26: Mateo: "no phases, just do the work". All remaining work is filed: #52, #53 and #60 to #78, in
   the order of roadmap.md. db-coder starts #64, backend-coder #69, ui-coder #78 once PR #59 (approved) is
   merged. Phase 4 was tagged `checkpoint-phase-4` at b6397af; Mateo confirmed the Mega links. GO.

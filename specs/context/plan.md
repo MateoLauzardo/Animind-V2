@@ -90,6 +90,8 @@ specs/context/thumbnail-contract.md, and decisions.md records the approval.
 | Temporary link lifetime | 1 hour | app/s3_storage.py | no |
 | List cache time | 60 seconds | app/service.py | no |
 | Allowed websites | `CORS_ORIGINS`, empty means none | app/config.py | no |
+| Uploads per visitor | `UPLOAD_LIMIT`, 10; 0 turns it off | app/config.py | yes |
+| Period for that limit | `UPLOAD_LIMIT_SECONDS`, 3600; 0 turns it off | app/config.py | yes |
 
 ## Real examples (answer key)
 Live data, for reference and fixtures only. Agents never call the live API.
