@@ -213,6 +213,11 @@
   scrollbar-width: none;
 }
 
+/* a tile of the last row that rises from below doesn't make the grid longer */
+.show-window > .card-grid {
+  overflow: clip;
+}
+
 .show-window::-webkit-scrollbar {
   display: none; /* for browsers that don't know scrollbar-width */
 }
