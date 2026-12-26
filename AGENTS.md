@@ -106,7 +106,7 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 
 ## Tests
 1. Every rule the app applies needs a test, using real examples from specs/context/plan.md where they exist.
-2. A phase isn't done until its real-example test passes.
+2. An issue isn't done until its real-example test passes, if it has one.
 3. Use fakes for parts that aren't merged yet. Tests never make live calls to outside services.
 4. Run the full test suite, not just the new tests, before every PR.
 5. When unsure what the right expected value is, stop and ask the lead instead of guessing.
@@ -137,8 +137,8 @@ Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
 7. A new library or service needs a reason in the PR and a line in docs/tech-stack.md.
 8. Secrets go in env vars or a secret store, never in code or committed config.
 9. If files disagree, flag both sides; don't pick one.
-10. Work runs in the phases of specs/context/roadmap.md. When a phase is done, the lead tags the
-    commit the reviewer checked on main: `checkpoint-phase-<n>`.
+10. There are no phases (Mateo, 2026-12-26). All work is filed, in the one ordered list in
+    specs/context/roadmap.md. Take the next issue of your lane that isn't blocked.
 11. Numbers in now.md come from command output, never from memory.
 
 **Questions for Mateo go through the lead.** Never ask Mateo to comment on an issue or PR.
