@@ -8,9 +8,12 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 1. Data and image files for the 38 Mega shows: title, image (16:9, about 800px wide, under 150 KB), Mega link. The Mega-shows issue isn't filed until they are here.
 2. Branch protection on main is off. Default: agents still never push to main.
 3. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
-4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+4. Redeploy the API after PR #22 is merged (#25). Until then the live API accepts `POST /shows` without a key.
+5. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 
 ## Log
+- [open] 2026-12-26, backend-coder (#25): Mateo redeploys the API after PR #22 (#14) is merged. Until then
+  the live `POST /shows` still works without the admin key. After it, creating shows needs `X-Admin-Key`.
 - [done, Mateo: white accent, keep the rest as written] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
   wide 16:9, cropped to fit (decisions.md). Accent colour: amber `#FFB23E` on near-black. Logo and fonts: none, so "Animind" as
   plain text in the visitor's system font. Screenshots: the layout follows the written description.
