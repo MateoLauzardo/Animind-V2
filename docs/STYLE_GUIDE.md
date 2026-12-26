@@ -88,8 +88,8 @@ The device's own font (Mateo, #3). Nothing is downloaded.
 - Page: at most 1280px wide, centred. Side margin 32px, or 24px under 600px wide. The show grid is in
   this column too, with empty space on both sides (Mateo, 2026-12-26, #47). It never touches the edges
   of the window.
-- Whether the header and the hero video are also in the column is open: Mateo chooses from screenshots
-  in #47. Until then they use the full width.
+- The header and the hero video are not in the column: they use the full width of the window (Mateo's
+  choice from screenshots, #47).
 - Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
   on filter and sort chips.
 - Shadows only on things that float: the menu and the pop-up.
