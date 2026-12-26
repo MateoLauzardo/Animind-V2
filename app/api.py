@@ -112,6 +112,18 @@ def create_app(service, admin_key, cors_origins=None):
 
 
 
+    # /clips/search?q=episode 25
+    @app.route("/clips/search", methods=["GET"])
+    def search_clips_route():
+
+        text = request.args.get("q", default="")
+        limit = request.args.get("limit", default=10, type=int)
+        offset = request.args.get("offset", default=0, type=int)
+
+        return jsonify(service.search_clips(text, limit, offset))
+
+
+
     @app.route("/clips/<int:clip_id>/download", methods=["GET"])
     def download_clip_route(clip_id:int):
 
