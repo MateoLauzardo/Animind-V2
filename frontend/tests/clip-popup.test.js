@@ -200,3 +200,145 @@ test("when the download can't start, the video stays and Try again asks once mor
   assert.equal(asked(DOWNLOAD).length, 2);
   assert.equal(visited.length, 1);
 });
+
+
+//SECTION - previous and next
+
+function previewOf(id) {
+  return `http://localhost:5000/clips/${id}/preview-url`;
+}
+
+// opens a clip of One Piece's 15, each with its own card
+function openInGrid(id) {
+  const cards = new Map(onePieceClips.map((clip) => [clip, fakeDocument.createElement("button")]));
+  const clip = onePieceClips.find((one) => one.id === id);
+  const opener = fakeDocument.createElement("button");
+  const popup = openClipPopup(clip, opener, onePieceClips, (other) => cards.get(other));
+  return {
+    popup, opener,
+    cardOf: (wanted) => cards.get(onePieceClips.find((one) => one.id === wanted)),
+    previous: findButton(popup, "Previous"),
+    next: findButton(popup, "Next"),
+    title: findAll(popup, (part) => part.tag === "h2")[0],
+  };
+}
+
+function press(key, more = {}) {
+  fakeDocument.dispatchEvent(Object.assign(new Event("keydown"), { key: key }, more));
+}
+
+test("Next from Episode 25 opens the clip after it, with one new preview and no download", async () => {
+  const { popup, next, title } = openInGrid(12);
+  await answerLast(PREVIEW, 200, { url: "http://storage.test/12.mp4" });
+  const old = findVideo(popup);
+  click(next);
+
+  assert.equal(title.textContent, "Test episode 13");
+  assert.ok(popup.textContent.includes("391 MiB"));
+  assert.equal(old.paused, true);
+  assert.equal(old.src, undefined);
+  assert.deepEqual(requests.map((request) => request.address), [PREVIEW, previewOf(13)]);
+
+  await answerLast(previewOf(13), 200, { url: "http://storage.test/13.mp4" });
+  assert.equal(findVideo(popup).src, "http://storage.test/13.mp4");
+  assert.equal(findVideo(popup).attributes["aria-label"], "Test episode 13");
+  assert.equal(requests.length, 2);
+  popup.close();
+});
+
+test("the first clip has no Previous and the last one has no Next", () => {
+  const first = openInGrid(1);
+  assert.equal(first.previous.attributes["aria-disabled"], "true");
+  assert.equal(first.next.attributes["aria-disabled"], "false");
+  click(first.previous);
+  assert.equal(first.title.textContent, "Test episode 1");
+  first.popup.close();
+
+  const last = openInGrid(14);
+  assert.equal(last.next.attributes["aria-disabled"], "false");
+  click(last.next);
+  assert.equal(last.next.attributes["aria-disabled"], "true");
+  assert.equal(last.previous.attributes["aria-disabled"], "false");
+  click(last.next);
+  assert.equal(last.title.textContent, "Test episode 15");
+  assert.equal(requests.length, 3); // clips 1, 14 and 15
+  last.popup.close();
+});
+
+test("after quick clicks on Next only the last clip is displayed", async () => {
+  const { popup, next } = openInGrid(1);
+  click(next);
+  click(next);
+  await answerLast(previewOf(3), 200, { url: "http://storage.test/3.mp4" });
+  // the answers for the clips before come late
+  await answerLast(previewOf(1), 200, { url: "http://storage.test/1.mp4" });
+  await answerLast(previewOf(2), 500, { error: "broken" });
+
+  assert.equal(findVideo(popup).src, "http://storage.test/3.mp4");
+  assert.ok(!popup.textContent.includes("We couldn't"));
+  popup.close();
+});
+
+test("the arrow keys go to the clip before and after, but not on the video", async () => {
+  const { popup, title } = openInGrid(12);
+  await answerLast(PREVIEW, 200, { url: "http://storage.test/12.mp4" });
+  const onVideo = new Event("keydown");
+  Object.defineProperty(onVideo, "target", { value: findVideo(popup) });
+  fakeDocument.dispatchEvent(Object.assign(onVideo, { key: "ArrowRight" }));
+  assert.equal(title.textContent, "Episode 25");
+
+  press("ArrowRight", { altKey: true }); // the browser's own Forward
+  press("ArrowRight", { repeat: true }); // the key is held down
+  assert.equal(title.textContent, "Episode 25");
+
+  press("ArrowRight");
+  assert.equal(title.textContent, "Test episode 13");
+  press("ArrowLeft");
+  press("ArrowLeft");
+  assert.equal(title.textContent, "Test episode 11");
+
+  popup.close();
+  const before = requests.length;
+  press("ArrowRight");
+  assert.equal(requests.length, before);
+});
+
+test("closing gives the focus to the card of the last clip", () => {
+  const moved = openInGrid(12);
+  click(moved.next);
+  moved.popup.close();
+  assert.equal(fakeDocument.activeElement, moved.cardOf(13));
+
+  const back = openInGrid(12);
+  click(back.next);
+  click(back.previous);
+  back.popup.close();
+  assert.equal(fakeDocument.activeElement, back.opener);
+});
+
+test("a download of the clip before doesn't change the new one", async () => {
+  const { popup, next } = openInGrid(12);
+  click(findButton(popup, "Download"));
+  click(next);
+  assert.equal(findButton(popup, "Download").attributes["aria-disabled"], "false");
+
+  await answerLast(DOWNLOAD, 500, { error: "broken" });
+  assert.ok(!popup.textContent.includes("We couldn't start the download."));
+  popup.close();
+});
+
+test("a clip after one that is gone can be downloaded", async () => {
+  const { popup, next } = openInGrid(12);
+  await answerLast(PREVIEW, 404, { error: "clip not found: 12" });
+  assert.equal(findButton(popup, "Download"), undefined);
+  click(next);
+  assert.ok(findButton(popup, "Download"));
+  popup.close();
+});
+
+test("a single clip has no Previous or Next", () => {
+  const { popup } = open();
+  assert.equal(findButton(popup, "Previous"), undefined);
+  assert.equal(findButton(popup, "Next"), undefined);
+  popup.close();
+});

@@ -1,4 +1,4 @@
-// The pop-up where a visitor watches one clip and downloads it.
+// The pop-up where a visitor watches a clip, downloads it, and goes to the previous or next one.
 import { getPreviewLink } from "./api.js";
 import { startDownload } from "./clip-download.js";
 import { durationText, sizeText } from "./clip-text.js";
@@ -32,15 +32,33 @@ function closeOnClickOutside(popup) {
   });
 }
 
-// opener is the button that gets the focus back. Returns the dialog, so a page can close it
-export function openClipPopup(clip, opener) {
+// The button can keep the keyboard focus while it can't be used, so it isn't really disabled: it says that
+// it is, and a click does nothing
+function setUsable(button, usable) {
+  button.setAttribute("aria-disabled", String(!usable));
+}
+
+function makeStepButton(text, onClick) {
+  const button = makeButton("button", text);
+  button.setAttribute("aria-label", `${text} clip`);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+// Opens the pop-up with firstClip. Returns the dialog, so a page can close it.
+//   opener           the button that was clicked. It gets the focus back
+//   clips            the clips that Previous and Next go through, in the order of the grid
+//   buttonOf(clip)   the button of another clip, which gets the focus when that clip was the last one here
+export function openClipPopup(firstClip, opener, clips = [firstClip], buttonOf = () => opener) {
   const popup = make("dialog", "popup");
+  let clip = firstClip; // the one that is displayed now
+  let turn = 0; // goes up with every change of clip and when closing, so late answers can be ignored
   let video = null;
-  let closed = false;
   let downloading = false;
 
-  const title = make("h2", "popup-title", clip.title);
+  const title = make("h2", "popup-title");
   title.id = "popup-title";
+  title.setAttribute("aria-live", "polite"); // says the new title after Previous or Next
   popup.setAttribute("aria-labelledby", title.id);
   const closeButton = makeButton("icon-button");
   closeButton.setAttribute("aria-label", "Close");
@@ -53,11 +71,17 @@ export function openClipPopup(clip, opener) {
   player.tabIndex = -1; // it gets the focus when the button in it goes away
 
   const problem = make("div", "popup-problem"); // why the download didn't start
-  const details = [sizeText(clip.size_bytes), durationText(clip.duration_seconds)];
+  const previousButton = makeStepButton("Previous", () => step(-1));
+  const nextButton = makeStepButton("Next", () => step(1));
+  const details = make("span", "details");
   const downloadButton = makeButton("button main", "Download");
   const bottom = make("div", "popup-bottom");
-  bottom.append(
-    make("span", "details", details.filter((text) => text !== null).join(" · ")), downloadButton);
+  if (clips.length > 1) {
+    const steps = make("div", "popup-steps");
+    steps.append(previousButton, nextButton);
+    bottom.append(steps);
+  }
+  bottom.append(details, downloadButton);
 
   function stopVideo() {
     if (video) {
@@ -76,10 +100,11 @@ export function openClipPopup(clip, opener) {
 
   // asks for a new link every time, because a link only works for a while
   async function loadPreview() {
+    const myTurn = turn;
     player.replaceChildren(makeMessage("Loading preview…"));
     try {
       const link = await getPreviewLink(clip.id);
-      if (closed) {
+      if (turn !== myTurn) {
         return;
       }
       const newVideo = makeVideo(clip, link, () => {
@@ -93,7 +118,7 @@ export function openClipPopup(clip, opener) {
       player.replaceChildren(video);
     } catch (error) {
       console.error(error);
-      if (closed) {
+      if (turn !== myTurn) {
         return;
       }
       if (error.kind === "not-found") {
@@ -107,45 +132,94 @@ export function openClipPopup(clip, opener) {
     }
   }
 
-  // The button keeps the keyboard focus while it waits, so it isn't really disabled: it says that it is,
-  // and a click does nothing
+  function setDownloading(value) {
+    downloading = value;
+    setUsable(downloadButton, !value);
+    downloadButton.textContent = value ? "Getting link…" : "Download";
+  }
+
   async function download() {
     if (downloading) {
       return;
     }
-    downloading = true;
-    downloadButton.setAttribute("aria-disabled", "true");
-    downloadButton.textContent = "Getting link…";
+    const myTurn = turn;
+    setDownloading(true);
     problem.replaceChildren();
 
     try {
       await startDownload(clip.id);
     } catch (error) {
       console.error(error);
+      if (turn !== myTurn) {
+        return; // the message would be about another clip
+      }
       problem.replaceChildren(
         makeErrorMessage("We couldn't start the download.", "Try again", () => {
           downloadButton.focus();
           download();
         }));
     }
-    downloading = false;
-    downloadButton.setAttribute("aria-disabled", "false");
-    downloadButton.textContent = "Download";
+    if (turn === myTurn) {
+      setDownloading(false);
+    }
   }
   downloadButton.addEventListener("click", download);
 
+  function display(newClip) {
+    clip = newClip;
+    turn += 1;
+    stopVideo();
+    // the parts that go away can't keep the focus
+    if (player.contains(document.activeElement) || problem.contains(document.activeElement)) {
+      player.focus();
+    }
+
+    const place = clips.indexOf(clip);
+    title.textContent = clip.title;
+    details.textContent = [sizeText(clip.size_bytes), durationText(clip.duration_seconds)]
+      .filter((text) => text !== null).join(" · ");
+    setUsable(previousButton, place > 0);
+    setUsable(nextButton, place < clips.length - 1);
+    problem.replaceChildren();
+    setDownloading(false);
+    if (!bottom.contains(downloadButton)) { // the clip before was gone
+      bottom.append(downloadButton);
+    }
+    loadPreview();
+  }
+
+  // -1 for the previous clip, 1 for the next one. Before the first and after the last there is nothing
+  function step(by) {
+    const newClip = clips[clips.indexOf(clip) + by];
+    if (newClip) {
+      display(newClip);
+    }
+  }
+
+  // On the video the arrow keys skip through it. With Alt they are the browser's own Back and Forward
+  function useKey(event) {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!by || event.target === video || event.repeat
+        || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    step(by);
+  }
+  document.addEventListener("keydown", useKey); // the focus isn't always on something in the pop-up
+
   // runs for every way of closing: the button, Escape, a click outside, or another address
   popup.addEventListener("close", () => {
-    closed = true;
+    turn += 1;
     stopVideo();
+    document.removeEventListener("keydown", useKey);
     popup.remove();
-    opener.focus();
+    (clip === firstClip ? opener : buttonOf(clip)).focus();
   });
   closeOnClickOutside(popup);
 
   popup.append(top, player, problem, bottom);
   document.body.append(popup);
   popup.showModal();
-  loadPreview();
+  display(firstClip);
   return popup;
 }
