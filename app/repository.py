@@ -65,6 +65,10 @@ class ClipRepository(ABC):
         pass
 
     @abstractmethod
+    def search(self, text, limit, offset):
+        pass
+
+    @abstractmethod
     def approve(self, clip_id):
         pass
 
@@ -267,6 +271,15 @@ class InMemoryClipRepository(ClipRepository):
         # the minus puts the biggest download count first
         approved_sorted = sorted(approved, key=lambda clip: (-clip["download_count"], clip["id"]))
         return approved_sorted[offset : offset + limit]
+
+    # approved clips whose title contains the text in any letter case, ordered by show, then id
+    def search(self, text, limit, offset):
+        matching = []
+        for clip in self.__clip_dict.values():
+            if clip["status"] == "approved" and text.lower() in clip["title"].lower():
+                matching.append(dict(clip))
+        matching_sorted = sorted(matching, key=lambda clip: (clip["show_id"], clip["id"]))
+        return matching_sorted[offset : offset + limit]
 
     def approve(self, clip_id):
         if clip_id not in self.__clip_dict:

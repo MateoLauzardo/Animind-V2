@@ -165,6 +165,20 @@ class InvalidPaginationError(ClipServiceError):
     
     
        
+class InvalidSearchError(ClipServiceError):
+
+    status_code = 400
+
+    def __init__(self, reason):
+        self.__reason = reason
+        super().__init__(f"invalid search: {reason}")
+
+    @property
+    def reason(self):
+        return self.__reason
+
+
+
 class UnauthorizedError(ClipServiceError):
     status_code = 401
 
