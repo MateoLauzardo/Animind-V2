@@ -2,7 +2,7 @@
 
 Phases in the order they run: 0, 1, 4, 2, 3, 5 (Mateo moved the Mega shows up on 2026-12-26; the
 numbers stay the same). The lead files issues for the current phase only, about one per numbered task.
-Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
+Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
@@ -34,7 +34,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   3. ui-coder: API client: lists, paging, and one way to report errors, including error bodies that
      aren't JSON.
   4. ui-coder: shows list page (home), requesting `?limit=100`, with show search and A-Z sort in the
-     browser, loading, empty and error states and a placeholder for a missing poster.
+     browser (built so Phase 4 can add the Mega list to the same search and sort), loading, empty and
+     error states and a placeholder for a missing image.
   5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
      null) and download count. Same three states, plus "show not found" for a 404.
   6. ui-coder: a frontend job in the existing CI that runs `node --test` (shared file .github/; the two
@@ -49,18 +50,22 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 4: Mega shows
 - **Goal:** shows we don't store sit next to the ones we do.
-- **Lanes:** ui. Needs the data file from Mateo.
+- **Lanes:** ui. **Starts only when Mateo has supplied the data and the images.**
 - **Tasks:**
-  1. A data file with the Mega links, filled in by Mateo.
+  1. The data file in frontend/ (title, Mega link and image name for each show) and the image files in
+     `frontend/images/`, both supplied by Mateo first. Agents download nothing and make nothing up.
+     Every Mega show has its image from this first issue: 16:9, cropped to fit, about 800px wide and
+     under 150 KB. The home page joins this list with `GET /shows`, and search and sort run in the
+     browser over both.
   2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
      that Mega limits free downloads.
   3. The show grid's filter: "Watch here" or "Opens on Mega".
-- **Needs from Mateo:** the data for the 38 shows (title, thumbnail image, Mega link), and a row in
-  `shows` for each one, created with `POST /shows` and the admin key.
-- **Images:** show thumbnails arrive in Phase 3, so until then Mega shows have the plain placeholder.
-- **Real-example test:** one show from Mateo's file opens the right Mega folder page, and
-  "Opens on Mega" hides One Piece.
-- **Done when:** every show in the data file opens its Mega folder and no link was made up.
+- **Needs from Mateo, before the issue is filed:** the title, image file and Mega link of each of the 38
+  shows. No database rows: Mega shows live only in the data file (decisions.md, 2026-12-26).
+- **Real-example test:** one show from Mateo's file shows its image and opens the right Mega folder
+  page, and "Opens on Mega" hides One Piece.
+- **Done when:** every show in the data file shows its image and opens its Mega folder, and no link was
+  made up.
 
 ## Phase 2: Clip pop-up
 - **Goal:** a visitor can watch and download a clip.
@@ -75,7 +80,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 - **Done when:** preview and download work against the local stack.
 
 ## Phase 3: Thumbnails
-- **Goal:** shows and clips have images.
+- **Goal:** AWS shows (One Piece) and their clips have images from the backend. Mega shows already have
+  theirs from the frontend data file (Phase 4).
 - **Lanes:** db, then backend, then ui, then the script. Contract: specs/context/thumbnail-contract.md
   (approved 2026-12-25).
 - **Tasks:**
@@ -85,7 +91,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   3. backend-coder: `PUT /admin/shows/<slug>/thumbnail` and `PUT /admin/clips/<id>/thumbnail`.
      They need the admin key, use the existing error types, check the image type and that the file
      is in storage, and clear the cached lists. Deleting a clip also deletes its thumbnail file.
-  4. ui-coder: the show thumbnail on the shows list and the clip thumbnails on the show page, with a
+  4. ui-coder: the AWS show's thumbnail on the shows list and the clip thumbnails on the show page, with a
      plain placeholder when the value is null or the image fails to load.
   5. Frame-grab script in tooling/ that Mateo runs on his PC: a random time between 10% and 90% of
      the video, one ffmpeg frame as a jpg about 640px wide, upload it as
@@ -93,7 +99,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
      test it with fakes, but never run it. The admin key is never stored in the repo. Lane:
      `backend`, Tentative (decisions.md, 2026-12-26).
 - **Needs from Mateo:** run the migration on the local animind database and on RDS before deploying
-  the new API; install ffmpeg on his PC; pick and upload the show images; run the script for clips.
+  the new API; install ffmpeg on his PC; pick and upload the image for One Piece; run the script for clips.
 - **Real-example test:** One Piece in the local stack or a fixture: clip 12 with a thumbnail returns
   a link, a clip without one returns null, and all 15 still list. The script, with fakes, picks a
   time between 10 and 90 seconds for a 100-second video.
