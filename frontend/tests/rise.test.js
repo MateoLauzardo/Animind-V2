@@ -152,10 +152,9 @@ test("a tile further down waits, and rises once when it comes into view", async 
 
 test("tiles without a link each rise once", async () => {
   const openHomePage = await loadPage();
-  const grid = makeGrid([750, 850, 950]);
+  const grid = makeGrid([400, 750, 850]); // the first one is in view, and the others still have to wait
   openHomePage(grid);
-  assert.deepEqual(findHidden(grid), [true, true, true]);
-  scrollTo(grid.children[0]);
+  assert.deepEqual(findHidden(grid), [false, true, true]);
   scrollTo(grid.children[1], grid.children[2]);
   assert.deepEqual(countRises(grid), [1, 1, 1]);
 });
