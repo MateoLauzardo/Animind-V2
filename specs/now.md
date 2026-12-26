@@ -1,4 +1,4 @@
-**HOLD: planning only. No issues are filed and no code is written until Mateo writes GO here.**
+**GO: Mateo has approved. The lead files the Phase 0 issues and the agents start.**
 
 # Now
 
