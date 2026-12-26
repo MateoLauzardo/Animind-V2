@@ -40,7 +40,7 @@ def client(service):
 ##SECTION - a good request returns 201 and the new show
 def test_create_show_returns_201(client):
 
-    response = client.post("/shows", json={"slug": "naruto", "title": "Naruto"})
+    response = client.post("/shows", json={"slug": "naruto", "title": "Naruto"}, headers=ADMIN)
 
     assert response.status_code == 201
 
@@ -50,10 +50,29 @@ def test_create_show_returns_201(client):
     assert body["title"] == "Naruto"
 
 
+##SECTION - no key returns 401 and no show is created
+def test_create_show_without_key_returns_401(client, service):
+
+    response = client.post("/shows", json={"slug": "naruto", "title": "Naruto"})
+
+    assert response.status_code == 401
+    assert response.get_json() == {"error": "unauthorized"}
+    assert service.list_shows(10, 0) == []
+
+
+##SECTION - a wrong key returns 401 and no show is created
+def test_create_show_with_wrong_key_returns_401(client, service):
+
+    response = client.post("/shows", json={"slug": "naruto", "title": "Naruto"}, headers={"X-Admin-Key": "nope"})
+
+    assert response.status_code == 401
+    assert service.list_shows(10, 0) == []
+
+
 ##SECTION - a bad slug returns 400 (InvalidSlugError)
 def test_create_show_bad_slug_returns_400(client):
 
-    response = client.post("/shows", json={"slug": "Bad Slug", "title": "x"})
+    response = client.post("/shows", json={"slug": "Bad Slug", "title": "x"}, headers=ADMIN)
 
     assert response.status_code == 400
     assert "error" in response.get_json()
@@ -62,8 +81,8 @@ def test_create_show_bad_slug_returns_400(client):
 ##SECTION - same slug twice returns 409 (DuplicateSlugError)
 def test_create_show_duplicate_returns_409(client):
 
-    client.post("/shows", json={"slug": "naruto", "title": "Naruto"})
-    response = client.post("/shows", json={"slug": "naruto", "title": "Duplicate"})
+    client.post("/shows", json={"slug": "naruto", "title": "Naruto"}, headers=ADMIN)
+    response = client.post("/shows", json={"slug": "naruto", "title": "Duplicate"}, headers=ADMIN)
 
     assert response.status_code == 409
 
@@ -71,7 +90,7 @@ def test_create_show_duplicate_returns_409(client):
 ##SECTION - no body at all returns 400, not a crash
 def test_create_show_no_body_returns_400(client):
 
-    response = client.post("/shows")
+    response = client.post("/shows", headers=ADMIN)
 
     assert response.status_code == 400
 
@@ -79,7 +98,7 @@ def test_create_show_no_body_returns_400(client):
 ##SECTION - a body with a title but no slug returns 400
 def test_create_show_missing_slug_returns_400(client):
 
-    response = client.post("/shows", json={"title": "Naruto"})
+    response = client.post("/shows", json={"title": "Naruto"}, headers=ADMIN)
 
     assert response.status_code == 400
 
@@ -99,8 +118,8 @@ def test_list_shows_empty_returns_200(client):
 ##SECTION - created shows show up in the list
 def test_list_shows_returns_created_shows(client):
 
-    client.post("/shows", json={"slug": "naruto", "title": "Naruto"})
-    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
+    client.post("/shows", json={"slug": "naruto", "title": "Naruto"}, headers=ADMIN)
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"}, headers=ADMIN)
 
     response = client.get("/shows")
 
@@ -115,9 +134,9 @@ def test_list_shows_returns_created_shows(client):
 ##SECTION - limit and offset in the URL are respected
 def test_list_shows_paginates(client):
 
-    client.post("/shows", json={"slug": "one-piece", "title": "One Piece"})
-    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
-    client.post("/shows", json={"slug": "naruto", "title": "Naruto"})
+    client.post("/shows", json={"slug": "one-piece", "title": "One Piece"}, headers=ADMIN)
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"}, headers=ADMIN)
+    client.post("/shows", json={"slug": "naruto", "title": "Naruto"}, headers=ADMIN)
 
     response = client.get("/shows?limit=2&offset=1")
 
@@ -463,7 +482,7 @@ def test_upload_clip_missing_show_returns_404(client):
 
 ##SECTION - a request bigger than the limit gets a clean JSON 413, not an HTML error page
 def test_upload_over_request_limit_returns_413(client):
-    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"}, headers=ADMIN)
     client.application.config["MAX_CONTENT_LENGTH"] = 100
 
     response = client.post(
@@ -478,7 +497,7 @@ def test_upload_over_request_limit_returns_413(client):
 
 ##SECTION - a request under the limit still uploads normally
 def test_upload_under_request_limit_still_works(client):
-    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"})
+    client.post("/shows", json={"slug": "jjk", "title": "Jujutsu Kaisen"}, headers=ADMIN)
     client.application.config["MAX_CONTENT_LENGTH"] = 10000
 
     response = client.post(
