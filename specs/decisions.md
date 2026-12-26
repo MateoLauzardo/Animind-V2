@@ -3,6 +3,8 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: branch protection on main stays off for now. It is to be turned on before the site
+  goes public (now.md). Agents still never push to main.
 - 2026-12-26, Mateo (#23): **style preview approved** as it is, including the show images under 60% black
   and the card sizes (5 across at 1440px, 3 at 768px).
 - 2026-12-26, Mateo: **hero video at the top of the home page**, from his own file (Animind_Website.mp4, 5.5

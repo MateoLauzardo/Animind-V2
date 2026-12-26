@@ -6,10 +6,9 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Images for the Mega shows (16:9, about 800px wide, under 150 KB each), and about 12 more shows. The Mega-shows issue isn't filed until the images are here.
-2. Branch protection on main is off. Default: agents still never push to main.
-3. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
-4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-5. Copy Animind_Website.mp4 to `frontend/media/hero.mp4`, but only when the lead says #19 is merged.
+2. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
+3. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+4. Copy Animind_Website.mp4 to `frontend/media/hero.mp4`, but only when the lead says #19 is merged.
 
 ## Log
 - [open] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.
@@ -48,7 +47,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
   Windows hosts file? No code change. Local stack only. Default: nothing changes; needed by Phase 2.
 - [done, Mateo: leave it as it is] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
   Non-negotiable 9 requires of every migration. Mateo: add one? Default: leave it as it is.
-- [open] 2026-12-26, lead (no issue): GitHub shows main as not protected. Mateo: turn on branch
+- [done, Mateo: off for now, on before the site goes public] 2026-12-26, lead (no issue): GitHub shows main as not protected. Mateo: turn on branch
   protection (require a PR and CI). Default: agents still never push to main.
 - [done, banner set to GO in 5b14b30] 2026-12-26, lead and db-coder (no issue): specs/now.md disagrees with itself. Commit
   1487fa3 ("GO", by Mateo) changed only the newest Status line from HOLD to GO; the banner on line 1

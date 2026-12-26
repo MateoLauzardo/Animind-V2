@@ -14,12 +14,14 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
       `type:feature`, `type:bug`, `type:task`. All 11 seen with `gh label list` on 2026-12-26.
 - [x] Review and commit the lead's planning changes from 2026-12-25 and 2026-12-26 (specs/,
       AGENTS.md, owners/mateo.md): commit b3d2fc1, on origin/main.
-- [ ] Turn on branch protection for main: require a PR and require CI to pass. GitHub
-      showed main as not protected on 2026-12-26.
 - [x] Set the test environment variables (names in AGENTS.md, Commands) and restart the crew tabs. All
       six seen set in the lead's tab on 2026-12-26, with DATABASE_URL on animind_test.
 - [x] Start the local services: postgres, minio and redis seen healthy on 2026-12-26.
 - [ ] Answer specs/inbox.md, or accept the defaults.
+
+## To do before the site goes public (Mateo)
+- [ ] Turn on branch protection for main: require a PR and the three CI checks `test`, `frontend` and
+      `docker-build`. Off for now, by Mateo's choice on 2026-12-26. Agents still never push to main.
 
 ## Machine setup (Mateo)
 - Python packages are in the repo's .venv, not in the `python` on PATH. Run the checks with
