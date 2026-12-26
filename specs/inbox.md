@@ -5,18 +5,16 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. **The UI fast lane:** yes or no? The proposal is below. Default until then: nothing changes.
-2. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up anything.
-3. Local setup: the `minio` hosts-file line, needed to try the pop-up on the local stack (#84). Mateo adds it.
-4. One small playable clip, uploaded and approved locally, for the same check (#84).
-5. The thumbnails go live (#76): migration, deploy, the One Piece image, the script. The lead says when.
-6. The site goes public (#77): hosting, HTTPS, branch protection, one real trace.moe search.
-7. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
+1. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up anything.
+2. Local setup: the `minio` hosts-file line, needed to try the pop-up on the local stack (#84). Mateo adds it.
+3. One small playable clip, uploaded and approved locally, for the same check (#84).
+4. The thumbnails go live (#76): migration, deploy, the One Piece image, the script. The lead says when.
+5. The site goes public (#77): hosting, HTTPS, branch protection, one real trace.moe search.
+6. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
 
-## Proposal: UI fast lane (waits for Mateo, not in force)
+## UI fast lane (Mateo said yes on 2026-12-26)
 2026-12-26, asked for by Mateo: one PR per change is too slow for visual work. Written by the lead.
-**Default until Mateo decides: nothing changes.** On a yes, the lead makes the edit below in a docs PR.
-The fast lane starts when Mateo has merged that PR.
+In force once the PR that adds the section to AGENTS.md (#97) is merged. The undo and the risks stay here.
 
 ### How it works
 1. Mateo tells ui-coder in its own tab what to change. No issue, no question through the lead.
@@ -28,37 +26,7 @@ The fast lane starts when Mateo has merged that PR.
 ### Exact edit to AGENTS.md
 One edit, in its own commit: this new section goes between "## Working" and "## Review". No existing
 line changes, because the section names the rules it replaces.
-```
-## UI fast lane
-Only for visual changes that Mateo asks ui-coder for directly. Only files in frontend/, and in there not the
-API address (frontend/js/config.js) or the code that calls the API. Everything else goes the normal way:
-app/, db/, tests/, tooling/, docs/, specs/, .github/, .claude/, AGENTS.md and CLAUDE.md.
-1. One long-lived branch, `mateo-ui/live`, in its own worktree. Only ui-coder pushes to it, never with force.
-2. Mateo says in ui-coder's tab what to change. No issue is needed. ui-coder commits each change on its own
-   right away, with Mateo's words in the commit message, and shows a screenshot path in chat.
-3. Before each commit: only `node --test "frontend/tests/*.test.js"`. It must pass. New behaviour gets a test.
-4. No PR is open while Mateo is still changing things. A batch goes out when Mateo says "batch"; ui-coder
-   suggests one at least once a day and after about 10 changes. ui-coder brings main into the branch,
-   checks the pages in a browser at 1440px and 768px, and opens one draft PR that lists every change with
-   Mateo's words, every difference from docs/STYLE_GUIDE.md, before and after screenshots at both sizes,
-   and "Needs from Mateo". It is marked ready only when CI is green.
-5. The full backend suite and CI run once per batch: the reviewer runs the suite, and GitHub runs CI on the PR.
-6. The reviewer checks the batch as a whole with the Review list. Mateo's words in the PR stand in for the
-   issue. A fix after the review needs a new approval, as always.
-7. While a batch is in review, `mateo-ui/live` gets only the review fixes. New changes go on a local branch,
-   `mateo-ui/next`, and come over after the merge.
-8. Mateo merges with "Create a merge commit", never squash. The branch is kept.
-9. If Mateo's request differs from docs/STYLE_GUIDE.md, Mateo's request wins. The lead updates
-   the guide and decisions.md before the next batch.
-10. Open ui PRs are merged before the first batch. Filed ui issues wait while a batch is open, or join it with
-    "Closes #n".
-11. If a request breaks a Non-negotiable or needs files outside frontend/, ui-coder says so and stops.
-
-For this work only, it replaces: Working 1 (an issue and a PR each), the author's pytest run in Working 4 and
-Tests 4, "Questions for Mateo go through the lead", "docs/STYLE_GUIDE.md always wins" in Frontend and
-Review 7 (rule 9 above), the browser check and screenshots at both sizes for every change in Frontend
-(rule 4 above), and the branch name in owners/mateo.md. Every other rule stays, above all the Never list and the Non-negotiables.
-```
+The text is in AGENTS.md now, under "UI fast lane".
 
 ### Exact undo
 - **One change:** Mateo says "undo that". ui-coder runs `git revert <commit>` on the branch.
@@ -84,10 +52,9 @@ Review 7 (rule 9 above), the browser check and screenshots at both sizes for eve
 What doesn't get riskier: main still needs an approval, green CI and Mateo's merge. The API, the database and
 AWS are out of reach of the fast lane.
 
-### Mateo decides
-Yes or no to the whole, or name what to change. The defaults to look at are in rules 4 and 10.
-
 ## Log
+- [done, Mateo: yes, as in the updated #97] 2026-12-26, lead: the UI fast lane.
+- [done, Mateo: yes] 2026-12-26, lead (#91): tiles further down rise when the visitor first scrolls to them.
 - [done, copied and checked] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.
 - [done, Mateo: "Cyberpunk: Edgerunners"] 2026-12-26, lead: title of Mega show 11.
 - [done, in specs/context/mega-shows.md] 2026-12-26, Mateo: titles and links of 26 shows supplied.
