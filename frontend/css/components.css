@@ -197,7 +197,21 @@
 /* Show images read as one wall. The tiles can be narrower than clip cards, so 3 fit at 768px */
 .card-grid.shows {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 4px;
+  gap: var(--show-gap, 4px);
+}
+
+/* The window that the show grid scrolls in. js/show-window.js measures --tile-height. The half row says
+   that there is more, so there is no scrollbar. At its end the page scrolls on, as usual */
+.show-window {
+  --show-gap: 4px;
+  --rows: 2.5;
+  max-height: min(var(--rows) * var(--tile-height, 135px) + 2 * var(--show-gap), 70vh);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.show-window::-webkit-scrollbar {
+  display: none; /* for browsers that don't know scrollbar-width */
 }
 
 /* The 16:9 box for an image. Without an image it is a plain placeholder */
