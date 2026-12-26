@@ -889,68 +889,6 @@ html:has(.popup[open]) {
   }
 }
 
-/* The row of popular shows. js/popular-shows.js puts it there twice, so half of the belt is one round */
-.popular-shows {
-  margin-bottom: 56px;
-}
-
-.popular-frame {
-  overflow: hidden;
-}
-
-.popular-belt {
-  display: flex;
-  width: max-content;
-  animation: left-to-right 45s linear infinite;
-}
-
-.popular-frame:hover .popular-belt,
-.popular-frame:focus-within .popular-belt {
-  animation-play-state: paused;
-}
-
-@keyframes left-to-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-.popular-row {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.popular-row > li {
-  width: max(150px, min(15vw, 210px), 10.5vw); /* ten of them always fill the width of the page */
-  padding-right: 8px;
-}
-
-.popular-show {
-  display: block;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.popular-show:focus-visible {
-  outline-offset: -4px;
-}
-
-.popular-show:hover img,
-.popular-show:focus-visible img {
-  transform: scale(1.06);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .popular-frame {
-    overflow-x: auto;
-  }
-
-  .popular-row[inert] {
-    display: none;
-  }
-}
-
 /* The panel with video editors, at the end of the home page */
 .editors {
   margin-top: 64px;

@@ -10,7 +10,6 @@ import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { moreShows, ONE_PIECE_ON_MEGA, withOnePiece } from "./more-shows.js";
 import { makePopularClips } from "./popular-clips.js";
-import { makePopularShows } from "./popular-shows.js";
 import { makeShowCard } from "./show-card.js";
 import { revealOnScroll } from "./reveal.js";
 import { makeRise } from "./rise.js";
@@ -134,7 +133,6 @@ export function makeHomePage() {
 
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
-  const popularShows = makePopularShows();
   const popularClips = makePopularClips();
   const editors = makeEditors();
   const counters = makeCounters();
@@ -220,7 +218,6 @@ export function makeHomePage() {
       const stored = withOnePiece((await getShows()).map(fromApi));
       const withoutCopy = shows.filter((show) => show !== ONE_PIECE_ON_MEGA); // there after a failed try
       shows.splice(0, shows.length, ...withoutCopy, ...stored);
-      popularShows.setOnePiece(stored.find((show) => show.title === ONE_PIECE_ON_MEGA.title));
       status = "ready";
     } catch (error) {
       console.error(error);
@@ -246,7 +243,7 @@ export function makeHomePage() {
   revealOnScroll([...whatIs.children, ...questions.children], "about");
   return {
     title: "Animind",
-    parts: [hero.box, popularShows.box, heading, count, controls, megaMessage, problem, results,
+    parts: [hero.box, heading, count, controls, megaMessage, problem, results,
       popularClips.box, editors.box, counters, whatIs, questions],
     leave: leave,
   };
