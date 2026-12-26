@@ -1,20 +1,21 @@
 # Roadmap
 
-Phases in order. The lead files issues for the current phase only, about one per numbered task.
+Phases in the order they run: 0, 1, 4, 2, 3, 5 (Mateo moved the Mega shows up on 2026-12-26; the
+numbers stay the same). The lead files issues for the current phase only, about one per numbered task.
 Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
-- **Lanes:** lead, ui (questions and docs; the only code change is the two placeholders in
-  tooling/shoot.py, task 5)
+- **Lanes:** lead, ui (questions and docs; the only code change is in tooling/shoot.py,
+  task 5)
 - **Tasks:**
   1. ui-coder: ask Mateo for design references (sites, images, what he likes about each).
   2. ui-coder: propose the frontend stack, with its install, test and run commands and a dev URL.
   3. lead: draft the thumbnail contract from plan.md ("Proposed API additions") for Mateo's approval.
   4. lead: record the answers in decisions.md. ui-coder drafts docs/STYLE_GUIDE.md from the
      references, and Mateo approves it.
-  5. lead: add the frontend commands to AGENTS.md. ui-coder sets the dev URL and theme key in
-     tooling/shoot.py.
+  5. lead: add the frontend commands to AGENTS.md. ui-coder sets the dev URL in
+     tooling/shoot.py and makes it dark only.
 - **Real-example test:** none.
 - **Done when:** the stack, the style guide and the thumbnail contract are approved in decisions.md.
 
@@ -40,6 +41,21 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
 - **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is
   admin only with the full test suite green.
+
+## Phase 4: Mega shows
+- **Goal:** shows we don't store sit next to the ones we do.
+- **Lanes:** ui. Needs the data file from Mateo.
+- **Tasks:**
+  1. A data file with the Mega links, filled in by Mateo.
+  2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
+     that Mega limits free downloads.
+  3. The show grid's filter: "Watch here" or "Opens on Mega".
+- **Needs from Mateo:** the data for the 38 shows (title, thumbnail image, Mega link), and a row in
+  `shows` for each one, created with `POST /shows` and the admin key.
+- **Images:** show thumbnails arrive in Phase 3, so until then Mega shows have the plain placeholder.
+- **Real-example test:** one show from Mateo's file opens the right Mega folder page, and
+  "Opens on Mega" hides One Piece.
+- **Done when:** every show in the data file opens its Mega folder and no link was made up.
 
 ## Phase 2: Clip pop-up
 - **Goal:** a visitor can watch and download a clip.
@@ -79,25 +95,14 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 - **Done when:** the thumbnails show on both pages, the old API code still works on the new
   database, and the script passes its tests with fakes.
 
-## Phase 4: Mega shows
-- **Goal:** shows we don't store sit next to the ones we do.
-- **Lanes:** ui. Needs the data file from Mateo.
-- **Tasks:**
-  1. A data file with the Mega links, filled in by Mateo.
-  2. A link or button per show that opens its Mega folder page in a new tab, with a plain message that Mega limits
-     free downloads.
-- **Real-example test:** one show from Mateo's file opens the right Mega folder page.
-- **Done when:** every show in the data file opens its Mega folder and no link was made up.
-
 ## Phase 5: Polish and stretch
 - **Goal:** ready for the public, plus backend extras one at a time.
 - **Lanes:** ui, backend, db if an item needs it
 - **Frontend tasks:**
   1. Responsive check at 768px on every page.
-  2. Light and dark mode on every page.
-  3. Accessibility: keyboard use, focus, labels, contrast, image alt text.
-  4. Add a frontend job to the existing CI (shared file; the two existing jobs stay as they are).
-  5. Anime search page (decisions.md, 2026-12-26; its place in this phase is Tentative): upload a
+  2. Accessibility: keyboard use, focus, labels, contrast, image alt text.
+  3. Add a frontend job to the existing CI (shared file; the two existing jobs stay as they are).
+  4. Anime search page (decisions.md, 2026-12-26; its place in this phase is Tentative): upload a
      screenshot, show the guessed anime, episode and timestamp from trace.moe. First read trace.moe's
      current docs for its limits and errors and put them in the issue. Tests use a fake reply, never
      the live service. Tell visitors that their image is sent to trace.moe. The
@@ -109,7 +114,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
   Each one that visitors see gets a ui issue after its backend PR merges.
 - **Real-example test:** searching the One Piece data for "Episode 25" finds clip 12.
-- **Done when:** the five frontend tasks are merged and Mateo has accepted or dropped each backend item.
+- **Done when:** the four frontend tasks are merged and Mateo has accepted or dropped each backend item.
 
 ## Backlog
 Not in a phase. Not filed until its condition is true.

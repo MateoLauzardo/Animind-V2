@@ -6,20 +6,23 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Frontend stack (#2), proposal posted: approve or change it. Default: plain HTML/CSS/JavaScript, no build step.
-2. Dark theme only, or a light mode too? Default: dark first, with a light mode.
-3. Branch protection on main is off. Default: agents still never push to main.
-4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
-5. Data for the 38 Mega shows: title, thumbnail image, Mega link. Mateo provides it by Phase 4.
-6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+2. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
+3. animeclips screenshots: Mateo will attach them to #1 again. Default: the style guide follows the written answer.
+4. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
+5. Branch protection on main is off. Default: agents still never push to main.
+6. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
 7. Move the frontend CI job from Phase 5 to Phase 1? Default: it stays in Phase 5.
 8. Local clip links may not open in a browser. Needed by Phase 2. Default: nothing changes until you answer.
-9. Build the Mega shows (Phase 4) right after Phase 1? Default: the phase order stays.
+9. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 
 ## Log
-- [open] 2026-12-26, ui-coder and lead (#1): Mateo wants to start with the 38 Mega shows, but the
+- [open] 2026-12-26, lead (no issue): the Mega shows now come before the thumbnail work (Phase 3), so
+  they would show plain placeholders at first. Mateo: is that fine, or should show thumbnails move up
+  too? Default: placeholders until Phase 3.
+- [done, Mateo: yes, right after Phase 1] 2026-12-26, ui-coder and lead (#1): Mateo wants to start with the 38 Mega shows, but the
   roadmap has them in Phase 4. Mateo: move them to right after Phase 1? The lead recommends it: they
   are most of the site and need only the data. Default: the phase order stays.
-- [open] 2026-12-26, lead (#1): Mateo asked for a dark theme, but AGENTS.md has every UI change checked
+- [done, Mateo: dark only] 2026-12-26, lead (#1): Mateo asked for a dark theme, but AGENTS.md has every UI change checked
   in light and dark mode. Mateo: dark only, or a light mode too? Default (Tentative): the site starts
   dark and also has a light mode.
 - [open] 2026-12-26, lead (#1): Mateo's answer says animeclips screenshots are attached, but the

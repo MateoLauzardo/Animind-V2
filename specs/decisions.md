@@ -3,6 +3,13 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: the site is **dark only**. No light mode, no theme switch and no light-mode
+  screenshots. AGENTS.md, owners/mateo.md, the PR template, mission.md and the roadmap are updated.
+  tooling/shoot.py takes one dark set and loses its theme key (#4). Replaces the theme key part of
+  the 2026-12-25 tooling/ decision.
+- 2026-12-26, Mateo: the Mega shows (Phase 4) are built right after Phase 1. The phases keep their
+  numbers, so older notes stay right. The order is 0, 1, 4, 2, 3, 5.
+- 2026-12-26, Mateo: the show grid has one filter: "Watch here" (stored by us) or "Opens on Mega".
 - 2026-12-26, Mateo (#1): **look.** Dark theme, like https://animeclips.online/clips/. Layout and feel
   only: header, "collection" heading, tile grid, sort and search bar, clip menu with Download, quick
   preview. Never copy their code, logo, text or images. Interactive: hover effects, a smooth pop-up,

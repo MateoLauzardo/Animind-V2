@@ -23,6 +23,5 @@ Animind API. It is being replaced.
 - A visitor can go from the shows list to a show, open a clip, watch it and download it.
 - Shows and clips have thumbnails.
 - Mega shows sit next to stored shows, and it is clear which ones open on Mega.
-- Loading, empty and error states are handled everywhere, on desktop and at 768px, in light and dark
-  mode.
+- Loading, empty and error states are handled everywhere, on desktop and at 768px.
 - The site contains no secret, and the backend tests all pass with none skipped.
