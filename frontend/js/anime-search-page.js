@@ -218,17 +218,21 @@ export function makeAnimeSearchPage() {
   const heading = makeHeading("Anime search");
   heading.classList.add("centred");
   const form = make("div", "image-search");
+  const intro = make("p", "",
+    "Choose a screenshot to find out which anime, episode and moment it comes from.");
+  const notice = make("p", "details",
+    "Your image is sent to trace.moe, which guesses the anime. It is not sent to us.");
   form.append(
-    make("p", "", "Choose a screenshot to find out which anime, episode and moment it comes from."),
+    intro,
     stage,
     input,
-    make("p", "details",
-      "Your image is sent to trace.moe, which guesses the anime. It is not sent to us."),
+    notice,
     searchButton,
     results);
   return {
     title: "Anime search - Animind",
     parts: [heading, form],
+    fadeIn: [heading, intro, stage, notice, searchButton], // when the page opens
     leave: leave,
   };
 }

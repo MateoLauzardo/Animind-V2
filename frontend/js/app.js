@@ -4,7 +4,7 @@ import { showShapes, startBackdrop } from "./backdrop.js";
 import { makeBackLink, makeHeading } from "./elements.js";
 import { makeFooter } from "./footer.js";
 import { makeHomePage, startSearchWith } from "./home-page.js";
-import { revealOnScroll } from "./reveal.js";
+import { fadeIn, revealOnScroll } from "./reveal.js";
 import { findPage } from "./router.js";
 import { makeShowPage } from "./show-page.js";
 
@@ -40,6 +40,7 @@ function showPage() {
   showShapes(address.name !== "anime-search");
   document.title = page.title;
   pageArea.replaceChildren(...page.parts);
+  fadeIn(page.fadeIn ?? []);
 
   for (const link of document.querySelectorAll(".nav-link")) {
     if (link.dataset.page === address.name) {

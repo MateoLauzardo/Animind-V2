@@ -10,6 +10,19 @@ const PART_IN_VIEW = 40; // pixels of a part that are in view when it starts, so
 
 const seen = new Set(); // the names of the parts that have been in view
 
+function comeIn(part, place) {
+  part.animate(
+    [{ opacity: 0, transform: `translateY(${DISTANCE}px)` }, { opacity: 1, transform: "none" }],
+    { duration: TIME, delay: place * NEXT, easing: EASE, fill: "backwards" });
+}
+
+// For a page that just opened: its parts fade in one after the other, every time
+export function fadeIn(parts) {
+  if (!wantsLessMovement()) {
+    parts.forEach(comeIn);
+  }
+}
+
 // parts are elements that are on the page now, in order. name is different for every group of parts
 export function revealOnScroll(parts, name) {
   if (wantsLessMovement()) {
@@ -38,9 +51,7 @@ export function revealOnScroll(parts, name) {
       const coming = entries.filter((entry) => entry.isIntersecting && waiting.has(entry.target));
       coming.forEach(({ target: part }, i) => {
         show(part);
-        part.animate(
-          [{ opacity: 0, transform: `translateY(${DISTANCE}px)` }, { opacity: 1, transform: "none" }],
-          { duration: TIME, delay: i * NEXT, easing: EASE, fill: "backwards" });
+        comeIn(part, i);
       });
     }, { rootMargin: `0px 0px -${PART_IN_VIEW}px 0px` });
 

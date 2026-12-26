@@ -1,6 +1,6 @@
 // The moving background behind every page: white dust and a few softly glowing shapes in white and grey, like
-// the ones in Mateo's intro video, but without its colours. The shapes move out of the way of the mouse, and a click makes them spin
-// and sets off sparks. It is one canvas behind the page, so it never gets a click itself. With reduced
+// the ones in Mateo's intro video, but without its colours. The shapes move out of the way of
+// the mouse, and a click makes them spin and sets off sparks. It is one canvas behind the page, so it never gets a click itself. With reduced
 // motion it is drawn once and stands still.
 import { wantsLessMovement } from "./motion.js";
 

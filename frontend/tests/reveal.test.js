@@ -1,6 +1,6 @@
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { revealOnScroll } from "../js/reveal.js";
+import { fadeIn, revealOnScroll } from "../js/reveal.js";
 
 globalThis.window = { innerHeight: 700 };
 globalThis.document = {
@@ -69,6 +69,17 @@ test("the keyboard focus makes a part visible at once", () => {
 });
 
 
+//SECTION - a page that just opened
+
+test("the parts of a new page fade in one after the other, every time", () => {
+  const parts = [makePart(100), makePart(200)];
+  fadeIn(parts);
+  fadeIn(parts);
+  assert.deepEqual(parts.map((part) => part.animations.length), [2, 2]);
+  assert.ok(parts[1].animations[0].timing.delay > parts[0].animations[0].timing.delay);
+});
+
+
 //SECTION - without movement
 
 test("with reduced motion everything is simply there", () => {
@@ -76,4 +87,7 @@ test("with reduced motion everything is simply there", () => {
   const part = makePart(900);
   revealOnScroll([part], "d");
   assert.notEqual(part.style.opacity, "0");
+
+  fadeIn([part]);
+  assert.equal(part.animations.length, 0);
 });
