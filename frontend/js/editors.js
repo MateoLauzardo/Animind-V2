@@ -1,17 +1,17 @@
 // The panel at the end of the home page: the video editors that a clip from this site can go into. The API
 // only accepts .mp4 files (app/validation.py), and each of these editors can open those.
-import { make } from "./elements.js";
+import { make, makeIcon } from "./elements.js";
 
-// Plain letters, not the makers' own logos
+// The logos are drawn in index.html
 export const EDITORS = [
-  { name: "Adobe Premiere Pro", letters: "Pr" },
-  { name: "Adobe After Effects", letters: "Ae" },
-  { name: "DaVinci Resolve", letters: "Da" },
-  { name: "Vegas Pro", letters: "Ve" },
-  { name: "Filmora", letters: "Fi" },
-  { name: "CapCut", letters: "Ca" },
-  { name: "KineMaster", letters: "Ki" },
-  { name: "Alight Motion", letters: "Al" },
+  { name: "Adobe Premiere Pro", logo: "premiere" },
+  { name: "Adobe After Effects", logo: "after-effects" },
+  { name: "DaVinci Resolve", logo: "davinci" },
+  { name: "Vegas Pro", logo: "vegas" },
+  { name: "Filmora", logo: "filmora" },
+  { name: "CapCut", logo: "capcut" },
+  { name: "KineMaster", logo: "kinemaster" },
+  { name: "Alight Motion", logo: "alight" },
 ];
 
 export function makeEditors() {
@@ -26,9 +26,7 @@ export function makeEditors() {
   const list = make("ul", "editors-list");
   for (const editor of EDITORS) {
     const item = make("li", "editor");
-    const letters = make("span", "editor-letters", editor.letters);
-    letters.setAttribute("aria-hidden", "true"); // the name says it
-    item.append(letters, make("span", "", editor.name));
+    item.append(makeIcon(editor.logo, "logo"), make("span", "", editor.name));
     list.append(item);
   }
 
