@@ -60,7 +60,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
   1. The data file in frontend/ (title, Mega link and image name for each show) and the image files in
      `frontend/images/`, both supplied by Mateo first. Agents download nothing and make nothing up.
      Every Mega show has its image from this first issue: 16:9, cropped to fit, about 800px wide and
-     under 150 KB. The home page joins this list with `GET /shows`, and search and sort run in the
+     under 150 KB. The title is drawn on the image, so the card adds none of its own (STYLE_GUIDE.md). The home page joins this list with `GET /shows`, and search and sort run in the
      browser over both. If `GET /shows` fails, the Mega shows still appear, with a short error for the
      rest (Tentative).
   2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
@@ -68,7 +68,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
   3. The show grid's filter: "Watch here" or "Opens on Mega".
   4. An extra "more on Mega" link for One Piece, which stays an AWS show with one card. Tentative: on
      its show page.
-- **Needs from Mateo, before the issue is filed:** an image file for each show. The titles and links are in
+- **Needs from Mateo:** an image file for each show, checked on 2026-12-26. Filed as #41. The titles and links are in
   specs/context/mega-shows.md: 25 Mega shows so far, about 12 more to come. No database rows: Mega shows live only in the data file (decisions.md, 2026-12-26).
 - **Real-example test:** one show from Mateo's file shows its image and opens the right Mega folder
   page, and "Opens on Mega" hides One Piece.
