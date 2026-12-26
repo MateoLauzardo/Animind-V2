@@ -8,6 +8,7 @@ import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
+import { revealOnScroll } from "./reveal.js";
 import { makeRise } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 import { makeShowWindow } from "./show-window.js";
@@ -210,6 +211,7 @@ export function makeHomePage() {
 
   load();
   rise.start(); // the shows from Mega are in the grid by now
+  revealOnScroll([editors.box, ...editors.items], "editors");
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results,
