@@ -1,5 +1,5 @@
-// The moving background behind every page, in the look of Mateo's intro video: white dust and a few
-// glowing shapes. The shapes move out of the way of the mouse, and a click makes them spin
+// The moving background behind every page: white dust and a few softly glowing shapes in white and grey, like
+// the ones in Mateo's intro video, but without its colours. The shapes move out of the way of the mouse, and a click makes them spin
 // and sets off sparks. It is one canvas behind the page, so it never gets a click itself. With reduced
 // motion it is drawn once and stands still.
 import { wantsLessMovement } from "./motion.js";
@@ -11,7 +11,7 @@ const SLOW_DOWN = 2.5;
 const MOST_DUST = 110;
 const SPARKS = 36;
 const SHARPEST = 1.5; // canvas pixels for each pixel, because a very sharp screen would make it slow
-const COLOURS = ["--neon-pink", "--neon-yellow", "--neon-green", "--neon-blue", "--neon-red"];
+const COLOURS = ["--text", "--control", "--accent-hover", "--control-line", "--muted"]; // white and greys
 
 // x and y are parts of the window: 0.5 is the middle. They stay near the sides, away from the text
 function makeShapes() {
@@ -79,7 +79,7 @@ function drawPicture(kind, size, colours) {
   pen.fillStyle = paint;
   pen.strokeStyle = paint;
   pen.shadowColor = kind === "frame" ? colours[0] : colours[3];
-  pen.shadowBlur = 24;
+  pen.shadowBlur = 14;
 
   const half = size / 2;
   pen.beginPath();
@@ -151,7 +151,7 @@ export function startBackdrop() {
     const small = Math.min(1, Math.max(0.55, width / 1440)); // smaller shapes on a phone
     for (const shape of shapesWanted ? shapes : []) {
       pen.save();
-      pen.globalAlpha = 0.75;
+      pen.globalAlpha = 0.4;
       pen.translate(shape.x * width + shape.moveX, shape.y * height + shape.moveY);
       pen.rotate(shape.angle);
       pen.drawImage(shape.picture, -shape.size * small, -shape.size * small,

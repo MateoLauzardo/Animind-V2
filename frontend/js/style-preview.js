@@ -70,11 +70,6 @@ const COLOURS = [
   ["--accent-hover", "Main button on hover"],
   ["--on-accent", "Text on the accent"],
   ["--control-line", "Edge of small round controls"],
-  ["--neon-pink", "Neon pink"],
-  ["--neon-yellow", "Neon yellow"],
-  ["--neon-green", "Neon green"],
-  ["--neon-blue", "Neon blue"],
-  ["--neon-red", "Neon red"],
   ["--danger", "Error icon and heading"],
   ["--focus", "Keyboard focus ring"],
 ];

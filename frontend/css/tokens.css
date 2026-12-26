@@ -16,12 +16,6 @@
   --on-accent: #0A0A0B;
   --danger: #FF8A80;
   --focus: #7CC4FF;
-  --neon-pink: #FF2BD6; /* the glowing colours of the intro video */
-  --neon-yellow: #E6FF2B;
-  --neon-green: #3DFF7C;
-  --neon-blue: #2BB8FF;
-  --neon-red: #FF2447;
-  --rainbow: var(--neon-pink), var(--neon-red), var(--neon-yellow), var(--neon-green), var(--neon-blue);
   /* Every panel goes from dark grey at the top to almost black, with a fine grain. --image-shade and the
      images themselves have none of this */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");

@@ -62,18 +62,9 @@ body {
 
 .site-name {
   justify-self: start;
-  background: linear-gradient(100deg, var(--rainbow), var(--neon-pink)) 0 / 200% 100%; /* a part of the colours */
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
   font-size: 1.25rem;
   font-weight: 700;
-}
-
-/* Windows high contrast has no gradients in text */
-@media (forced-colors: active) {
-  .site-name {
-    color: LinkText;
-  }
 }
 
 .nav-link {
