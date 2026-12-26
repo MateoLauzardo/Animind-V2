@@ -6,9 +6,9 @@ Phase 3, in this order: db, backend, ui, then the script. Items still marked Ten
 choices the lead made and Mateo can change.
 
 There are two kinds of image:
-- **Show thumbnail:** one image Mateo picks, shown on the shows list. Every show can have one,
-  Mega shows included, and Mega shows have only this. Each Mega show is a row in `shows`; its Mega
-  link lives in the frontend data file, matched by slug (decisions.md, 2026-12-26).
+- **Show thumbnail:** one image Mateo picks, shown on the shows list. Only for shows stored on AWS
+  (One Piece). Mega shows are not part of this contract: Mateo changed that on 2026-12-26, and their
+  images are in `frontend/images/`, named in the frontend data file (decisions.md).
 - **Clip thumbnail:** only for clips stored on AWS. It is one random frame from the video, made on
   Mateo's PC (section 6). The server has no ffmpeg and never makes frames.
 
@@ -84,7 +84,7 @@ Rules:
   image.
 
 ## 7. UI (lane `ui`)
-- Shows list: show the show thumbnail, or a plain placeholder when `thumbnail_url` is null, missing
+- Shows list: show the AWS show's thumbnail, or a plain placeholder when `thumbnail_url` is null, missing
   or the image fails to load.
 - Show page: the same for each clip thumbnail.
 
@@ -104,4 +104,4 @@ One Piece (show `one-piece`, clips 1-15). Use fakes first, then the local stack:
 - No new IAM permission for the API: the task role can already get, put and delete objects in the
   clips bucket.
 - Apply the migration to the local `animind` database and to RDS before deploying the new API.
-- Install ffmpeg on his PC, run the script for each clip, and pick and upload each show image.
+- Install ffmpeg on his PC, run the script for each clip, and pick and upload the image for One Piece.

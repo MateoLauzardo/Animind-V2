@@ -3,6 +3,14 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **Mega shows have their images from the first Mega-shows issue**, never titles
+  only. The frontend data file holds each show's title, Mega link and image, and the image files are in
+  `frontend/images/`. Mateo supplies the data and the images first; agents download nothing. The show
+  thumbnail route in the backend is only for AWS shows (One Piece). Phase 3 keeps only the clip
+  frame-grab and the backend thumbnails for AWS shows. Replaces the part of the thumbnail contract
+  that gave Mega shows a backend thumbnail.
+- 2026-12-26, lead, Tentative: Mega shows then need no row in `shows`. The earlier decision made them
+  rows only so they could have a backend thumbnail. Asked in inbox.md.
 - 2026-12-26, Mateo (#3): **style guide.** "White accent, as in animeclips. Keep the rest as ui-coder
   wrote it." The accent is white, not amber. The rest of the guide in PR #9 stays as written, with
   "Animind" as plain text and the visitor's system font.

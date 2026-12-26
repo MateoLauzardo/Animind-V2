@@ -4,9 +4,9 @@ The source of truth for what Animind does. Agents never change a "Still to decid
 settles one, recorded in specs/decisions.md.
 
 ## What it does, step by step
-1. **Shows list (home page):** the site calls `GET /shows?limit=100` and shows every show, stored and
-   Mega, in a grid with show search, A-Z sort and one filter ("Watch here" / "Opens on Mega"). The default page of 10 would cut off the 38 Mega
-   shows.
+1. **Shows list (home page):** the site shows every show in one grid: the stored ones from
+   `GET /shows?limit=100` (the default page is only 10) and the Mega ones from the frontend data
+   file. It has show search, A-Z sort and one filter ("Watch here" / "Opens on Mega").
 2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
    grid of clips.
 3. **Pop-up:** clicking a clip asks for a fresh preview link and plays it in a `<video controls>`.
@@ -54,6 +54,8 @@ site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in fr
 ## Mega shows
 - Not stored by us. Mateo supplies the title, thumbnail image and Mega link of each one, starting with
   the 38 shows on the old site; agents never invent, scrape or download them.
+- The title, link and image name are in one data file in frontend/, and the images are in
+  `frontend/images/`. The backend isn't involved.
 - Each Mega show has one link or button that opens its Mega folder page. Nothing from Mega plays or is
   listed on our site.
 - Mega limits free visitors' downloads, so show a plain message about it.
@@ -61,12 +63,13 @@ site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in fr
 ## API additions
 **Thumbnails: approved by Mateo, 2026-12-25.** The full contract is in
 specs/context/thumbnail-contract.md, and decisions.md records the approval.
-- **`thumbnail_url`** (string or null): a temporary S3 link on every show in `GET /shows` and every
+- **`thumbnail_url`** (string or null): a temporary S3 link on every (stored) show in `GET /shows` and every
   clip in `GET /shows/<slug>/clips`. The frontend codes against fixtures with this field until the
   backend PR merges, and treats a missing field as null.
 - **Show thumbnail:** one image Mateo picks, shown on the shows list. It uses the existing
   `shows.thumbnail_key`, set with `PUT /admin/shows/<slug>/thumbnail`, key
-  `thumbnails/shows/<slug>.<ext>`. Mega shows have only this.
+  `thumbnails/shows/<slug>.<ext>`. Only for shows stored
+  on AWS. Mega shows use the images in `frontend/images/`.
 - **Clip thumbnail:** only for clips stored on AWS. It is a random frame from the video. New nullable
   column `clips.thumbnail_key`, set with `PUT /admin/clips/<id>/thumbnail`, key
   `thumbnails/clips/<id>.<ext>`. Deleting a clip deletes its thumbnail file. A clip without one
@@ -102,7 +105,8 @@ Mateo decides. Until then agents use the default, marked Tentative.
    the layout and feel of animeclips.online.
 3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
    handles hosting and HTTPS.
-4. **Where the Mega link list lives.** Default: a data file in frontend/ that Mateo provides.
+4. **Where the Mega link list lives.** **Decided by Mateo, 2026-12-26** (decisions.md): a data file in
+   frontend/ with title, link and image, which Mateo provides.
 5. **How thumbnails are made.** **Decided by Mateo, 2026-12-25:** Mateo picks show images by hand.
    A tooling/ script that he runs on his PC grabs each clip's frame with ffmpeg, uploads it and calls
    the clip route. The API never runs ffmpeg. Details: specs/context/thumbnail-contract.md.

@@ -5,8 +5,8 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
-2. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
+1. Data and image files for the 38 Mega shows: title, image, Mega link. The Mega-shows issue isn't filed until they are here.
+2. Mega shows need no row in `shows` any more? Default: no row; they live only in the frontend data file.
 3. Branch protection on main is off. Default: agents still never push to main.
 4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
 5. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
@@ -20,7 +20,10 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 - [open] 2026-12-26, ui-coder (#2): Mateo adds `http://localhost:3000` to CORS_ORIGINS in his .env and
   restarts the API, so the site can call it. Default: the site is built against fixtures until then.
 - [done, in decisions.md] 2026-12-26, Mateo (#2): frontend stack approved.
-- [open] 2026-12-26, lead (no issue): the Mega shows now come before the thumbnail work (Phase 3), so
+- [open] 2026-12-26, lead (no issue): each Mega show was going to be a row in `shows` so it could have a
+  backend thumbnail. Now the title, link and image are all in the frontend data file. Mateo: no row
+  needed? Default (Tentative): no row.
+- [done, Mateo: no, images from the start] 2026-12-26, lead (no issue): the Mega shows now come before the thumbnail work (Phase 3), so
   they would show plain placeholders at first. Mateo: is that fine, or should show thumbnails move up
   too? Default: placeholders until Phase 3.
 - [done, Mateo: yes, right after Phase 1] 2026-12-26, ui-coder and lead (#1): Mateo wants to start with the 38 Mega shows, but the
