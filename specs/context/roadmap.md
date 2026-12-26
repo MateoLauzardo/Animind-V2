@@ -5,7 +5,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
-- **Lanes:** lead, ui (questions only, no code)
+- **Lanes:** lead, ui (questions and docs; the only code change is the two placeholders in
+  tooling/shoot.py, task 5)
 - **Tasks:**
   1. ui-coder: ask Mateo for design references (sites, images, what he likes about each).
   2. ui-coder: propose the frontend stack, with its install, test and run commands and a dev URL.
@@ -19,16 +20,26 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 1: Shows list and show page
 - **Goal:** a visitor can browse real data from the API.
-- **Lanes:** ui
+- **Lanes:** backend (task 1), ui (tasks 2-5)
 - **Tasks:**
-  1. Create frontend/ with one config value for the API base URL and fixtures in the real API shapes
-     (including `thumbnail_url`, which may be null).
-  2. API client: lists, paging, and one way to report errors, including error bodies that aren't JSON.
-  3. Shows list page, with loading, empty and error states and a placeholder for a missing poster.
-  4. Show page with the clip grid, requesting `?limit=100`: title, size, duration (may be null) and download count. Same
-     three states, plus "show not found" for a 404.
-- **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10.
-- **Done when:** both pages work against the local API and against fixtures.
+  1. backend-coder (P1, label `backend`, the first backend issue): `POST /shows` needs the admin key
+     (`X-Admin-Key`, 401 `UnauthorizedError` without it), like the other admin routes. Update the
+     existing `POST /shows` tests in tests/api/test_api.py to send the key, without weakening any,
+     and add tests in Mateo's style (Non-negotiable 7) for a missing key and a wrong key. The site
+     never calls this route. **Needs from Mateo:** redeploy, and creating shows now needs the
+     `X-Admin-Key` header.
+  2. ui-coder: create frontend/ with one config value for the API base URL and fixtures in the real
+     API shapes (including `thumbnail_url`, which may be null).
+  3. ui-coder: API client: lists, paging, and one way to report errors, including error bodies that
+     aren't JSON.
+  4. ui-coder: shows list page, with loading, empty and error states and a placeholder for a missing
+     poster.
+  5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
+     null) and download count. Same three states, plus "show not found" for a 404.
+- **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
+  `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
+- **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is
+  admin only with the full test suite green.
 
 ## Phase 2: Clip pop-up
 - **Goal:** a visitor can watch and download a clip.
@@ -44,19 +55,29 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 3: Thumbnails
 - **Goal:** shows and clips have images.
-- **Lanes:** db, then backend, then ui. Needs the approved contract.
+- **Lanes:** db, then backend, then ui, then the script. Contract: specs/context/thumbnail-contract.md
+  (approved 2026-12-25).
 - **Tasks:**
   1. db-coder: add the nullable `clips.thumbnail_key` in a migration file and in schema.sql, with the
      undo in a comment and database tests. Nothing for shows: the column exists.
-  2. backend-coder: `thumbnail_url` on both lists, null when there is no key.
-  3. backend-coder: admin routes to set a show's poster and a clip's thumbnail. They need the admin
-     key, check that the file is in storage, and clear the cached lists.
-  4. ui-coder: show the images, and a placeholder when the value is null or the image fails to load.
+  2. backend-coder: `thumbnail_url` on both lists (a temporary link, or null when there is no key).
+  3. backend-coder: `PUT /admin/shows/<slug>/thumbnail` and `PUT /admin/clips/<id>/thumbnail`.
+     They need the admin key, use the existing error types, check the image type and that the file
+     is in storage, and clear the cached lists. Deleting a clip also deletes its thumbnail file.
+  4. ui-coder: the show thumbnail on the shows list and the clip thumbnails on the show page, with a
+     plain placeholder when the value is null or the image fails to load.
+  5. Frame-grab script in tooling/ that Mateo runs on his PC: a random time between 10% and 90% of
+     the video, one ffmpeg frame as a jpg about 640px wide, upload it as
+     `thumbnails/clips/<id>.jpg`, then call the clip route with the admin key. Agents write it and
+     test it with fakes, but never run it. The admin key is never stored in the repo. Lane:
+     `backend`, Tentative (decisions.md, 2026-12-26).
 - **Needs from Mateo:** run the migration on the local animind database and on RDS before deploying
-  the new API; make and upload the images.
-- **Real-example test:** One Piece in the local stack or a fixture: a clip with a thumbnail returns a
-  link, one without returns null, and all 15 still list.
-- **Done when:** the thumbnails show on both pages and the old API code still works on the new database.
+  the new API; install ffmpeg on his PC; pick and upload the show images; run the script for clips.
+- **Real-example test:** One Piece in the local stack or a fixture: clip 12 with a thumbnail returns
+  a link, a clip without one returns null, and all 15 still list. The script, with fakes, picks a
+  time between 10 and 90 seconds for a 100-second video.
+- **Done when:** the thumbnails show on both pages, the old API code still works on the new
+  database, and the script passes its tests with fakes.
 
 ## Phase 4: Mega shows
 - **Goal:** shows we don't store sit next to the ones we do.

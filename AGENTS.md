@@ -46,7 +46,8 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 - specs/: mission, now, decisions, inbox; context/ (plan.md, roadmap.md).
 - docs/: tech-stack.md, STYLE_GUIDE.md.
 - owners/: Mateo's crew.
-- tooling/: shoot.py (screenshots).
+- tooling/: shoot.py (screenshots) (lane `ui`); the frame-grab script for clip thumbnails (lane
+  `backend`), which only Mateo runs.
 
 ## Never
 - Invent facts, data or results. Unknown stays unknown, listed as a gap.
@@ -107,8 +108,9 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 
 ## Lanes
 Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
-- `ui`: frontend/ and its tests.
-- `backend`: app/, tests/ (for backend code), requirements*.txt.
+- `ui`: frontend/ and its tests; tooling/shoot.py, only its placeholders (dev URL and theme key).
+- `backend`: app/, tests/ (for backend code), requirements*.txt; in tooling/, only the frame-grab
+  script (Tentative). Agents write and test it with fakes, but never run it.
 - `db`: db/ (schema.sql and migration files) and the database tests.
 - **Shared files:** Dockerfile, docker-compose.yml, .github/, .claude/, AGENTS.md, CLAUDE.md, specs/,
   docs/. Change them in their own commits and list each, with a one-line reason, in the PR. The

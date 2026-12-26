@@ -33,7 +33,8 @@ so the 15 One Piece episodes don't fit on a default page. The show page requests
 response has no total: a page shorter than `limit` is the last one. No backend change now; raising the
 maximum is a Tentative backlog item (roadmap.md, Backlog).
 
-**Errors:** `{"error": "..."}` with 400, 401, 404 or 413. An unknown address or a crash (500) gives
+**Errors:** `{"error": "..."}` with 400, 401, 404, 409 or 413 (409: `POST /shows` with a slug that
+already exists). An unknown address or a crash (500) gives
 Flask's HTML page instead, so the frontend must not assume an error body is JSON.
 
 **Limits:** uploads up to 100 MB. Lists are cached for 60 seconds.
@@ -51,18 +52,23 @@ site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in fr
   listed on our site.
 - Mega limits free visitors' downloads, so show a plain message about it.
 
-## Proposed API additions
-All **Tentative**. The lead and Mateo settle them in decisions.md before any code.
-- **`thumbnail_url`** (string or null): a temporary S3 link, added to every show in `GET /shows` and
-  every clip in `GET /shows/<slug>/clips`. The frontend codes against fixtures with this field until
-  the backend PR merges, and treats a missing field as null.
-- **Show poster:** use the existing `shows.thumbnail_key`. New admin route to set it.
-- **Clip thumbnail:** new nullable column `clips.thumbnail_key` (migration), plus an admin route to
-  set it.
-- **Later phases:** search, popular clips (order by `download_count`), upload rate limiting.
-
-To settle in the contract: the paths and JSON bodies of the two admin routes, which image types are
-allowed, and whether deleting a clip also deletes its thumbnail file.
+## API additions
+**Thumbnails: approved by Mateo, 2026-12-25.** The full contract is in
+specs/context/thumbnail-contract.md, and decisions.md records the approval.
+- **`thumbnail_url`** (string or null): a temporary S3 link on every show in `GET /shows` and every
+  clip in `GET /shows/<slug>/clips`. The frontend codes against fixtures with this field until the
+  backend PR merges, and treats a missing field as null.
+- **Show thumbnail:** one image Mateo picks, shown on the shows list. It uses the existing
+  `shows.thumbnail_key`, set with `PUT /admin/shows/<slug>/thumbnail`, key
+  `thumbnails/shows/<slug>.<ext>`. Mega shows have only this.
+- **Clip thumbnail:** only for clips stored on AWS. It is a random frame from the video. New nullable
+  column `clips.thumbnail_key`, set with `PUT /admin/clips/<id>/thumbnail`, key
+  `thumbnails/clips/<id>.<ext>`. Deleting a clip deletes its thumbnail file. A clip without one
+  shows a plain placeholder.
+- **Images:** `.jpg`, `.jpeg`, `.png` or `.webp`. Replacing an image keeps the old file. The server
+  never makes frames (no ffmpeg). A script in tooling/ that Mateo runs on his PC makes them.
+- **Later phases:** search, popular clips (order by `download_count`), upload rate limiting. These
+  are still proposals.
 
 ## Rules and settings
 | Setting | Default | Source | Tentative? |
@@ -90,8 +96,8 @@ Mateo decides. Until then agents use the default, marked Tentative.
 3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
    handles hosting and HTTPS.
 4. **Where the Mega link list lives.** Default: a data file in frontend/ that Mateo provides.
-5. **How thumbnails are made.** Default: Mateo makes them on his own PC with ffmpeg, uploads the
-   images to S3 and registers them through the new admin route. The API does not run ffmpeg (keeps
-   the image and memory small).
+5. **How thumbnails are made.** **Decided by Mateo, 2026-12-25:** Mateo picks show images by hand.
+   A tooling/ script that he runs on his PC grabs each clip's frame with ffmpeg, uploads it and calls
+   the clip route. The API never runs ffmpeg. Details: specs/context/thumbnail-contract.md.
 6. **Visitor upload page.** Default: not in this task.
 7. **How upload rate limiting works.** Default: a counter in Redis that fails open like the cache.

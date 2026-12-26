@@ -3,6 +3,42 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: the `POST /shows` admin check goes in Phase 1 as task 1, the first backend issue
+  (P1, label `backend`). The route then needs `X-Admin-Key`. The existing tests are updated to send
+  the key, in Mateo's style. Needs from Mateo: redeploy, and creating shows needs the header from
+  then on. Phase 1 lanes are now backend and ui.
+
+- 2026-12-26, Mateo: the frame-grab script in tooling/ is in the `backend` lane, Tentative. This
+  covers only that script in tooling/; shoot.py stays `ui`. AGENTS.md Lanes and owners/mateo.md updated.
+- 2026-12-26, Mateo: each Mega show is a row in `shows`, so it can have a show thumbnail. Its Mega
+  link lives in the frontend data file, matched by slug.
+- 2026-12-26, Mateo: design references and the frontend stack are answered by Mateo after GO,
+  through the Phase 0 issues (D1, D2). Visuals have no default until then.
+- 2026-12-26, Mateo: the `POST /shows` admin check stays a P1 item. Until it is built, the site
+  never calls that route.
+- 2026-12-26, Mateo: the Mega link list comes from Mateo in Phase 4.
+- 2026-12-26, Mateo: hosting and HTTPS are Phase 5 (CloudFront or a domain). Nothing to do now;
+  development stays local.
+
+- 2026-12-25, Mateo: **thumbnail contract approved** (specs/context/thumbnail-contract.md). Show
+  thumbnail: one image Mateo picks, shown on the shows list, from the existing `shows.thumbnail_key`,
+  set with `PUT /admin/shows/<slug>/thumbnail`, key `thumbnails/shows/<slug>.<ext>`. Mega shows have
+  only this. Clip thumbnail: only for clips stored on AWS, a random frame from the video: nullable
+  `clips.thumbnail_key` (with an undo note), `thumbnail_url` on the clip lists (a temporary link or
+  null), `PUT /admin/clips/<id>/thumbnail` (same style as register, admin key, existing error types,
+  clears the cached lists), key `thumbnails/clips/<id>.<ext>`, and the file is deleted with the clip.
+  A clip without a thumbnail shows a plain placeholder. Accepted defaults: PUT; `.jpg`, `.jpeg`,
+  `.png` and `.webp`; replacing an image keeps the old file.
+- 2026-12-25, Mateo: the server never makes frames (no ffmpeg). This settles plan.md "Still to
+  decide" 5: a tooling/ script that Mateo runs on his PC picks a random time between 10% and 90% of
+  the video, grabs one ffmpeg frame as a jpg about 640px wide, uploads it and calls the clip route
+  with the admin key. Agents may write it but never run it. The admin key is never stored in the
+  repo. It is a new Phase 3 task; Phase 3 order: db, backend, ui, then the script.
+- 2026-12-25, Mateo: tooling/ is in the `ui` lane, limited to the dev URL and theme key placeholders
+  in tooling/shoot.py. The Phase 0 roadmap wording now matches this.
+- 2026-12-25, Mateo: Playwright is not added to requirements-dev.txt. Mateo installs it by hand on
+  this machine.
+- 2026-12-25, Mateo: plan.md's error list includes 409 (`POST /shows` with an existing slug).
 - 2026-12-25, Mateo: Mega shows only link to their Mega folder page: a link or button per show, from a
   data file. Nothing from Mega plays or is listed on our site. Replaces the earlier Phase 4 plan.
 - 2026-12-25, Mateo: the show page for AWS shows requests `?limit=100`. No backend change now. Raising

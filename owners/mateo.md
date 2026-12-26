@@ -7,8 +7,8 @@ Mateo's inbox: specs/inbox.md.
 | Role | Name | Writes to |
 |---|---|---|
 | Lead | `lead` | `specs/` (including `specs/inbox.md`), `AGENTS.md`, `owners/`, issues |
-| UI coder | `ui-coder` | `frontend/` and its tests |
-| Backend coder | `backend-coder` | `app/`, `tests/` (for backend code), `requirements*.txt` |
+| UI coder | `ui-coder` | `frontend/` and its tests; `tooling/shoot.py` placeholders only |
+| Backend coder | `backend-coder` | `app/`, `tests/` (for backend code), `requirements*.txt`; the `tooling/` frame-grab script only |
 | DB coder | `db-coder` | `db/` and the database tests |
 | Reviewer | `reviewer` | PR comments |
 
