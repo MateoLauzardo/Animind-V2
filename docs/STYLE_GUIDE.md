@@ -8,6 +8,24 @@ download anything from it.
 
 **Tentative** marks a choice Mateo didn't make. It was picked so work can go on, and he can change it.
 
+## What the reference shows
+From nine screenshots Mateo took on 2026-12-26. They stay on his PC as references only, and nothing in
+them goes into the site.
+- A near-black page. Panels are only slightly lighter, with thin, quiet borders.
+- A slim header that stays at the top while scrolling: name on the left, links in the middle.
+- A centred "collection" heading, with one centred row of small round controls under it: search,
+  filter (which opens a dark menu), then A to Z and Z to A. The chosen control is filled white.
+- Wide image tiles almost touching each other, across the full width of the window. Each image is
+  darkened, with the show title in white in the middle.
+- Colour comes almost only from the artwork.
+
+**Left out on purpose:** the news bar, events, perks, blog and newsletter (not wanted, or not asked
+for), the grain over the whole page (it would also cover the video), the large banner image (Mateo
+hasn't provided one), and their pixel lettering.
+**Not in the screenshots:** a hovered tile, the clip menu, the clip pop-up and the 768px layout. Those
+sections follow Mateo's written answer and stay Tentative.
+**One difference:** the reference tiles on the clips page are about 3:1. Mateo chose 16:9 for ours.
+
 ## Principles
 1. **The artwork is the colour.** The page stays dark and quiet, so thumbnails stand out.
 2. **One accent colour.** It marks what the visitor can do or has chosen, never decoration.
@@ -21,10 +39,10 @@ the file that defines them.
 
 | Variable | Value | Use |
 |---|---|---|
-| `--bg` | `#101114` | page |
-| `--surface` | `#1A1C21` | cards, search box, pop-up |
-| `--raised` | `#262930` | menus, a hovered card, placeholders |
-| `--line` | `#343841` | dividers and card edges (decoration only) |
+| `--bg` | `#0A0A0B` | page |
+| `--surface` | `#131315` | cards, search box, pop-up |
+| `--raised` | `#1E1E21` | menus, a hovered card, placeholders |
+| `--line` | `#2A2A2E` | dividers and card edges (decoration only) |
 | `--control` | `#7A808D` | borders of inputs and buttons |
 | `--text` | `#F2F3F5` | main text |
 | `--muted` | `#A9AFBA` | details such as size and duration |
@@ -35,7 +53,7 @@ the file that defines them.
 | `--focus` | `#7CC4FF` | keyboard focus ring |
 
 **Contrast** (calculated with the WCAG formula). The lowest result for each colour is on `--raised`:
-text 13.1, muted 6.6, accent 8.1, danger 6.4, focus 7.8, control 3.7. Text on the accent is 10.4. Text
+text 14.9, muted 7.5, accent 9.2, danger 7.2, focus 8.8, control 4.2. Text on the accent is 10.3. Text
 needs at least 4.5; borders and focus rings need at least 3. A new colour pair needs the same check.
 
 Never show meaning by colour alone: a chosen filter also has a check mark, and an error also has words.
@@ -58,19 +76,21 @@ Tentative: the device's own font, because Mateo hasn't provided one and nothing 
 
 ## Spacing and shape (Tentative)
 - Steps: 4, 8, 12, 16, 24, 32 and 48px. Nothing in between.
-- Page: at most 1280px wide, centred. Side margin 32px, or 16px under 600px wide.
-- Corners: 10px on cards and the pop-up, 8px on buttons and inputs, round only on filter chips.
+- Page: at most 1280px wide, centred, except the show grid, which uses the full window width. Side margin 32px, or 16px under 600px wide.
+- Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only on filter chips.
 - Shadows only on things that float: the menu and the pop-up.
 - Anything clickable is at least 44px high.
 
 ## Page structure
 **Header**, on every page: the name "Animind" as plain text on the left (Tentative, until Mateo provides
-a logo), then links. "Shows" goes to the home page. "Anime search" is added only when that page is
-built. No login, perks, events or blog. The header scrolls away with the page (Tentative).
+a logo), then links in the middle. "Shows" goes to the home page. "Anime search" is added only when that page is
+built. No login, perks, events or blog. The header is slim and stays at the
+top while scrolling, as in the reference. Set `scroll-padding-top` to its height, so it never covers the
+item with keyboard focus.
 
 **Home page**, top to bottom:
-1. Heading "Collection" and the number of shows displayed.
-2. A bar with the search box, the filter and the sort control.
+1. Heading "Collection" and the number of shows displayed, centred.
+2. One centred row with the search box, the filter and the sort control.
 3. The show grid.
 
 **Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
@@ -81,26 +101,32 @@ grid in the order the API gives.
 - **Search box:** a visible label or icon plus an accessible name, "Search shows". It ignores capitals
   and spaces at the ends. A clear button appears when it has text.
 - **Filter:** one group of chips where one is chosen: "All" (the default), "Watch here", "Opens on Mega".
-- **Sort:** "A to Z" (the default) and "Z to A". Z to A is Tentative.
+- **Sort:** two chips where one is chosen, "A to Z" (the default) and "Z to A". Z to A is in the
+  reference, but Mateo asked only for A to Z, so it is Tentative.
 - The number of shows updates with the results and is announced to screen readers
   (`aria-live="polite"`).
 - Under 600px wide, the search box takes a full row and the filter and sort go below it.
 
 ## Grid
-`grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, 24px apart, or 16px under
-600px wide. The same grid is used for shows and clips. A page never scrolls sideways.
+`grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, used for both shows and
+clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 24px apart, or 16px
+under 600px wide, because they have text below the image. A page never scrolls sideways.
 
 ## Show card
-- Thumbnail on top, then the title (at most 2 lines), then one label: "Watch here" or "Opens on Mega".
+- The thumbnail fills the card, under a layer of black at 60%. The title is centred on top (20px, at
+  most 2 lines), with one label in the bottom left corner: "Watch here" or "Opens on Mega".
+- With that layer, `--text` has a contrast of at least 5.1 on any image, even a white one. Don't make
+  the layer lighter, on hover either. Text here is always `--text`, never `--muted` or `--accent`.
 - "Opens on Mega" has an arrow icon pointing out of the box, and its accessible name adds "opens in a
   new tab".
-- **Thumbnail shape: 16:9, Tentative.** It is one variable, `--show-ratio`. If Mateo's images are tall
-  posters, it becomes `2 / 3` and the smallest column becomes 180px.
-- Images fill the box (`object-fit: cover`) and load lazily. The box keeps its shape before the image
+- **Thumbnail shape: 16:9** (Mateo, #3). Any other shape is cropped to fit: the image fills the box from
+  its centre (`object-fit: cover`). The file itself is never changed.
+- Images load lazily. The box keeps its shape before the image
   arrives, so nothing jumps.
 - The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
   new tab with `rel="noopener noreferrer"`.
-- **Hover and focus:** the card changes to `--raised`, and the image grows to 1.04 inside its box.
+- **Hover and focus** (Tentative): the card gets a `--control` border, and the image grows to 1.04 inside
+  its box.
 
 **Mega message**, above the grid whenever Mega shows are displayed: "Shows marked Opens on Mega are
 stored on Mega, which limits free downloads." Wording is Tentative.
