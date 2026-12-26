@@ -1082,6 +1082,8 @@ html:has(.popup[open]) {
 /* the three tabs fit on one line on a phone */
 @media (max-width: 479px) {
   .site-header {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
     padding-inline: 16px;
   }
 
