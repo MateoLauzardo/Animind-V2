@@ -16,6 +16,11 @@ test("a show's address opens that show", () => {
   assert.deepEqual(findPage("#/shows/one-piece/"), { name: "show", slug: "one-piece" });
 });
 
+test("the anime search has its own address", () => {
+  assert.deepEqual(findPage("#/anime-search"), { name: "anime-search" });
+  assert.deepEqual(findPage("#/anime-search/"), { name: "anime-search" });
+});
+
 test("any other address is not found", () => {
   const addresses = ["#/shows", "#/shows/", "#/nothing", "#nothing", "#/shows/one-piece/extra"];
 
