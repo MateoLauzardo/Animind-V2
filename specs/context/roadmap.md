@@ -75,6 +75,11 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
 - **Done when:** every show in the data file shows its image and opens its Mega folder, and no link was
   made up.
 
+## Home page extras (Mateo, 2026-12-26), between Phase 4 and Phase 2
+- **Lanes:** ui. In this order, each from main: #47 the grid column, #50 no "Opens on Mega" label, #51
+  livelier tiles, #52 smooth search, filter and sort, #53 "Surprise me".
+- They have no checkpoint tag of their own; the Phase 2 check covers them.
+
 ## Phase 2: Clip pop-up
 - **Goal:** a visitor can watch and download a clip.
 - **Lanes:** ui
@@ -83,6 +88,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
      video on close. Closes with Escape, and keyboard focus stays inside while it is open.
   2. Download button: calls `download-url` only on click, once per click, then navigates to the link.
   3. Error states: clip not found, the link can't be fetched, the video won't play or its link expired.
+  4. After the pop-up, each as its own issue: the three-dots menu on clip cards, and Previous and Next in
+     the pop-up (Mateo, 2026-12-26).
 - **Real-example test:** with clip 12 (Episode 25) in fixtures, opening the pop-up makes no
   `download-url` call and one click on Download makes exactly one.
 - **Done when:** preview and download work against the local stack.

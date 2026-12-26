@@ -69,6 +69,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo chose four interactive features. Order for ui-coder: #50, #51, #52, #53, then Phase 2 with
+  Previous and Next. Mateo is checking the Mega links. GO.
 - 2026-12-26: the Mega shows (#41) and the loading count (#45) are merged.
   ui-coder is on #47 (the show grid in a centred column); Mateo chose look B, only the grid. Then #50, no
   "Opens on Mega" label on the tiles. GO.

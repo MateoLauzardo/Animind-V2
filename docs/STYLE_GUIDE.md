@@ -105,7 +105,7 @@ Set `scroll-padding-top` to its height, so it never covers the item with keyboar
 **Home page**, top to bottom:
 1. The hero video.
 2. Heading "Collection" and the number of shows displayed, centred.
-3. One centred row with the search box, the filter and the sort control.
+3. One centred row with the search box, the filter, the sort control and the "Surprise me" button.
 4. The show grid.
 
 **Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
@@ -134,6 +134,8 @@ thing on the site that moves on its own.
 - **Filter:** one group of chips where one is chosen: "All" (the default), "Watch here", "Opens on Mega".
 - **Sort:** two chips where one is chosen, "A to Z" (the default) and "Z to A". Z to A is in the
   reference, but Mateo asked only for A to Z, so it is Tentative.
+- **"Surprise me"** (Mateo, 2026-12-26, #53): a normal button that opens a random show from the ones
+  displayed (Tentative), like a click on its tile. Its accessible name says it can open a new tab.
 - The number of shows updates with the results and is announced to screen readers
   (`aria-live="polite"`).
 - Under 600px wide, the search box takes a full row and the filter and sort go below it.
@@ -161,6 +163,9 @@ row at 768px, and 5 at 1440px and wider.
 - Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
 - The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
   new tab with `rel="noopener noreferrer"`.
+- **Tilt and glow** (Mateo, 2026-12-26, #51): the tile tilts towards the pointer, at most about 6 degrees, and
+  a soft white glow follows it. Keyboard focus gets the glow, centred, without the tilt. No tilt on
+  touch screens. The glow is white only, because the artwork is the colour.
 - **Hover and focus** (Tentative): the image grows to 1.04 inside its box. On hover the card also gets
   a 1px `--text` edge with a 1px `--bg` line inside it, so it can be seen on a bright image too.
 - **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
@@ -200,6 +205,8 @@ same shape. No stock picture and no broken-image icon.
 - It asks for a fresh preview link every time it opens. Tentative: the video doesn't start by itself.
 - Closes with the Close button, Escape or a click outside. Closing stops the video and gives focus back
   to the card that opened it. Focus stays inside while it is open.
+- **Previous and Next** (Mateo, 2026-12-26): go through the show's clips in grid order. The left and right
+  arrow keys do the same, except when the focus is on the video player.
 - **Download:** one click asks for one download link. The button reads "Getting link…" and can't be
   clicked again until the answer arrives.
 
@@ -215,8 +222,10 @@ same shape. No stock picture and no broken-image icon.
 ## Movement (Tentative)
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
-- With `prefers-reduced-motion: reduce`, nothing grows or slides. Changes happen at once,
-  and the hero video doesn't start.
+- **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
+  ones fade in, 200ms. The results, the count and clicks never wait for it.
+- With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes
+  happen at once, and the hero video doesn't start.
 
 ## Loading, empty and error states
 Every view that asks the API for something has all three. Wording is Tentative.

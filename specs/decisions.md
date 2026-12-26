@@ -3,6 +3,10 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **more interactive features**, each its own small issue, with the motion off for
+  reduced motion: livelier tiles that tilt and glow (#51), smooth search, filter and sort (#52), a
+  "Surprise me" button (#53), and Previous and Next in the pop-up (Phase 2). Favourites are skipped for
+  now.
 - 2026-12-26, Mateo (#50): **no "Opens on Mega" label on the tiles.** The filter keeps its "Opens on Mega" choice,
   screen readers still hear it, and the message above the grid says it instead. "Watch here" stays on One
   Piece's tile (Tentative). Replaces the label part of the decision on #41.
