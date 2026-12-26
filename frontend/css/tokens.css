@@ -24,9 +24,9 @@
   --rainbow: var(--neon-pink), var(--neon-red), var(--neon-yellow), var(--neon-green), var(--neon-blue);
   /* Every panel goes from dark grey at the top to almost black, with a fine grain. --image-shade and the
      images themselves have none of this */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .16 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
-  --panel: var(--grain), linear-gradient(#1D1D20, #09090A);
-  --panel-light: var(--grain), linear-gradient(#2A2A2E, #121214); /* under the mouse, and on top of a panel */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --panel: var(--grain), linear-gradient(#17171A, #030304);
+  --panel-light: var(--grain), linear-gradient(#232327, #0B0B0D); /* under the mouse, and on top of a panel */
   --white-panel: linear-gradient(#FFFFFF, #C6C9D0); /* the chosen control and the main button */
   --white-panel-light: linear-gradient(#FFFFFF, #E2E4E9);
   --top-light: inset 0 1px 0 rgb(255 255 255 / 7%); /* the thin light edge on top of a panel */
