@@ -1186,7 +1186,7 @@ html:has(.popup[open]) {
 
 .what-is-words {
   position: relative;
-  max-width: 460px;
+  max-width: min(460px, 44%); /* next to the pictures, not over them */
 }
 
 .what-is-heading {
@@ -1377,6 +1377,10 @@ html:has(.popup[open]) {
   .what-is-top {
     display: block;
     min-height: 0;
+  }
+
+  .what-is-words {
+    max-width: none;
   }
 
   .what-is-wall {
