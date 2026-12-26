@@ -5,7 +5,7 @@ import psycopg
 import pytest
 
 from app.config import get_database_url
-from app.errors import ClipNotFoundError, DuplicateSlugError, ShowNotFoundError
+from app.errors import ClipNotFoundError, DuplicateSlugError, InvalidFileError, ShowNotFoundError
 from app.postgres_repository import PostgresClipRepository, PostgresShowRepository
 
 
@@ -280,3 +280,17 @@ def test_increment_downloads_is_safe_with_50_at_once(shows, clips):
         t.join()
 
     assert clips.get(clip["id"])["download_count"] == 50
+
+
+
+#! DUPLICATE FILE TEST
+
+##SECTION - two clips can't use the same file
+def test_create_clip_duplicate_file_key_raises(shows, clips):
+    show = shows.create("jjk", "Jujutsu Kaisen")
+    clips.create(show["id"], "Domain expansion", "jjk/a1.mp4", 100)
+
+    with pytest.raises(InvalidFileError):
+        clips.create(show["id"], "Duplicate", "jjk/a1.mp4", 100)
+
+    assert len(clips.list_by_show(show["id"], limit=10, offset=0)) == 1

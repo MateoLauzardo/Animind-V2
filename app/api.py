@@ -7,7 +7,8 @@ from app.service import MAX_CLIP_BYTES
 
 
 #NOTE - service is a 'clipservice' object from service.py
-def create_app(service, admin_key):
+# cors_origins is a list of websites that may call the API from a browser, None or empty means no CORS
+def create_app(service, admin_key, cors_origins=None):
     
     # instance 
     app = Flask(__name__)
@@ -23,6 +24,26 @@ def create_app(service, admin_key):
         if not is_admin():
             raise UnauthorizedError()
     
+
+    # runs after EVERY request, also for errors and for the OPTIONS request a browser sends first
+    @app.after_request
+    def add_cors_headers(response):
+
+        if not cors_origins:
+            return response
+
+        # the answer depends on who asks, so a cache must not give one website's answer to another
+        response.vary.add("Origin")
+
+        origin = request.headers.get("Origin")
+
+        if origin in cors_origins:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Admin-Key"
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
+
+        return response
+
 
     # Not a route/a decorator. "error" is an OBJECT. Whatever error that is raised from errors.py 
     @app.errorhandler(ClipServiceError)
@@ -80,6 +101,22 @@ def create_app(service, admin_key):
 
 
 
+    # a temporary link to watch the clip
+    @app.route("/clips/<int:clip_id>/preview-url", methods=["GET"])
+    def preview_url_route(clip_id:int):
+
+        return jsonify({"url": service.get_clip_preview_url(clip_id, include_pending=is_admin())})
+
+
+
+    # a temporary link to download the clip, this counts as a download
+    @app.route("/clips/<int:clip_id>/download-url", methods=["GET"])
+    def download_url_route(clip_id:int):
+
+        return jsonify({"url": service.get_clip_download_url(clip_id, include_pending=is_admin())})
+
+
+
     @app.route("/clips/<int:clip_id>", methods=["DELETE"])
     def delete_clip_route(clip_id:int):
         
@@ -128,6 +165,19 @@ def create_app(service, admin_key):
         offset = request.args.get("offset", default=0, type=int)
 
         return jsonify(service.list_pending_clips(limit, offset))
+
+
+    # {"show_slug": "naruto", "title": "Rasengan", "storage_key": "naruto/rasengan.mp4"}
+    @app.route("/admin/clips/register", methods=["POST"])
+    def register_clip_route():
+
+        require_admin()
+
+        data = request.get_json(silent=True) or {}
+
+        new_clip = service.register_clip(data.get("show_slug"), data.get("title"), data.get("storage_key"))
+
+        return jsonify(new_clip), 201
    
    
    

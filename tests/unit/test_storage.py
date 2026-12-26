@@ -83,3 +83,33 @@ def test_save_none_key_raises():
 
     with pytest.raises(InvalidFileError):
         storage.save(None, b"data")
+
+
+##SECTION - size is the number of bytes
+def test_size_returns_number_of_bytes():
+    storage = InMemoryFileStorage()
+    storage.save("clip.mp4", b"data")
+
+    assert storage.size("clip.mp4") == 4
+
+
+##SECTION - the size of a key that isn't there raises
+def test_size_missing_key_raises():
+    storage = InMemoryFileStorage()
+
+    with pytest.raises(StoredFileNotFoundError):
+        storage.size("missing.mp4")
+
+
+##SECTION - the fake link shows the key
+def test_url_returns_fake_link():
+    storage = InMemoryFileStorage()
+
+    assert storage.url("naruto/clip1.mp4") == "memory://naruto/clip1.mp4"
+
+
+##SECTION - with a download name, the fake link shows the name too
+def test_url_with_download_name():
+    storage = InMemoryFileStorage()
+
+    assert storage.url("naruto/clip1.mp4", download_name="clip1.mp4") == "memory://naruto/clip1.mp4?download=clip1.mp4"

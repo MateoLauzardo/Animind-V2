@@ -1,9 +1,9 @@
 
 
 from app.validation import validate_slug
-from app.errors import ClipNotFoundError
+from app.errors import ClipNotFoundError, InvalidFileError, StoredFileNotFoundError
 import uuid
-from app.validation import validate_video, validate_size, validate_pagination
+from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 
@@ -144,6 +144,63 @@ class ClipService():
         self.clips.increment_downloads(clip_id)
 
         return clip, data
+
+
+
+    ##SECTION - a temporary link to watch the clip, this does not count as a download
+    def get_clip_preview_url(self, clip_id, include_pending=False):
+
+        clip = self.clips.get(clip_id)
+
+        if clip["status"] != "approved" and not include_pending:
+            raise ClipNotFoundError(clip_id)
+
+        return self.storage.url(clip["file_key"])
+
+
+
+    ##SECTION - a temporary link to download the clip, and add 1 to its download count
+    # make the link FIRST, so if that fails it doesn't count as a download
+    def get_clip_download_url(self, clip_id, include_pending=False):
+
+        clip = self.clips.get(clip_id)
+
+        if clip["status"] != "approved" and not include_pending:
+            raise ClipNotFoundError(clip_id)
+
+        # the file name is the last part of the key: "naruto/rasengan.mp4" -> "rasengan.mp4"
+        file_name = clip["file_key"].split("/")[-1]
+        url = self.storage.url(clip["file_key"], download_name=file_name)
+
+        self.clips.increment_downloads(clip_id)
+
+        return url
+
+
+
+    ##SECTION - make a clip for a file that is ALREADY in storage, only the admin can do this
+    # nothing is uploaded, and the clip is approved right away
+    def register_clip(self, show_slug, title, storage_key):
+
+        # 1.) check what we were given
+        validate_slug(show_slug)
+        validate_storage_key(storage_key)
+
+        if not title or not isinstance(title, str):
+            raise InvalidFileError("title is required")
+
+        # 2.) find the show (raises ShowNotFoundError if missing)
+        show = self.shows.get_by_slug(show_slug)
+
+        # 3.) the file must really be there
+        if not self.storage.exists(storage_key):
+            raise StoredFileNotFoundError(storage_key)
+
+        # 4.) save the clip row (raises InvalidFileError if another clip already uses this file)
+        new_clip = self.clips.create(show["id"], title, storage_key, self.storage.size(storage_key))
+
+        # 5.) approve it, this also clears the cached clip lists
+        return self.approve_clip(new_clip["id"])
 
 
 

@@ -1,6 +1,6 @@
 import pytest
 
-from app.config import get_database_url
+from app.config import get_cors_origins, get_database_url
 
 
 #! CONFIG TEST
@@ -33,8 +33,27 @@ def test_get_database_url_empty_raises(monkeypatch):
     
     with pytest.raises(RuntimeError):
         get_database_url()
-        
-        
-        
-        
-        
+
+
+
+#! CORS ORIGINS TEST
+
+##SECTION - not set means an empty list
+def test_get_cors_origins_missing_returns_empty_list(monkeypatch):
+    monkeypatch.delenv("CORS_ORIGINS", raising=False)
+
+    assert get_cors_origins() == []
+
+
+##SECTION - an empty value means an empty list too
+def test_get_cors_origins_empty_returns_empty_list(monkeypatch):
+    monkeypatch.setenv("CORS_ORIGINS", "")
+
+    assert get_cors_origins() == []
+
+
+##SECTION - commas separate the origins, and spaces around them don't matter
+def test_get_cors_origins_splits_on_commas(monkeypatch):
+    monkeypatch.setenv("CORS_ORIGINS", "http://localhost:3000, https://example.com,")
+
+    assert get_cors_origins() == ["http://localhost:3000", "https://example.com"]

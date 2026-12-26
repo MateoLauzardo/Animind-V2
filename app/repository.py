@@ -1,7 +1,7 @@
 import threading 
 from abc import ABC, abstractmethod
 
-from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError
+from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError, InvalidFileError
 
 
 #Repository: the data about things, like titles, sizes and download counts. In the real app it lives in the database (Postgres). The in-memory version is the fake used for tests.
@@ -155,6 +155,11 @@ class InMemoryClipRepository(ClipRepository):
         #     "download_count": 0,
         #     "status": "pending" 
         # },
+        
+        # two clips can't share one file (Postgres checks this too)
+        for clip in self.__clip_dict.values():
+            if clip["file_key"] == file_key:
+                raise InvalidFileError(f"file is already registered: {file_key}")
         
         
         self.__clip_dict[self.__id_counter] = {

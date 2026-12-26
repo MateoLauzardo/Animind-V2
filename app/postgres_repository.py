@@ -1,7 +1,7 @@
 import psycopg
 from psycopg.rows import dict_row
 
-from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError
+from app.errors import DuplicateSlugError, ShowNotFoundError, ClipNotFoundError, InvalidFileError
 from app.repository import ShowRepository, ClipRepository
 
 
@@ -121,6 +121,10 @@ class PostgresClipRepository(ClipRepository):
                 # if other show was there
                 except psycopg.errors.ForeignKeyViolation:
                     raise ShowNotFoundError(show_id)
+
+                # two clips can't share one file
+                except psycopg.errors.UniqueViolation:
+                    raise InvalidFileError(f"file is already registered: {file_key}")
 
                 new_clip = cur.fetchone()
 

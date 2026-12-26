@@ -1,4 +1,5 @@
 import os
+from urllib.request import urlopen
 
 import boto3
 import pytest
@@ -124,3 +125,41 @@ def test_large_file_round_trip(storage):
     storage.save("jjk/big.mp4", data)
 
     assert storage.read("jjk/big.mp4") == data
+
+
+##SECTION - size is the number of bytes, and a missing file raises
+def test_size(storage):
+
+    storage.save("jjk/a1.mp4", b"video bytes")
+
+    assert storage.size("jjk/a1.mp4") == len(b"video bytes")
+
+    with pytest.raises(StoredFileNotFoundError):
+        storage.size("jjk/missing.mp4")
+
+
+##SECTION - anyone with the link gets the same bytes back, no keys needed
+def test_url_opens_the_file(storage):
+
+    storage.save("jjk/a1.mp4", b"video bytes")
+
+    # without a download name there is no Content-Disposition, so the video plays in the page
+    with urlopen(storage.url("jjk/a1.mp4"), timeout=10) as response:
+        assert response.read() == b"video bytes"
+        assert response.headers["Content-Disposition"] is None
+
+    with urlopen(storage.url("jjk/a1.mp4", download_name="a1.mp4"), timeout=10) as response:
+        assert response.read() == b"video bytes"
+        assert response.headers["Content-Disposition"] == 'attachment; filename="a1.mp4"'
+
+
+##SECTION - quotes and Japanese letters in the name don't break the link
+def test_url_with_unusual_download_names(storage):
+
+    storage.save("jjk/a1.mp4", b"video bytes")
+
+    with urlopen(storage.url("jjk/a1.mp4", download_name='a"1.mp4'), timeout=10) as response:
+        assert response.headers["Content-Disposition"] == 'attachment; filename="a_1.mp4"'
+
+    with urlopen(storage.url("jjk/a1.mp4", download_name="呪.mp4"), timeout=10) as response:
+        assert response.headers["Content-Disposition"] == "attachment; filename*=UTF-8''%E5%91%AA.mp4"

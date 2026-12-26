@@ -63,3 +63,18 @@ def get_admin_key():
 # the cache is optional, so if REDIS_URL isn't set we return None instead of raising
 def get_redis_url():
     return os.getenv("REDIS_URL")
+
+
+
+# the websites that may call the API from a browser, separated by commas
+# it's optional, so if CORS_ORIGINS isn't set we return an empty list
+def get_cors_origins():
+    
+    origins = []
+    
+    for origin in os.getenv("CORS_ORIGINS", "").split(","):
+        origin = origin.strip()
+        if origin:
+            origins.append(origin)
+    
+    return origins

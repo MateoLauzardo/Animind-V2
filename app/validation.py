@@ -38,6 +38,20 @@ def validate_size(data, limit):
     
     
 
+# the key of a file that is already in storage, like "naruto/rasengan.mp4"
+def validate_storage_key(storage_key):
+    
+    if not storage_key or not isinstance(storage_key, str):
+        raise InvalidFileError("storage_key is required")
+    
+    if storage_key.startswith("/"):
+        raise InvalidFileError("storage_key cannot start with a slash")
+    
+    if ".." in storage_key:
+        raise InvalidFileError("storage_key cannot contain ..")
+
+
+
 MAX_PAGE_SIZE = 100
 def validate_pagination(limit, offset):
 

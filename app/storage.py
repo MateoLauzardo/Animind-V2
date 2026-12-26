@@ -24,6 +24,16 @@ class FileStorage(ABC):
     def exists(self, key):
         pass 
     
+    # how many bytes the file is, without reading the whole file
+    @abstractmethod
+    def size(self, key):
+        pass 
+    
+    # a temporary link to the file. With a download_name the browser saves the file instead of playing it
+    @abstractmethod
+    def url(self, key, expires_seconds=3600, download_name=None):
+        pass 
+    
 
 
 # this is the fake / in memory version 
@@ -62,6 +72,21 @@ class InMemoryFileStorage(FileStorage):
             return False 
         else:
             return True 
+    
+    
+    def size(self, key):
+        return len(self.read(key))
+    
+    
+    # a fake link, it only shows which key and name were asked for
+    def url(self, key, expires_seconds=3600, download_name=None):
+        
+        link = f"memory://{key}"
+        
+        if download_name is not None:
+            link += f"?download={download_name}"
+        
+        return link
      
     
     
