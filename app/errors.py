@@ -8,6 +8,9 @@
 class ClipServiceError(Exception):
     status_code = 400
 
+    # extra response headers, most errors have none
+    headers = {}
+
     
     # turns the error into a dict
     # so Flask can send it back as JSON
@@ -167,3 +170,19 @@ class UnauthorizedError(ClipServiceError):
 
     def __init__(self):
         super().__init__("unauthorized")
+
+
+
+# Retry-After tells the browser how many seconds to wait
+class TooManyUploadsError(ClipServiceError):
+    status_code = 429
+
+    def __init__(self, retry_after):
+        self.__retry_after = retry_after
+        self.headers = {"Retry-After": str(retry_after)}
+
+        super().__init__(f"too many uploads, try again in {retry_after} seconds")
+
+    @property
+    def retry_after(self):
+        return self.__retry_after

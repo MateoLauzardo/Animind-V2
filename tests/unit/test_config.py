@@ -1,6 +1,6 @@
 import pytest
 
-from app.config import get_cors_origins, get_database_url
+from app.config import get_cors_origins, get_database_url, get_upload_limit, get_upload_limit_seconds
 
 
 #! CONFIG TEST
@@ -57,3 +57,35 @@ def test_get_cors_origins_splits_on_commas(monkeypatch):
     monkeypatch.setenv("CORS_ORIGINS", "http://localhost:3000, https://example.com,")
 
     assert get_cors_origins() == ["http://localhost:3000", "https://example.com"]
+
+
+
+#! UPLOAD LIMIT TEST
+
+##SECTION - not set (or empty) means the defaults: 10 uploads per hour
+def test_upload_limit_defaults(monkeypatch):
+    monkeypatch.delenv("UPLOAD_LIMIT", raising=False)
+    monkeypatch.setenv("UPLOAD_LIMIT_SECONDS", "")
+
+    assert get_upload_limit() == 10
+    assert get_upload_limit_seconds() == 3600
+
+
+##SECTION - our own numbers are used, and 0 is allowed because it turns the limit off
+def test_upload_limit_returns_values(monkeypatch):
+    monkeypatch.setenv("UPLOAD_LIMIT", "0")
+    monkeypatch.setenv("UPLOAD_LIMIT_SECONDS", "60")
+
+    assert get_upload_limit() == 0
+    assert get_upload_limit_seconds() == 60
+
+
+##SECTION - anything else gives a clear error when the app starts
+def test_upload_limit_bad_value_raises(monkeypatch):
+
+    bad_values = ["ten", "-1", "1.5"]
+
+    for value in bad_values:
+        monkeypatch.setenv("UPLOAD_LIMIT", value)
+        with pytest.raises(RuntimeError):
+            get_upload_limit()

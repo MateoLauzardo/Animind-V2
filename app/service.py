@@ -1,7 +1,7 @@
 
 
 from app.validation import validate_slug
-from app.errors import ClipNotFoundError, InvalidFileError, StoredFileNotFoundError
+from app.errors import ClipNotFoundError, InvalidFileError, StoredFileNotFoundError, TooManyUploadsError
 import uuid
 from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key
 
@@ -18,11 +18,15 @@ class ClipService():
 
     
     #!SECTION - important, passing in multiple instances / objects 
-    def __init__(self, shows, clips, storage, cache=None):
+    def __init__(self, shows, clips, storage, cache=None,
+                 upload_counter=None, upload_limit=10, upload_limit_seconds=3600):
         self.shows = shows  # any ShowRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
         self.clips = clips # any ClipRepository (in-memory or Postgres) ALL INHERTING FROM main.py 
         self.storage = storage  # any FileStorage (in-memory now, S3 later) ALL INHERTING FROM main.py 
         self.cache = cache  # any Cache (in-memory or Redis), or None which means nothing is cached
+        self.upload_counter = upload_counter  # any UploadCounter (in-memory or Redis), or None which means no upload limit
+        self.upload_limit = upload_limit  # uploads per address in one period, 0 means no limit
+        self.upload_limit_seconds = upload_limit_seconds  # how long one period is, 0 means no limit
         
     
     
@@ -72,6 +76,20 @@ class ClipService():
 
 
     # -----------------------------------------------------------------------------
+
+
+
+    ##SECTION - counts one upload for this address, and raises if it already used all of them
+    # every try counts, also one that fails later, so bad files can't be sent without end
+    def check_upload_limit(self, address):
+
+        if self.upload_counter is None or self.upload_limit == 0 or self.upload_limit_seconds == 0:
+            return
+
+        count, seconds_left = self.upload_counter.add(address, self.upload_limit_seconds)
+
+        if count > self.upload_limit:
+            raise TooManyUploadsError(seconds_left)
 
 
 
