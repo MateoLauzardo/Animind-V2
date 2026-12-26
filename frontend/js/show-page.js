@@ -1,4 +1,5 @@
 // The page of one show: all its clips in a grid.
+import { closeClipMenu, makeClipMenu } from "./clip-menu.js";
 import { openClipPopup } from "./clip-popup.js";
 import { clipButtonName, clipCountText, downloadsText, durationText, sizeText } from "./clip-text.js";
 import { make, makeBackLink, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage,
@@ -9,7 +10,7 @@ import { moreOnMega } from "./mega-shows.js";
 const LOADING_CARDS = 8; // two rows on a wide window
 
 // onOpen(clip, button) runs when the visitor chooses this clip
-function makeClipCard(clip, onOpen) {
+export function makeClipCard(clip, onOpen) {
   const card = make("li", "clip-card");
 
   const open = makeButton("clip-open");
@@ -32,9 +33,10 @@ function makeClipCard(clip, onOpen) {
 
   const footer = make("div", "clip-footer");
   const details = `${sizeText(clip.size_bytes)} · ${downloadsText(clip.download_count)}`;
-  footer.append(make("span", "details", details));
+  const menu = makeClipMenu(clip, onOpen);
+  footer.append(menu.waiting, make("span", "details", details), menu.area);
 
-  card.append(open, footer);
+  card.append(open, footer, menu.problem);
   return card;
 }
 
@@ -79,6 +81,7 @@ export function makeShowPage(slug) {
 
   // the pop-up lies over every page, so it closes when the address changes
   function leave() {
+    closeClipMenu();
     if (popup) {
       popup.close();
     }

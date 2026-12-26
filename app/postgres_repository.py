@@ -229,6 +229,26 @@ class PostgresClipRepository(ClipRepository):
 
 
 
+    # approved clips whose title contains the text in any letter case, ordered by show, then id
+    # strpos looks for the exact text, so "%" and "_" are ordinary characters (in LIKE they are not)
+    def search(self, text, limit, offset):
+
+        with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
+            with conn.cursor() as cur:
+
+                cur.execute(
+                    "SELECT * from clips WHERE status = 'approved' "
+                    "AND strpos(lower(title), lower(%s::text)) > 0 "
+                    "ORDER BY show_id, id LIMIT %s OFFSET %s",
+                    (text, limit, offset,)
+                )
+
+                clips = cur.fetchall()
+
+                return clips
+
+
+
     # NEW - turns a pending clip into an approved one, so the public can see it
     def approve(self, clip_id):
 

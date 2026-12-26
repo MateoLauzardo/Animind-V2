@@ -1,5 +1,6 @@
 // A very small stand-in for the browser's document, because Node has no page. It only knows what
-// js/elements.js, js/grid.js and js/clip-popup.js use. Real browsers are checked by hand before each PR.
+// js/elements.js, js/grid.js, js/clip-popup.js and js/clip-menu.js use. Real browsers are checked by
+// hand before each PR.
 
 function makeFakeElement(tag) {
   const element = new EventTarget();
@@ -50,6 +51,7 @@ function makeFakeElement(tag) {
 
   element.contains = (other) => other === element
     || findAll(element, (child) => child === other).length > 0;
+  element.getBoundingClientRect = () => ({ bottom: 0 }); // a test can put it somewhere else
 
   element.focus = () => { fakeDocument.activeElement = element; };
   element.showModal = () => { element.open = true; };
