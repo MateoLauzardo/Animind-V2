@@ -272,7 +272,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
