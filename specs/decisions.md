@@ -3,6 +3,11 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#77): **the domain is animindclips.com**, bought at Cloudflare. DNS stays at Cloudflare with the
+  proxy off, so the API still sees each visitor's own address. The site goes on CloudFront with a private S3
+  bucket, and the API is `https://api.animindclips.com` on the load balancer, with one ACM certificate.
+- 2026-12-26, Mateo (#101): `config.js` uses the live API on the public site, in a normal PR. Every other host gets
+  the local API (the lead's default, Tentative).
 - 2026-12-26, Mateo, in the first UI batch (PR #99, which has the exact words). The style guide follows these:
   - **Look:** a black page, darker panels with a gradient and little grain, white and grey only, no neon and no
     blocky letters. A small zoom on hover instead of the tilt and glow from #51.

@@ -69,7 +69,8 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 2. **Agents never touch AWS.** Never run aws, docker push or a deploy, and never touch AWS resources
    any other way (boto3 against real AWS, or AWS tools from an MCP server). Mateo deploys (build the
    image, push to ECR, force a new ECS deployment) and applies migrations to the live database.
-3. **Never call the live API** (http://animind-alb-316594564.us-east-1.elb.amazonaws.com). Work
+3. **Never call the live API** (https://api.animindclips.com, also
+   http://animind-alb-316594564.us-east-1.elb.amazonaws.com). Work
    against the local stack or fixtures. Calling download-url there changes real download counts.
 4. **Never read, print or commit .env files or keys.** Only .env.example is committed.
 5. **No media or text from the web.** Don't download or add images, videos or text. Use only assets
