@@ -11,8 +11,9 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 4. The thumbnails go live (#76): migration, deploy, the One Piece image, the script. HTTPS comes before the steps that send the admin key.
 5. The site goes public (#77): Mateo has the lead's plan. Open: which domain, and whether Mateo accepts the legal risk of public anime clips.
 6. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
-7. The FAQ says new clips come every week. Is that right? Default: it stays, as on the old site. Asked in ui-coder's tab.
-8. Four overlays in Mateo's public Drive folder seem to come from other sites. Asked in ui-coder's tab. The lead suggests taking them out.
+7. May the chosen filter do without its check mark? Default: no, ui-coder brings it back in the next batch.
+8. The FAQ says new clips come every week. Is that right? Default: it stays, as on the old site. Asked in ui-coder's tab.
+9. Four overlays in Mateo's public Drive folder seem to come from other sites. Asked in ui-coder's tab. The lead suggests taking them out.
 
 ## UI fast lane (Mateo said yes on 2026-12-26)
 2026-12-26, asked for by Mateo: one PR per change is too slow for visual work. Written by the lead.

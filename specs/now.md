@@ -66,7 +66,8 @@ The lead hands out the slot by message, in the order it is asked for.
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
 - 2026-12-26: the first UI batch (PR #99) is merged at a11092f and #52 is closed. Mateo merged it before the
-  review was posted, so the reviewer is checking it now; fixes go in the next batch. Everything else filed for
+  review was posted. The review after the merge found nothing to undo and five small fixes for the next batch
+  (390 backend and 192 frontend tests passed, none skipped). Everything else filed for
   backend and db is merged. Mateo tried a copy of the site against the live API: One Piece, its 15 episodes and
   playback worked. Waiting on Mateo: the domain for #77, and the local steps for #84. GO.
 - 2026-12-26: merged: #51, #60 pop-up, #63 image search, #64 thumbnail column, #69 popular clips, #71 upload
