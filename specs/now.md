@@ -69,7 +69,7 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
-- 2026-12-26: Mateo approved the style preview (#23). PR #27 goes to review, then the home page (#19). GO.
+- 2026-12-26: Mateo approved the style preview (#23), and PR #27 is merged. The home page (#19) is next. GO.
 - 2026-12-26: Mateo approved the hero video for the home page. Its issue is filed when #19 is merged. GO.
 - 2026-12-26: Mateo redeployed the API with #14 and saw `POST /shows` return 401 without the admin key on
   the live API. #25 is closed. GO.
