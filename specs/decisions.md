@@ -3,12 +3,18 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **UI fast lane: yes.** Visual changes that Mateo asks ui-coder for directly go on one branch,
+  `mateo-ui/live`, and are reviewed and merged per batch. The rules are in AGENTS.md, "UI fast lane"; the
+  undo and the risks are in inbox.md. Mateo merges batches with "Create a merge commit", never squash.
+- 2026-12-26, Mateo (#91): **tiles further down rise too: yes**, once each, the first time the visitor scrolls to
+  them, and not with reduced motion. This is movement that answers the visitor, so the two things that
+  move on their own stay the same.
 - 2026-12-26, Mateo: **no phases, just do the work.** The rule "issues come from the current phase only" is
   gone. All remaining work is filed at once, in one ordered list with "blocked by" (roadmap.md). Every
   other rule stays. Phase names in older notes are only names, and there are no new checkpoint tags.
 - 2026-12-26, Mateo (#78): **the show tiles rise into place when the page opens**, once, with a short
   stagger, and not with reduced motion. This and the hero video are the only two things that move on
-  their own. Replaces the rise on scrolling from #51.
+  their own. Replaces the rise on scrolling from #51 (#91 brings that back for the tiles further down).
 - 2026-12-26, lead, Tentative (#69): **popular clips.** `GET /clips/popular?limit=&offset=`, public: approved
   clips, most downloads first, then the lowest id. The fields of the clip list plus `show_slug` and
   `show_title`. Cached for 60 seconds under the `clips:` prefix.

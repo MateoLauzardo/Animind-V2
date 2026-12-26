@@ -12,7 +12,49 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 5. The site goes public (#77): hosting, HTTPS, branch protection, one real trace.moe search.
 6. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
 
+## UI fast lane (Mateo said yes on 2026-12-26)
+2026-12-26, asked for by Mateo: one PR per change is too slow for visual work. Written by the lead.
+In force once the PR that adds the section to AGENTS.md (#97) is merged. The undo and the risks stay here.
+
+### How it works
+1. Mateo tells ui-coder in its own tab what to change. No issue, no question through the lead.
+2. ui-coder changes it on `mateo-ui/live`, runs the frontend tests, commits, and shows a screenshot path.
+3. Mateo looks, and asks for the next change or for an undo.
+4. Mateo says "batch". ui-coder opens one PR, CI and the full suite run once, the reviewer checks it once.
+5. Mateo merges it. ui-coder brings main into the branch and goes on.
+
+### Exact edit to AGENTS.md
+One edit, in its own commit: this new section goes between "## Working" and "## Review". No existing
+line changes, because the section names the rules it replaces.
+The text is in AGENTS.md now, under "UI fast lane".
+
+### Exact undo
+- **One change:** Mateo says "undo that". ui-coder runs `git revert <commit>` on the branch.
+- **A merged batch:** a PR with `git revert -m 1 <merge commit>`. Bringing the same changes back later means
+  reverting that revert, or making them again; merging the branch again is not enough.
+- **The fast lane itself:** the lead opens a docs PR with `git revert <commit>` of the one commit that added the
+  section. AGENTS.md is then exactly as before. Merge or drop the last batch first. Then ui-coder runs
+  `git worktree remove` on its worktree and deletes `mateo-ui/next`, and Mateo runs `git push origin --delete mateo-ui/live`.
+
+### Risks
+1. **Problems are found later.** Between batches only the frontend tests run. That is why rule 4 has a
+   batch at least once a day or after about 10 changes.
+2. **Bigger reviews.** One bad change holds up the whole batch. Separate commits make it easy to take out.
+3. **Conflicts.** Other ui PRs change the same home page files. Rule 10 is there for that.
+4. **Less of a paper trail.** The reviewer and the lead can't see ui-coder's tab, so Mateo's exact words must
+   be in the commits and the PR.
+5. **The style guide can fall behind** during a batch, so the PR lists every difference.
+6. **Phones and other widths** are checked once per batch, so a change can look right at one size only.
+7. **Squash merging breaks the branch:** later batches would conflict with their own changes. Mateo can
+   turn squash and rebase merging off in the GitHub settings; that is optional.
+8. **Memory.** One more worktree and an open browser, on a PC that ran low today.
+
+What doesn't get riskier: main still needs an approval, green CI and Mateo's merge. The API, the database and
+AWS are out of reach of the fast lane.
+
 ## Log
+- [done, Mateo: yes, as in the updated #97] 2026-12-26, lead: the UI fast lane.
+- [done, Mateo: yes] 2026-12-26, lead (#91): tiles further down rise when the visitor first scrolls to them.
 - [done, copied and checked] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.
 - [done, Mateo: "Cyberpunk: Edgerunners"] 2026-12-26, lead: title of Mega show 11.
 - [done, in specs/context/mega-shows.md] 2026-12-26, Mateo: titles and links of 26 shows supplied.

@@ -150,6 +150,36 @@ Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
 Issues stay as the record. The label needs-mateo marks work only Mateo can do (a deploy, a migration,
 a setting); the lead tells Mateo about it in chat. The lead keeps specs/inbox.md.
 
+## UI fast lane
+Only for visual changes that Mateo asks ui-coder for directly. Only files in frontend/, and in there not the
+API address (frontend/js/config.js) or the code that calls the API. Everything else goes the normal way:
+app/, db/, tests/, tooling/, docs/, specs/, .github/, .claude/, AGENTS.md and CLAUDE.md.
+1. One long-lived branch, `mateo-ui/live`, in its own worktree. Only ui-coder pushes to it, never with force.
+2. Mateo says in ui-coder's tab what to change. No issue is needed. ui-coder commits each change on its own
+   right away, with Mateo's words in the commit message, and shows a screenshot path in chat.
+3. Before each commit: only `node --test "frontend/tests/*.test.js"`. It must pass. New behaviour gets a test.
+4. No PR is open while Mateo is still changing things. A batch goes out when Mateo says "batch"; ui-coder
+   suggests one at least once a day and after about 10 changes. ui-coder brings main into the branch,
+   checks the pages in a browser at 1440px and 768px, and opens one draft PR that lists every change with
+   Mateo's words, every difference from docs/STYLE_GUIDE.md, before and after screenshots at both sizes,
+   and "Needs from Mateo". It is marked ready only when CI is green.
+5. The full backend suite and CI run once per batch: the reviewer runs the suite, and GitHub runs CI on the PR.
+6. The reviewer checks the batch as a whole with the Review list. Mateo's words in the PR stand in for the
+   issue. A fix after the review needs a new approval, as always.
+7. While a batch is in review, `mateo-ui/live` gets only the review fixes. New changes go on a local branch,
+   `mateo-ui/next`, and come over after the merge.
+8. Mateo merges with "Create a merge commit", never squash. The branch is kept.
+9. If Mateo's request differs from docs/STYLE_GUIDE.md, Mateo's request wins. The lead updates
+   the guide and decisions.md before the next batch.
+10. Open ui PRs are merged before the first batch. Filed ui issues wait while a batch is open, or join it with
+    "Closes #n".
+11. If a request breaks a Non-negotiable or needs files outside frontend/, ui-coder says so and stops.
+
+For this work only, it replaces: Working 1 (an issue and a PR each), the author's pytest run in Working 4 and
+Tests 4, "Questions for Mateo go through the lead", "docs/STYLE_GUIDE.md always wins" in Frontend and
+Review 7 (rule 9 above), the browser check and screenshots at both sizes for every change in Frontend
+(rule 4 above), and the branch name in owners/mateo.md. Every other rule stays, above all the Never list and the Non-negotiables.
+
 ## Review
 Go through this on every ready PR. Run the full checks yourself.
 1. **Non-negotiables:** nothing in the diff breaks one.
