@@ -5,7 +5,7 @@ import { make, makeHeading, markNewTab } from "./elements.js";
 export const PACKS = [
   { title: "After Effects presets",
     text: "22 presets for shakes, twitches, camera moves, color and sharpening.",
-    details: "FFX files for After Effects. The S_Shake and dissolve presets also need the Sapphire plugin.",
+    details: "FFX files for After Effects. Some also need the Sapphire plugin.",
     link: null },
   { title: "Light leaks",
     text: "5 light leak videos to lay over your clips.",
@@ -37,6 +37,7 @@ export function makePack(pack) {
 
 export function makePacksPage() {
   const heading = makeHeading("Packs");
+  heading.classList.add("packs-heading");
   const intro = make("p", "details packs-intro", "Presets, light leaks and overlays for your edits.");
   const list = make("ul", "packs");
   list.append(...PACKS.map(makePack));

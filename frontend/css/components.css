@@ -1074,8 +1074,28 @@ html:has(.popup[open]) {
 }
 
 /* The packs page: one row for each pack */
+.packs-heading,
 .packs-intro {
   text-align: center;
+}
+
+/* the three tabs fit on one line on a phone */
+@media (max-width: 479px) {
+  .site-header {
+    padding-inline: 16px;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 12px;
+  }
+
+  .site-header .nav-link {
+    margin: 0;
+    padding-inline: 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
 }
 
 .packs {
