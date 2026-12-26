@@ -3,6 +3,19 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo, in the first UI batch (PR #99, which has the exact words). The style guide follows these:
+  - **Look:** a black page, darker panels with a gradient and little grain, white and grey only, no neon and no
+    blocky letters. A small zoom on hover instead of the tilt and glow from #51.
+  - **More things move on their own:** the background, parts of a page that fade in, and the counters. Replaces "the only
+    two things that move on their own" (#78). Reduced motion still stops all of it.
+  - **No pause button on the hero video.** Replaces the button from #35.
+  - **New on the home page:** video editors, three counters with Mateo's numbers (50+ anime, 1,000+ clips,
+    10,000+ minutes), "What is Animind" and an FAQ. The "Most popular" row was tried and removed.
+  - **A Packs page:** a zip of 22 After Effects presets, which Mateo says are free to share, and Mateo's public
+    Google Drive folders for light leaks and for overlays and textures. A footer on every page.
+  - **17 more shows** from Mateo's old site, with their images; 7 have no link yet (mega-shows.md).
+- 2026-12-26, lead: Mateo also asked for anime pictures from the web for the FAQ. Not done, because of
+  Non-negotiable 5. The FAQ uses Mateo's own show images.
 - 2026-12-26, Mateo: **UI fast lane: yes.** Visual changes that Mateo asks ui-coder for directly go on one branch,
   `mateo-ui/live`, and are reviewed and merged per batch. The rules are in AGENTS.md, "UI fast lane"; the
   undo and the risks are in inbox.md. Mateo merges batches with "Create a merge commit", never squash.

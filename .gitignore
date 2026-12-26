@@ -12,4 +12,6 @@ start-crew.ps1
 launch-agent.ps1
 .screenshots/
 frontend/.screenshots/
+# Mateo's reference pictures, never part of the site
+frontend/Inspiration/
 node_modules/
