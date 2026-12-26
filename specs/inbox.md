@@ -30,27 +30,34 @@ One edit, in its own commit: this new section goes between "## Working" and "## 
 line changes, because the section names the rules it replaces.
 ```
 ## UI fast lane
-Only for visual changes that Mateo asks ui-coder for directly. Only files in frontend/. Anything else, such
-as app/, db/, tests/, tooling/, docs/, specs/, .github/, .claude/, AGENTS.md or CLAUDE.md, goes the normal way.
+Only for visual changes that Mateo asks ui-coder for directly. Only files in frontend/, and in there not the
+API address (frontend/js/config.js) or the code that calls the API. Everything else goes the normal way:
+app/, db/, tests/, tooling/, docs/, specs/, .github/, .claude/, AGENTS.md and CLAUDE.md.
 1. One long-lived branch, `mateo-ui/live`, in its own worktree. Only ui-coder pushes to it, never with force.
 2. Mateo says in ui-coder's tab what to change. No issue is needed. ui-coder commits each change on its own
    right away, with Mateo's words in the commit message, and shows a screenshot path in chat.
 3. Before each commit: only `node --test "frontend/tests/*.test.js"`. It must pass. New behaviour gets a test.
-4. No PR is open while Mateo is still changing things. When Mateo says "batch", ui-coder brings main into the
-   branch and opens one PR that lists every change with Mateo's words, before and after screenshots at
-   1440px and 768px, and "Needs from Mateo".
+4. No PR is open while Mateo is still changing things. A batch goes out when Mateo says "batch"; ui-coder
+   suggests one at least once a day and after about 10 changes. ui-coder brings main into the branch,
+   checks the pages in a browser at 1440px and 768px, and opens one draft PR that lists every change with
+   Mateo's words, every difference from docs/STYLE_GUIDE.md, before and after screenshots at both sizes,
+   and "Needs from Mateo". It is marked ready only when CI is green.
 5. The full backend suite and CI run once per batch: the reviewer runs the suite, and GitHub runs CI on the PR.
 6. The reviewer checks the batch as a whole with the Review list. Mateo's words in the PR stand in for the
    issue. A fix after the review needs a new approval, as always.
-7. While a batch is in review, ui-coder commits new changes locally and doesn't push them until it is merged.
+7. While a batch is in review, `mateo-ui/live` gets only the review fixes. New changes go on a local branch,
+   `mateo-ui/next`, and come over after the merge.
 8. Mateo merges with "Create a merge commit", never squash. The branch is kept.
-9. If Mateo's request differs from docs/STYLE_GUIDE.md, Mateo's request wins. The PR lists it, and the lead
-   updates the guide and decisions.md.
-10. If a request breaks a Non-negotiable or needs files outside frontend/, ui-coder says so and stops.
+9. If Mateo's request differs from docs/STYLE_GUIDE.md, Mateo's request wins. The lead updates
+   the guide and decisions.md before the next batch.
+10. Open ui PRs are merged before the first batch. Filed ui issues wait while a batch is open, or join it with
+    "Closes #n".
+11. If a request breaks a Non-negotiable or needs files outside frontend/, ui-coder says so and stops.
 
-For this work only, it replaces: Working 1 (an issue and a PR each), Working 4 (the author's full run), Tests 4,
-"Questions for Mateo go through the lead", the screenshots at both sizes for every change, and the branch
-name in owners/mateo.md. Every other rule stays, above all the Never list and the Non-negotiables.
+For this work only, it replaces: Working 1 (an issue and a PR each), the author's pytest run in Working 4 and
+Tests 4, "Questions for Mateo go through the lead", "docs/STYLE_GUIDE.md always wins" in Frontend and
+Review 7 (rule 9 above), the browser check and screenshots at both sizes for every change in Frontend
+(rule 4 above), and the branch name in owners/mateo.md. Every other rule stays, above all the Never list and the Non-negotiables.
 ```
 
 ### Exact undo
@@ -59,26 +66,26 @@ name in owners/mateo.md. Every other rule stays, above all the Never list and th
   reverting that revert, or making them again; merging the branch again is not enough.
 - **The fast lane itself:** the lead opens a docs PR with `git revert <commit>` of the one commit that added the
   section. AGENTS.md is then exactly as before. Merge or drop the last batch first. Then ui-coder runs
-  `git worktree remove` on its worktree, and Mateo runs `git push origin --delete mateo-ui/live`.
+  `git worktree remove` on its worktree and deletes `mateo-ui/next`, and Mateo runs `git push origin --delete mateo-ui/live`.
 
 ### Risks
-1. **Problems are found later.** Between batches only the frontend tests run. Default: a batch at least once a
-   day or after about 10 changes, whichever comes first.
+1. **Problems are found later.** Between batches only the frontend tests run. That is why rule 4 has a
+   batch at least once a day or after about 10 changes.
 2. **Bigger reviews.** One bad change holds up the whole batch. Separate commits make it easy to take out.
-3. **Conflicts.** Other ui PRs change the same home page files. Default: the open ui PRs are merged first, and
-   the filed ui issues then wait while a batch is open, or join it with "Closes #n".
+3. **Conflicts.** Other ui PRs change the same home page files. Rule 10 is there for that.
 4. **Less of a paper trail.** The reviewer and the lead can't see ui-coder's tab, so Mateo's exact words must
    be in the commits and the PR.
-5. **The style guide can fall behind** between batches.
+5. **The style guide can fall behind** during a batch, so the PR lists every difference.
 6. **Phones and other widths** are checked once per batch, so a change can look right at one size only.
-7. **Squash merging breaks the branch:** later batches would conflict with their own changes.
+7. **Squash merging breaks the branch:** later batches would conflict with their own changes. Mateo can
+   turn squash and rebase merging off in the GitHub settings; that is optional.
 8. **Memory.** One more worktree and an open browser, on a PC that ran low today.
 
 What doesn't get riskier: main still needs an approval, green CI and Mateo's merge. The API, the database and
 AWS are out of reach of the fast lane.
 
 ### Mateo decides
-Yes or no to the whole, or name what to change. The two defaults to look at are in risks 1 and 3.
+Yes or no to the whole, or name what to change. The defaults to look at are in rules 4 and 10.
 
 ## Log
 - [done, copied and checked] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.
