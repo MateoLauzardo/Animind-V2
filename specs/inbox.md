@@ -5,30 +5,39 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. Frontend stack (#2), proposal posted: approve or change it. Default: plain HTML/CSS/JavaScript, no build step.
-2. Dark theme only, or a light mode too? Default: dark first, with a light mode.
-3. Branch protection on main is off. Default: agents still never push to main.
-4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
-5. Data for the 38 Mega shows: title, thumbnail image, Mega link. Mateo provides it by Phase 4.
-6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-7. Move the frontend CI job from Phase 5 to Phase 1? Default: it stays in Phase 5.
-8. Local clip links may not open in a browser. Needed by Phase 2. Default: nothing changes until you answer.
-9. Build the Mega shows (Phase 4) right after Phase 1? Default: the phase order stays.
+1. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
+2. animeclips screenshots: Mateo pastes them in the lead's tab or gives a folder path. Default: the style guide follows the written answer.
+3. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
+4. Branch protection on main is off. Default: agents still never push to main.
+5. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
+6. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
+7. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+8. Style guide (#3, PR #9): four choices, then a yes to the guide. The lead asks them in chat, one at a time.
 
 ## Log
-- [open] 2026-12-26, ui-coder and lead (#1): Mateo wants to start with the 38 Mega shows, but the
+- [open] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: wide 16:9 (tall
+  would be 2:3). Accent colour: amber `#FFB23E` on near-black. Logo and fonts: none, so "Animind" as
+  plain text in the visitor's system font. Screenshots: the layout follows the written description.
+  Then Mateo approves the guide as a whole; that one has no default.
+- [open] 2026-12-26, ui-coder (#2): Mateo adds `http://localhost:3000` to CORS_ORIGINS in his .env and
+  restarts the API, so the site can call it. Default: the site is built against fixtures until then.
+- [done, in decisions.md] 2026-12-26, Mateo (#2): frontend stack approved.
+- [open] 2026-12-26, lead (no issue): the Mega shows now come before the thumbnail work (Phase 3), so
+  they would show plain placeholders at first. Mateo: is that fine, or should show thumbnails move up
+  too? Default: placeholders until Phase 3.
+- [done, Mateo: yes, right after Phase 1] 2026-12-26, ui-coder and lead (#1): Mateo wants to start with the 38 Mega shows, but the
   roadmap has them in Phase 4. Mateo: move them to right after Phase 1? The lead recommends it: they
   are most of the site and need only the data. Default: the phase order stays.
-- [open] 2026-12-26, lead (#1): Mateo asked for a dark theme, but AGENTS.md has every UI change checked
+- [done, Mateo: dark only] 2026-12-26, lead (#1): Mateo asked for a dark theme, but AGENTS.md has every UI change checked
   in light and dark mode. Mateo: dark only, or a light mode too? Default (Tentative): the site starts
   dark and also has a light mode.
 - [open] 2026-12-26, lead (#1): Mateo's answer says animeclips screenshots are attached, but the
   comment has no image in it. Mateo: add them to #1 if you want them used. Default: the style guide
   follows the written answer and the site itself.
 - [done, in decisions.md] 2026-12-26, Mateo (#1): design references, structure and features answered.
-- [open] 2026-12-26, ui-coder (#2): move the frontend CI job from Phase 5 to Phase 1, so CI runs the
+- [done, Mateo: yes] 2026-12-26, ui-coder (#2): move the frontend CI job from Phase 5 to Phase 1, so CI runs the
   frontend tests from the start. The lead recommends it. Default: it stays in Phase 5.
-- [open] 2026-12-26, ui-coder (#2): docker-compose.yml gives the local API the storage address
+- [open, Mateo does it himself] 2026-12-26, ui-coder (#2): docker-compose.yml gives the local API the storage address
   `http://minio:9000`, so preview and download links should carry a name that only works inside
   Docker. Read from the code, not confirmed by running it. Mateo: add `127.0.0.1 minio` to the
   Windows hosts file? No code change. Local stack only. Default: nothing changes; needed by Phase 2.

@@ -18,6 +18,12 @@ pip install -r requirements-dev.txt     # install backend and dev tools
 ruff check .                            # lint
 pytest -rs                              # all tests (271 at setup); CI fails if any test is skipped
 ```
+Frontend (needs Node; nothing to install). Tried on a throwaway page only: frontend/ doesn't exist
+until Phase 1.
+```
+python -m http.server 3000 --directory frontend    # run the site at http://localhost:3000
+node --test "frontend/tests/*.test.js"              # frontend tests
+```
 Only Mateo runs these:
 ```
 docker compose up -d --wait postgres minio redis    # services the tests need
@@ -25,12 +31,12 @@ docker compose run --rm createbucket                # create the bucket
 docker compose up -d --build --wait                 # full local stack, API at http://localhost:5000
 ```
 CI (.github/workflows/ci.yml) runs the same checks, then builds and starts the full stack. Every
-command written here must be one you saw work in CI or a config file. Frontend commands are added
-once the stack is chosen.
+command written here must be one you saw work in CI or a config file.
+The frontend job joins CI in Phase 1.
 
 **Test environment variables** (names only, never write a value anywhere): DATABASE_URL, S3_BUCKET,
 S3_ENDPOINT_URL, S3_ACCESS_KEY, S3_SECRET_KEY, REDIS_URL. Mateo sets them as Windows user
-environment variables and restarts the crew tabs. If one is missing, open a needs-mateo issue; never
+environment variables and restarts the crew tabs. If one is missing, tell the lead; never
 read .env to find it. The tests empty the tables, so DATABASE_URL must point to `animind_test`,
 never `animind`. Check that before a run without printing the value; this must print True:
 ```
@@ -97,18 +103,18 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
     python:3.13-slim with no ffmpeg. The S3 task role can only get, put and delete objects and list
     the one clips bucket. RDS is private. Anything that needs more (an IAM permission, an env var or
     secret, ffmpeg in the image, more memory, a new AWS resource) goes in the PR's "Needs from
-    Mateo" section and in an issue labelled needs-mateo.
+    Mateo" section and in an issue labelled needs-mateo, and you tell the lead.
 
 ## Tests
 1. Every rule the app applies needs a test, using real examples from specs/context/plan.md where they exist.
 2. A phase isn't done until its real-example test passes.
 3. Use fakes for parts that aren't merged yet. Tests never make live calls to outside services.
 4. Run the full test suite, not just the new tests, before every PR.
-5. When unsure what the right expected value is, stop and ask in the issue instead of guessing.
+5. When unsure what the right expected value is, stop and ask the lead instead of guessing.
 
 ## Lanes
 Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
-- `ui`: frontend/ and its tests; tooling/shoot.py, only its placeholders (dev URL and theme key).
+- `ui`: frontend/ and its tests; tooling/shoot.py, only the dev URL and the dark-only change (#4).
 - `backend`: app/, tests/ (for backend code), requirements*.txt; in tooling/, only the frame-grab
   script (Tentative). Agents write and test it with fakes, but never run it.
 - `db`: db/ (schema.sql and migration files) and the database tests.
@@ -136,7 +142,14 @@ Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
     commit the reviewer checked on main: `checkpoint-phase-<n>`.
 11. Numbers in now.md come from command output, never from memory.
 
-Anything for Mateo: an issue labelled needs-mateo, or a message to the lead, who keeps specs/inbox.md.
+**Questions for Mateo go through the lead.** Never ask Mateo to comment on an issue or PR.
+1. Send the lead one short question with your default, and carry on with the default.
+2. The lead asks Mateo in chat, in the lead's tab, one short question at a time with the default.
+3. Mateo answers there. The lead posts the answer on the issue and records it in specs/decisions.md.
+   That counts as Mateo's answer on the issue.
+
+Issues stay as the record. The label needs-mateo marks work only Mateo can do (a deploy, a migration,
+a setting); the lead tells Mateo about it in chat. The lead keeps specs/inbox.md.
 
 ## Review
 Go through this on every ready PR. Run the full checks yourself.
@@ -149,8 +162,8 @@ Go through this on every ready PR. Run the full checks yourself.
    signed S3 links). The Mega links in Mateo's data file are the one exception: they are public share
    links, and the part after # belongs in them.
 6. **Issue and plan:** built what the issue says, nothing extra, nothing that contradicts plan.md.
-7. **UI changes:** follow docs/STYLE_GUIDE.md; before and after screenshots in light mode, dark mode
-   and at 768px are listed in the PR; open the page in a browser at those sizes too.
+7. **UI changes:** follow docs/STYLE_GUIDE.md; before and after screenshots at 1440px and
+   768px (the site is dark only) are listed in the PR; open the page in a browser at those sizes too.
 8. **API use:** the frontend API base URL comes from one config value, and every API error and empty
    state is handled in the UI.
 9. **Migration safety:** Non-negotiable 9, with schema.sql and the migration in sync.
@@ -159,12 +172,14 @@ Go through this on every ready PR. Run the full checks yourself.
 12. **"Needs from Mateo":** the PR section is filled in or says "nothing".
 
 All pass: comment APPROVED. Otherwise comment a numbered list: file:line, rule broken, fix needed.
-When unsure whether something is a violation, ask in the PR instead of guessing.
+When unsure whether something is a violation, ask the author in the PR, or the lead if only Mateo can
+answer, instead of guessing.
 
 ## Frontend
 Before changing anything in frontend/ that people see, read docs/STYLE_GUIDE.md and follow it. While
 it says it is waiting for Mateo's references, build no visuals.
-Check every change in a real browser in light mode, dark mode and at 768px, with before and after
+The site is dark only: no light mode and no theme switch (specs/decisions.md, 2026-12-26).
+Check every change in a real browser at 1440px and at 768px, with before and after
 screenshots (owners/mateo.md, "Screenshots"). They stay local: agents can't upload images, and
 screenshots are never committed.
 

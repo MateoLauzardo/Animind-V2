@@ -66,6 +66,11 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo approved the frontend stack (#2) and moved the frontend CI job to Phase 1. #4 can
+  start once this is on main. Phase 0 then needs only #3 and #4. GO.
+- 2026-12-26: Mateo decided: dark only, Mega shows right after Phase 1, and one show filter. Rules
+  and roadmap updated. #1 is closed and #3 is open for ui-coder. Mateo will answer #2 on GitHub; #4
+  waits on it. GO.
 - 2026-12-26: Mateo answered #1 (look, structure, features, anime search, shows); it is in
   decisions.md, plan.md and roadmap.md. #3 (style guide) can start once this is on main. #2 (stack)
   still waits on Mateo, and #4 waits on #2. GO.

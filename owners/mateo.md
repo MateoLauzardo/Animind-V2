@@ -7,7 +7,7 @@ Mateo's inbox: specs/inbox.md.
 | Role | Name | Writes to |
 |---|---|---|
 | Lead | `lead` | `specs/` (including `specs/inbox.md`), `AGENTS.md`, `owners/`, issues |
-| UI coder | `ui-coder` | `frontend/` and its tests; `tooling/shoot.py` placeholders only |
+| UI coder | `ui-coder` | `frontend/` and its tests; `tooling/shoot.py`, only the dev URL and the dark-only change (#4) |
 | Backend coder | `backend-coder` | `app/`, `tests/` (for backend code), `requirements*.txt`; the `tooling/` frame-grab script only |
 | DB coder | `db-coder` | `db/` and the database tests |
 | Reviewer | `reviewer` | PR comments |
@@ -58,15 +58,16 @@ ready PR with the AGENTS.md Review checklist, running the full checks yourself, 
 3. Message the reviewer when the PR is ready. Don't argue your case; the reviewer judges the work.
 4. When your issues run out, tell the lead what you found. Don't invent work.
 
-Questions for Mateo go to the lead or into a needs-mateo issue, with a default. Work goes on with
-the default. Only the lead edits specs/inbox.md.
+Questions for Mateo go to the lead, short and with a default, never to Mateo on GitHub. Work goes on
+with the default. The lead asks Mateo in chat, one at a time, then posts the answer on the issue and
+records it (AGENTS.md, Working). Only the lead edits specs/inbox.md.
 
 ## Screenshots
-For every change people can see. Needs Playwright, and the dev URL and theme key set in
+For every change people can see. Needs Playwright, and the dev URL set in
 tooling/shoot.py.
 1. Before the change: `python tooling/shoot.py before-<issue> <route> [<route> ...]`
 2. After the change: the same routes with `after-<issue>`.
-3. Each set holds every screen in light and dark, at 1440px and 768px. Shoot any menu, dialog or
+3. Each set holds every screen at 1440px and 768px (the site is dark only). Shoot any menu, dialog or
    pop-up you touched on its own as well.
 4. Open every after image and compare it with the before image and the style guide. Fix sideways
    scrolling at 768px, cut-off or overlapping text and poor contrast, then shoot again.
@@ -82,7 +83,8 @@ Docker or the disk is full.
 
 ## Messages
 Anyone may message anyone. Run ListAgents and use the full session name it prints. Message the lead
-only for a decision, a blocker or the test slot. Read specs/now.md before asking what's going on.
+only for a decision, a question for Mateo, a blocker or the test slot. Read specs/now.md before asking
+what's going on.
 
 ## Loop
 Run /loop so you keep going. Hold when specs/now.md says HOLD or PAUSED: push your work, comment
