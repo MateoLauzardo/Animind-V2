@@ -1,6 +1,6 @@
 name: Epic
-description: One roadmap phase for one lane (specs/context/roadmap.md).
-title: "epic(<lane>): Phase <n>: "
+description: A group of related issues for one lane (specs/context/roadmap.md).
+title: "epic(<lane>): "
 labels: ["type:task"]
 body:
   - type: markdown
@@ -10,14 +10,14 @@ body:
     id: goal
     attributes:
       label: Goal
-      description: What the phase proves, from specs/context/roadmap.md.
+      description: What the group delivers, from specs/context/roadmap.md.
     validations:
       required: true
   - type: textarea
     id: realjob
     attributes:
       label: Real-example tests
-      description: The phase's real-example tests and their numbers.
+      description: The group's real-example tests and their numbers.
     validations:
       required: true
   - type: textarea

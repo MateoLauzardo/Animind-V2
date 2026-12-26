@@ -1,11 +1,11 @@
-**GO: Mateo has approved. The lead files the Phase 0 issues and the agents start.**
+**GO: Mateo has approved. All work is filed; agents take the next issue that isn't blocked.**
 
 # Now
 
 Kept by the lead. If you are a new lead, start here, then mission.md, decisions.md and inbox.md.
 No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 
-**Focus:** Phase 4, Mega shows (specs/context/roadmap.md). Phase 2, the clip pop-up, comes next.
+**Focus:** all remaining work, in the order of specs/context/roadmap.md. No phases (Mateo, 2026-12-26).
 **Allowed during HOLD:** the lead drafts plans in specs/ and collects questions in inbox.md.
 
 ## Before GO (Mateo)
@@ -30,13 +30,9 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
   ui-coder saw it launch Chromium on 2026-12-26.
 - Playwright is not in requirements-dev.txt and won't be added there. It is already installed (line
   above). If it goes missing, screenshots wait; ask the lead, don't install it into a requirements file.
-- ffmpeg (with ffprobe) on Mateo's PC only, for the Phase 3 frame-grab script in tooling/. It is
+- ffmpeg (with ffprobe) on Mateo's PC only, for the frame-grab script (#68) in tooling/. It is
   never added to the API image or to a requirements file. Agents never run the script. One exception:
   ui-coder uses ffmpeg once, to make the hero video's poster image (decisions.md, 2026-12-26).
-
-## Phase checkpoint
-One tag per phase. When the phase's "Done when" is true, CI on main is green and the reviewer has
-checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag here under Status.
 
 ## Known failures (not a gate)
 - None known.
@@ -57,7 +53,6 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 - Docker or the disk is full.
 
 ## Rules for this sprint
-- Issues come from the current phase only.
 - No visuals until docs/STYLE_GUIDE.md is filled in.
 - No thumbnail code until Mateo approves the contract in plan.md and it is in decisions.md.
 - One migration PR open at a time.
@@ -69,13 +64,14 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo: "no phases, just do the work". All remaining work is filed: #52, #53 and #60 to #78, in
+  the order of roadmap.md. db-coder starts #64, backend-coder #69, ui-coder #78 once PR #59 (approved) is
+  merged. Phase 4 was tagged `checkpoint-phase-4` at b6397af; Mateo confirmed the Mega links. GO.
 - 2026-12-26: Mateo chose four interactive features. Order for ui-coder: #50, #56, #51, #52, #53, then Phase 2 with
   Previous and Next. Mateo is checking the Mega links. GO.
 - 2026-12-26: the Mega shows (#41) and the loading count (#45) are merged.
   ui-coder is on #47 (the show grid in a centred column); Mateo chose look B, only the grid. Then #50, no
   "Opens on Mega" label on the tiles. GO.
-- 2026-12-26: the reviewer found Phase 4 clean at b6397af. Not tested: that each Mega link opens the right
-  folder. The tag checkpoint-phase-4 waits for Mateo to click them.
 - 2026-12-26: **Phase 1 is done**, tagged `checkpoint-phase-1` at 4d42e01 after the reviewer checked it: 273
   backend and 58 frontend tests passed, none skipped, main's CI green. The Mega shows (#41) are built and
   in review as PR #43, with Mateo's 25 images. GO.

@@ -35,7 +35,8 @@ sections follow Mateo's written answer and stay Tentative.
 2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
 3. **Always say where a click goes.** The message above the grid says that most shows open on Mega.
 4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
-   The hero video on the home page is the one exception (Mateo, 2026-12-26).
+   Two exceptions, both on the home page: the hero video, and the show tiles that rise into place once when
+   the page opens (Mateo, 2026-12-26).
 
 ## Colours
 Dark only: no light mode and no theme switch. The page sets `color-scheme: dark`, so scrollbars and
@@ -112,8 +113,8 @@ Set `scroll-padding-top` to its height, so it never covers the item with keyboar
 grid in the order the API gives.
 
 ## Hero video
-Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is the one
-thing on the site that moves on its own.
+Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is one of
+the two things on the site that move on their own (rule 4).
 - **Never cropped:** the whole picture shows (`object-fit: contain`), at most 60% of the window height, on
   black. Its captions sit near the edges, so cropping would cut them off.
 - Muted, looping, plays by itself, and plays inside the page on phones (`playsinline`).
@@ -229,8 +230,9 @@ same shape. No stock picture and no broken-image icon.
 ## Movement (Tentative)
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
-- The show grid fades in and rises about 24px, once, when the visitor scrolls down to it (Tentative, #51).
-  If it is already in view when the page opens, it is simply there, so nothing moves on its own.
+- **Page opens** (Mateo, 2026-12-26, #78): the show tiles in view fade in and rise about 24px, once, with a
+  short stagger, all within about 600ms (Tentative). Not again after a search, a filter, a sort or
+  scrolling. With reduced motion they are simply there.
 - **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
   ones fade in, 200ms. The results, the count and clicks never wait for it.
 - With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes
@@ -273,6 +275,17 @@ pop-up, the player box says "Loading preview…".
 - Thumbnails have empty alt text (`alt=""`), because the title is always there as text, hidden on show
   cards and visible below clip cards. A screen reader would otherwise say it twice.
 
-## Not covered yet
-- The anime search page. It gets its own section before it is built, including the notice that the
-  visitor's image is sent to trace.moe.
+## Anime search page (Tentative)
+- Its own route, with "Anime search" in the header. The same centred column as the show page.
+- From top to bottom: the heading "Anime search", one line on what it does, the image box, the notice, the
+  "Search" button, then the result.
+- **Image box:** a large area with a dashed `--control` border and the button "Choose an image". An image can
+  also be dropped on it. The chosen image is shown inside it, whole, with the button "Choose another".
+- **Notice, always above the button:** "Your image is sent to trace.moe, which guesses the anime. It is not
+  sent to us." Nothing is sent before the visitor presses "Search".
+- **Result:** the title as a heading, then the episode if there is one, the time such as "12:34", and how
+  sure it is, such as "96% sure". Under 90% it says "This is probably not the right anime."
+- **Messages:** "No match found.", "We couldn't read that image.", "That image is too large.", "You've used
+  today's free searches. Try again tomorrow.", "The search is busy. Try again in a moment." and "We
+  couldn't reach the search."
+- No pictures or videos from trace.moe.

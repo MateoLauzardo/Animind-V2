@@ -3,10 +3,27 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **no phases, just do the work.** The rule "issues come from the current phase only" is
+  gone. All remaining work is filed at once, in one ordered list with "blocked by" (roadmap.md). Every
+  other rule stays. Phase names in older notes are only names, and there are no new checkpoint tags.
+- 2026-12-26, Mateo (#78): **the show tiles rise into place when the page opens**, once, with a short
+  stagger, and not with reduced motion. This and the hero video are the only two things that move on
+  their own. Replaces the rise on scrolling from #51.
+- 2026-12-26, lead, Tentative (#69): **popular clips.** `GET /clips/popular?limit=&offset=`, public: approved
+  clips, most downloads first, then the lowest id. The fields of the clip list plus `show_slug` and
+  `show_title`. Cached for 60 seconds under the `clips:` prefix.
+- 2026-12-26, lead, Tentative (#70): **clip search.** `GET /clips/search?q=&limit=&offset=`, public: approved
+  clips whose title contains the text, in any letter case. `q` is 1 to 100 characters, otherwise 400.
+  Same fields as popular clips. Not cached.
+- 2026-12-26, lead, Tentative (#71): **upload limit.** 10 uploads per hour for each address, 429 above it, as
+  settings; 0 turns it off. A counter in Redis that fails open. An admin isn't limited. The address is
+  the last one in `X-Forwarded-For`. If CloudFront goes in front of the load balancer, that becomes
+  CloudFront's address and visitors would share one limit, so the API must change first (#77).
 - 2026-12-26, Mateo (#56): **the show grid scrolls inside a cut-off window**, like the collection section on
   Mateo's old site (mateolauzardo.github.io), instead of all shows being laid out. That site is a
   reference for this feature only. More interaction too: the other tiles dim on hover, and the grid
-  rises when the visitor scrolls down to it (both #51, the lead's picks, Tentative). The images keep their size: Mateo said to leave them as they are.
+  rises when the visitor scrolls down to it (both #51, the lead's picks, Tentative; the rise is replaced
+  by #78). The images keep their size: Mateo said to leave them as they are.
 - 2026-12-26, Mateo: **more interactive features**, each its own small issue, with the motion off for
   reduced motion: livelier tiles that tilt and glow (#51), smooth search, filter and sort (#52), a
   "Surprise me" button (#53), and Previous and Next in the pop-up (Phase 2). Favourites are skipped for

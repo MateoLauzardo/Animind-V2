@@ -15,10 +15,9 @@ Mateo's inbox: specs/inbox.md.
 Stay in your folders. Coders write their own tests. No agent merges.
 
 ## Role notes
-- **lead:** plans, doesn't code. Keeps now.md, decisions.md and inbox.md current. Turns the current
-  roadmap phase into issues with the technical task template, one PR's worth each, labelled by lane.
-  Doesn't file work from a later phase. Records Mateo's decisions the same day. Tags the checkpoint
-  at the end of each phase.
+- **lead:** plans, doesn't code. Keeps now.md, decisions.md and inbox.md current. Files
+  all work as issues with the technical task template, one PR's worth each, labelled by lane, with
+  "blocked by" where one needs another. Records Mateo's decisions the same day.
 - **ui-coder:** reads docs/STYLE_GUIDE.md first. A need for new backend data goes to the lead, not
   across lanes.
 - **backend-coder:** never changes the database structure; asks for a `db` issue.
@@ -32,7 +31,7 @@ Stay in your folders. Coders write their own tests. No agent merges.
 Paste one into each tab. While specs/now.md says HOLD, start only the lead, and only for planning.
 ```
 You are mateo/lead. Read AGENTS.md, owners/mateo.md and specs/now.md. While now.md says HOLD, only
-plan. After GO, file the issues for the current phase, then /loop.
+plan. After GO, keep the ordered list in specs/context/roadmap.md current, then /loop.
 ```
 ```
 You are mateo/ui-coder. Read AGENTS.md, owners/mateo.md and specs/now.md. After GO, take issues
@@ -52,7 +51,7 @@ ready PR with the AGENTS.md Review checklist, running the full checks yourself, 
 ```
 
 ## Working
-1. Take the top open issue with your lane label that nobody has claimed. Comment `claim: mateo/<name>`.
+1. Take the next issue of your lane in the roadmap's list that isn't blocked or claimed. Comment `claim: mateo/<name>`.
 2. Use your own git worktree, outside this folder so ruff and pytest here don't scan it. Branch
    `mateo-<name>/<issue>-<slug>`.
 3. Message the reviewer when the PR is ready. Don't argue your case; the reviewer judges the work.
