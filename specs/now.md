@@ -31,7 +31,8 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - Playwright is not in requirements-dev.txt and won't be added there. It is already installed (line
   above). If it goes missing, screenshots wait; ask the lead, don't install it into a requirements file.
 - ffmpeg (with ffprobe) on Mateo's PC only, for the Phase 3 frame-grab script in tooling/. It is
-  never added to the API image or to a requirements file. Agents never run the script.
+  never added to the API image or to a requirements file. Agents never run the script. One exception:
+  ui-coder uses ffmpeg once, to make the hero video's poster image (decisions.md, 2026-12-26).
 
 ## Phase checkpoint
 One tag per phase. When the phase's "Done when" is true, CI on main is green and the reviewer has
