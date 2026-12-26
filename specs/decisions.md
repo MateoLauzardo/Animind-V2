@@ -3,6 +3,9 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#50): **no "Opens on Mega" label on the tiles.** The filter keeps its "Opens on Mega" choice,
+  screen readers still hear it, and the message above the grid says it instead. "Watch here" stays on One
+  Piece's tile (Tentative). Replaces the label part of the decision on #41.
 - 2026-12-26, Mateo (#47): **the show grid sits in a centred column** and doesn't touch the edges of the
   window: at most about 1280px wide, with at least 24px on each side on small screens. The thin gaps and
   the tile style stay. Replaces the full-width grid from the animeclips reference. Mateo chose look B

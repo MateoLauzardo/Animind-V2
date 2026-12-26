@@ -70,7 +70,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
 - 2026-12-26: the Mega shows (#41) and the loading count (#45) are merged; the reviewer checks Phase 4 next.
-  ui-coder is on #47 (the show grid in a centred column); Mateo chose look B, only the grid. GO.
+  ui-coder is on #47 (the show grid in a centred column); Mateo chose look B, only the grid. Then #50, no
+  "Opens on Mega" label on the tiles. GO.
 - 2026-12-26: the reviewer found Phase 4 clean at b6397af. Not tested: that each Mega link opens the right
   folder. The tag checkpoint-phase-4 waits for Mateo to click them.
 - 2026-12-26: **Phase 1 is done**, tagged `checkpoint-phase-1` at 4d42e01 after the reviewer checked it: 273
