@@ -1,0 +1,105 @@
+/* What every page shares: the base text, the header and the page area. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* the header stays at the top, so keep the item with keyboard focus out from under it */
+  scroll-padding-top: calc(var(--header-height) + 8px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--font);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The header: the name on the left, the links in the middle */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--header-height);
+  padding: 0 var(--page-margin);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.site-name {
+  justify-self: start;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.nav-link {
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--text);
+}
+
+/* The page area */
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 32px var(--page-margin) 48px;
+}
+
+.page-heading {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* app.js moves focus to the heading when the page changes. It isn't a control, so it needs no ring */
+.page-heading:focus {
+  outline: none;
+}
+
+.page-heading.centred {
+  text-align: center;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+@media (max-width: 599px) {
+  .page-heading {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+}
