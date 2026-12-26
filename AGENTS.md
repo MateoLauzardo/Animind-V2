@@ -18,8 +18,7 @@ pip install -r requirements-dev.txt     # install backend and dev tools
 ruff check .                            # lint
 pytest -rs                              # all tests (271 at setup); CI fails if any test is skipped
 ```
-Frontend (needs Node; nothing to install). Tried on a throwaway page only: frontend/ doesn't exist
-until Phase 1.
+Frontend (needs Node; nothing to install):
 ```
 python -m http.server 3000 --directory frontend    # run the site at http://localhost:3000
 node --test "frontend/tests/*.test.js"              # frontend tests
@@ -32,7 +31,7 @@ docker compose up -d --build --wait                 # full local stack, API at h
 ```
 CI (.github/workflows/ci.yml) runs the same checks, then builds and starts the full stack. Every
 command written here must be one you saw work in CI or a config file.
-The frontend job joins CI in Phase 1.
+CI's `frontend` job runs the frontend tests.
 
 **Test environment variables** (names only, never write a value anywhere): DATABASE_URL, S3_BUCKET,
 S3_ENDPOINT_URL, S3_ACCESS_KEY, S3_SECRET_KEY, REDIS_URL. Mateo sets them as Windows user
@@ -44,7 +43,7 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 ```
 
 ## Layout
-- frontend/: the website (lane `ui`). It doesn't exist yet.
+- frontend/: the website (lane `ui`).
 - app/: the API (lane `backend`), with requirements*.txt.
 - db/: schema.sql, init.sh and migration files (lane `db`).
 - tests/: api/ and unit/. The Postgres tests (tests/unit/test_postgrest_*.py) are lane `db`, the

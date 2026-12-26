@@ -224,7 +224,8 @@ pop-up, the player box says "Loading preview…".
 |---|---|---|---|
 | Home | no shows at all | "No shows yet." | none |
 | Home | nothing matches | "No shows match your search." | "Clear search and filter" |
-| Home | can't load | "We couldn't load the shows." | "Try again" |
+| Home | can't load, nothing to show | "We couldn't load the shows." | "Try again" |
+| Home | can't load the stored shows, Mega shows displayed | "We couldn't load all the shows." | "Try again" |
 | Show page | no clips | "This show has no clips yet." | "Back to shows" |
 | Show page | 404 | "We couldn't find that show." | "Back to shows" |
 | Show page | can't load | "We couldn't load the clips." | "Try again" |
