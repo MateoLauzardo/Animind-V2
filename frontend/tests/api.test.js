@@ -1,6 +1,6 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { ApiError, getClips, getShows } from "../js/api.js";
+import { ApiError, getClips, getDownloadLink, getPreviewLink, getShows } from "../js/api.js";
 import { shows } from "./fixtures/shows.js";
 import { onePieceClips } from "./fixtures/one-piece-clips.js";
 
@@ -163,4 +163,36 @@ test("an answer that starts but never finishes is no-connection too", async () =
   };
 
   assert.equal((await getError(() => getShows(20))).kind, "no-connection");
+});
+
+
+//SECTION - the links of a clip
+
+test("the links of clip 12 come back", async () => {
+  fakeAnswer('{"url": "http://storage.test/12.mp4?signed"}');
+
+  assert.equal(await getPreviewLink(12), "http://storage.test/12.mp4?signed");
+  assert.equal(await getDownloadLink(12), "http://storage.test/12.mp4?signed");
+  assert.deepEqual(addresses, [
+    "http://localhost:5000/clips/12/preview-url",
+    "http://localhost:5000/clips/12/download-url",
+  ]);
+});
+
+test("a link has the same errors as the lists", async () => {
+  fakeAnswer('{"error": "clip not found: 99"}', 404);
+  assert.equal((await getError(() => getPreviewLink(99))).kind, "not-found");
+
+  fakeAnswer(HTML_PAGE, 500, "text/html");
+  assert.equal((await getError(() => getDownloadLink(12))).kind, "failed");
+
+  globalThis.fetch = async () => { throw new TypeError("no network"); };
+  assert.equal((await getError(() => getPreviewLink(12))).kind, "no-connection");
+});
+
+test("an answer without a usable link is an error", async () => {
+  for (const body of ["{}", "null", "[]", '{"url": null}', '{"url": ""}', '{"url": "javascript:1"}']) {
+    fakeAnswer(body);
+    assert.equal((await getError(() => getPreviewLink(12))).kind, "failed");
+  }
 });
