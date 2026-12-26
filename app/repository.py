@@ -29,6 +29,10 @@ class ShowRepository(ABC):
     @abstractmethod
     def list_by_ids(self, show_ids):
         pass
+
+    @abstractmethod
+    def set_thumbnail(self, show_id, thumbnail_key):
+        pass
     
 
 
@@ -66,6 +70,10 @@ class ClipRepository(ABC):
 
     @abstractmethod
     def approve(self, clip_id):
+        pass
+
+    @abstractmethod
+    def set_thumbnail(self, clip_id, thumbnail_key):
         pass
 
 
@@ -149,6 +157,16 @@ class InMemoryShowRepository(ShowRepository):
                 matching.append(dict(self.__shows[show_id]))
 
         return matching
+
+
+    # saves which image belongs to the show, a new key replaces the old one
+    def set_thumbnail(self, show_id, thumbnail_key):
+
+        if show_id not in self.__shows:
+            raise ShowNotFoundError(show_id)
+
+        self.__shows[show_id]["thumbnail_key"] = thumbnail_key
+        return dict(self.__shows[show_id])
             
         
         
@@ -274,6 +292,13 @@ class InMemoryClipRepository(ClipRepository):
         if clip_id not in self.__clip_dict:
             raise ClipNotFoundError(clip_id)
         self.__clip_dict[clip_id]["status"] = "approved"
+        return dict(self.__clip_dict[clip_id])
+
+    # saves which image belongs to the clip, a new key replaces the old one
+    def set_thumbnail(self, clip_id, thumbnail_key):
+        if clip_id not in self.__clip_dict:
+            raise ClipNotFoundError(clip_id)
+        self.__clip_dict[clip_id]["thumbnail_key"] = thumbnail_key
         return dict(self.__clip_dict[clip_id])
             
         

@@ -52,6 +52,14 @@ def validate_storage_key(storage_key):
 
 
 
+# a thumbnail must be an image, we only look at the end of the name (like validate_video does)
+def validate_image_key(storage_key):
+
+    if not storage_key.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+        raise InvalidFileError("not a .jpg, .jpeg, .png or .webp")
+
+
+
 MAX_PAGE_SIZE = 100
 def validate_pagination(limit, offset):
 

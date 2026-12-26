@@ -204,6 +204,28 @@ def create_app(service, admin_key, cors_origins=None):
         new_clip = service.register_clip(data.get("show_slug"), data.get("title"), data.get("storage_key"))
 
         return jsonify(new_clip), 201
+
+
+    # {"storage_key": "thumbnails/shows/one-piece.jpg"}
+    @app.route("/admin/shows/<slug>/thumbnail", methods=["PUT"])
+    def set_show_thumbnail_route(slug:str):
+
+        require_admin()
+
+        data = request.get_json(silent=True) or {}
+
+        return jsonify(service.set_show_thumbnail(slug, data.get("storage_key")))
+
+
+    # {"storage_key": "thumbnails/clips/12.jpg"}
+    @app.route("/admin/clips/<int:clip_id>/thumbnail", methods=["PUT"])
+    def set_clip_thumbnail_route(clip_id:int):
+
+        require_admin()
+
+        data = request.get_json(silent=True) or {}
+
+        return jsonify(service.set_clip_thumbnail(clip_id, data.get("storage_key")))
    
    
    

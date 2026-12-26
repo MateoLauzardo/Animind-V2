@@ -3,7 +3,7 @@
 from app.validation import validate_slug
 from app.errors import ClipNotFoundError, InvalidFileError, StoredFileNotFoundError, TooManyUploadsError
 import uuid
-from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key
+from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key, validate_image_key
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 
@@ -283,7 +283,51 @@ class ClipService():
 
 
 
-    ##SECTION - delete a clip row and its video file
+    ##SECTION - choose the image of a show or a clip, only the admin can do this
+    # the image must ALREADY be in storage. the old image is not deleted
+    def set_show_thumbnail(self, slug, storage_key):
+
+        validate_slug(slug)
+        show = self.shows.get_by_slug(slug)
+
+        self.check_image(storage_key)
+
+        updated = self.shows.set_thumbnail(show["id"], storage_key)
+
+        # the cached show lists still have the old image, so clear them
+        if self.cache is not None:
+            self.cache.delete_prefix("shows:")
+
+        return self.add_thumbnail_urls([updated])[0]
+
+
+    # works for pending clips too, so the image can be ready before the clip is public
+    def set_clip_thumbnail(self, clip_id, storage_key):
+
+        self.clips.get(clip_id)
+
+        self.check_image(storage_key)
+
+        updated = self.clips.set_thumbnail(clip_id, storage_key)
+
+        if self.cache is not None:
+            self.cache.delete_prefix("clips:")
+
+        return self.add_thumbnail_urls([updated])[0]
+
+
+    # raises if the key is bad, isn't an image, or the file isn't there
+    def check_image(self, storage_key):
+
+        validate_storage_key(storage_key)
+        validate_image_key(storage_key)
+
+        if not self.storage.exists(storage_key):
+            raise StoredFileNotFoundError(storage_key)
+
+
+
+    ##SECTION - delete a clip row, its video file and its thumbnail file
     def delete_clip(self, clip_id):
 
         deleted = self.clips.delete(clip_id)
@@ -295,6 +339,10 @@ class ClipService():
 
         if self.storage.exists(deleted["file_key"]):
             self.storage.delete(deleted["file_key"])
+
+        # most clips have no thumbnail, then the key is None
+        if deleted["thumbnail_key"] and self.storage.exists(deleted["thumbnail_key"]):
+            self.storage.delete(deleted["thumbnail_key"])
 
         return deleted
     
