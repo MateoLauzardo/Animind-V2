@@ -25,10 +25,9 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - Python packages are in the repo's .venv, not in the `python` on PATH. Run the checks with
   `.venv/Scripts/python.exe -m ruff check .` and `.venv/Scripts/python.exe -m pytest -rs`. From a
   worktree, use the full path to the main folder's .venv. The Playwright package is in there too;
-  whether its Chromium is installed has not been checked.
-- Playwright is not in requirements-dev.txt and won't be added there. Mateo installs it by hand
-  (`pip install playwright` and `playwright install chromium`, from the tooling/shoot.py header). If
-  it is missing, screenshots wait; ask the lead, don't install it into a requirements file.
+  ui-coder saw it launch Chromium on 2026-12-26.
+- Playwright is not in requirements-dev.txt and won't be added there. It is already installed (line
+  above). If it goes missing, screenshots wait; ask the lead, don't install it into a requirements file.
 - ffmpeg (with ffprobe) on Mateo's PC only, for the Phase 3 frame-grab script in tooling/. It is
   never added to the API image or to a requirements file. Agents never run the script.
 
@@ -67,6 +66,9 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo answered #1 (look, structure, features, anime search, shows); it is in
+  decisions.md, plan.md and roadmap.md. #3 (style guide) can start once this is on main. #2 (stack)
+  still waits on Mateo, and #4 waits on #2. GO.
 - 2026-12-26: Phase 0 issues filed: #1 design references, #2 frontend stack, #3 style guide (after
   #1), #4 tooling/shoot.py placeholders (after #2), #5 epic. ui-coder has posted its questions on
   #1 and its proposal on #2. Both wait on Mateo's answers. No backend or db issues in this phase. GO.

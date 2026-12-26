@@ -3,6 +3,21 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#1): **look.** Dark theme, like https://animeclips.online/clips/. Layout and feel
+  only: header, "collection" heading, tile grid, sort and search bar, clip menu with Download, quick
+  preview. Never copy their code, logo, text or images. Interactive: hover effects, a smooth pop-up,
+  filter and sort. This settles plan.md "Still to decide" 2, except whether there is a light mode too
+  (inbox.md).
+- 2026-12-26, Mateo (#1): **structure.** The home page is the show grid, with thumbnails. A Mega show
+  opens its Mega folder page in a new tab. One Piece (stored on AWS) opens its own page with the
+  episode list, a pop-up player and a Download button.
+- 2026-12-26, Mateo (#1): **features.** Show search and A-Z sort. Not wanted: login, perks, events, blog.
+- 2026-12-26, Mateo (#1): **anime search page.** A visitor uploads a screenshot and the site shows the
+  guessed anime, episode and timestamp. The browser calls the public trace.moe API directly, with no
+  backend work.
+- 2026-12-26, Mateo (#1): **shows.** Start with the same 38 shows and Mega links as the old site. Mateo
+  provides the data (title, thumbnail image, Mega link). Agents never scrape or download any of it.
+
 - 2026-12-26, Mateo: the `POST /shows` admin check goes in Phase 1 as task 1, the first backend issue
   (P1, label `backend`). The route then needs `X-Admin-Key`. The existing tests are updated to send
   the key, in Mateo's style. Needs from Mateo: redeploy, and creating shows needs the header from
