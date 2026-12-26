@@ -3,6 +3,11 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#56): **the show grid scrolls inside a cut-off window**, like the collection section on
+  Mateo's old site (mateolauzardo.github.io), instead of all shows being laid out. That site is a
+  reference for this feature only. More interaction too: the other tiles dim on hover, and the grid
+  rises into view (both #51). Bigger show images, 4 per row at 1440px, are Tentative: the lead asked
+  Mateo what "a little bit more" means.
 - 2026-12-26, Mateo: **more interactive features**, each its own small issue, with the motion off for
   reduced motion: livelier tiles that tilt and glow (#51), smooth search, filter and sort (#52), a
   "Surprise me" button (#53), and Previous and Next in the pop-up (Phase 2). Favourites are skipped for

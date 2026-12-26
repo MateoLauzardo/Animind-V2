@@ -76,7 +76,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
   made up.
 
 ## Home page extras (Mateo, 2026-12-26), between Phase 4 and Phase 2
-- **Lanes:** ui. In this order, each from main: #47 the grid column, #50 no "Opens on Mega" label, #51
+- **Lanes:** ui. In this order, each from main: #47 the grid column, #50 no "Opens on Mega" label, #56 the
+  scroll window, #51
   livelier tiles, #52 smooth search, filter and sort, #53 "Surprise me".
 - They have no checkpoint tag of their own; the Phase 2 check covers them.
 
