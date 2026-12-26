@@ -6,13 +6,12 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
-2. animeclips screenshots: the site blocked ui-coder's browser (403), so only Mateo can take them. Default: the layout from the written description.
-3. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
-4. Branch protection on main is off. Default: agents still never push to main.
-5. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
-6. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
-7. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-8. Style guide (#3, PR #9): two choices left (accent colour, logo and fonts), then a yes to the guide. The lead asks them in chat, one at a time.
+2. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
+3. Branch protection on main is off. Default: agents still never push to main.
+4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
+5. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
+6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+7. Style guide (#3, PR #9): two choices left (accent colour, logo and fonts), then a yes to the guide. The lead asks them in chat, one at a time.
 
 ## Log
 - [open] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
@@ -31,7 +30,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 - [done, Mateo: dark only] 2026-12-26, lead (#1): Mateo asked for a dark theme, but AGENTS.md has every UI change checked
   in light and dark mode. Mateo: dark only, or a light mode too? Default (Tentative): the site starts
   dark and also has a light mode.
-- [open] 2026-12-26, lead (#1): Mateo's answer says animeclips screenshots are attached, but the
+- [done, Mateo took them by hand] 2026-12-26, lead (#1): Mateo's answer says animeclips screenshots are attached, but the
   comment has no image in it. Mateo: add them to #1 if you want them used. Default: the style guide
   follows the written answer and the site itself.
 - [done, in decisions.md] 2026-12-26, Mateo (#1): design references, structure and features answered.

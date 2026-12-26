@@ -3,6 +3,9 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#3): the site blocked ui-coder's browser (403), so Mateo took nine animeclips
+  screenshots by hand. They stay on his PC as design references only and never go into the repo or the
+  site. The lead updated the style guide notes from them, for ui-coder to merge into #9.
 - 2026-12-26, Mateo (#3): **one-time exception, for this task only.** ui-coder may open
   https://animeclips.online/clips/ with Playwright and take reference screenshots at 1440px and 768px:
   the header, the tile grid, a hovered tile and, if it works without logging in, the clip pop-up.
