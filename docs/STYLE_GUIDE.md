@@ -85,8 +85,11 @@ The device's own font (Mateo, #3). Nothing is downloaded.
 
 ## Spacing and shape (Tentative)
 - Steps: 4, 8, 12, 16, 24, 32 and 48px. Nothing in between.
-- Page: at most 1280px wide, centred. Side margin 32px, or 16px under 600px wide. The show grid is the
-  exception: it uses the full window width, with no side margin.
+- Page: at most 1280px wide, centred. Side margin 32px, or 24px under 600px wide. The show grid is in
+  this column too, with empty space on both sides (Mateo, 2026-12-26, #47). It never touches the edges
+  of the window.
+- Whether the header and the hero video are also in the column is open: Mateo chooses from screenshots
+  in #47. Until then they use the full width.
 - Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
   on filter and sort chips.
 - Shadows only on things that float: the menu and the pop-up.
@@ -139,6 +142,8 @@ thing on the site that moves on its own.
 `grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, used for both shows and
 clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 24px apart, or 16px
 under 600px wide, because they have text below the image. A page never scrolls sideways.
+For shows the smallest tile is 220px instead of 240px (Tentative), so the column still fits 3 tiles per
+row at 768px, and 5 at 1440px and wider.
 
 ## Show card
 - The image fills the card and isn't darkened. Mateo's images already have the show's title drawn on
@@ -224,7 +229,6 @@ pop-up, the player box says "Loading preview…".
 |---|---|---|---|
 | Home | no shows at all | "No shows yet." | none |
 | Home | nothing matches | "No shows match your search." | "Clear search and filter" |
-| Home | can't load, nothing to show | "We couldn't load the shows." | "Try again" |
 | Home | can't load the stored shows, Mega shows displayed | "We couldn't load all the shows." | "Try again" |
 | Show page | no clips | "This show has no clips yet." | "Back to shows" |
 | Show page | 404 | "We couldn't find that show." | "Back to shows" |
