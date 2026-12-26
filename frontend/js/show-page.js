@@ -1,8 +1,8 @@
 // The page of one show: all its clips in a grid.
-import { getClips, getShows } from "./api.js";
 import { clipButtonName, clipCountText, downloadsText, durationText, sizeText } from "./clip-text.js";
 import { make, makeBackLink, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage,
   makeThumbnail } from "./elements.js";
+import { loadShow } from "./load-show.js";
 
 const LOADING_CARDS = 8; // two rows on a wide window
 
@@ -46,18 +46,6 @@ function makeLoadingGrid() {
   return grid;
 }
 
-// The clips don't come with the show's title, so it is looked up in the list of shows. A page that has
-// its clips is worth showing without the title, so a problem here only means the slug is used
-async function findTitle(slug) {
-  try {
-    const show = (await getShows()).find((show) => show.slug === slug);
-    return show ? show.title : slug;
-  } catch (error) {
-    console.error(error);
-    return slug;
-  }
-}
-
 function goHome() {
   window.location.hash = "#/";
 }
@@ -76,32 +64,7 @@ export function makeShowPage(slug) {
     }
   }
 
-  async function load() {
-    count.textContent = "Loading clips…";
-    results.replaceChildren(makeLoadingGrid());
-
-    let clips;
-    let title;
-    try {
-      [clips, title] = await Promise.all([getClips(slug), findTitle(slug)]);
-    } catch (error) {
-      console.error(error);
-      count.textContent = "";
-      if (error.kind === "not-found") {
-        setTitle("Show not found");
-        results.replaceChildren(
-          makeErrorMessage("We couldn't find that show.", "Back to shows", goHome));
-      } else {
-        setTitle(slug);
-        results.replaceChildren(makeErrorMessage("We couldn't load the clips.", "Try again", () => {
-          heading.focus({ preventScroll: true }); // the button that has the focus now goes away
-          load();
-        }));
-      }
-      return;
-    }
-
-    setTitle(title);
+  function showClips(clips) {
     if (clips.length === 0) {
       count.textContent = "";
       results.replaceChildren(makeMessage("This show has no clips yet.", "Back to shows", goHome));
@@ -114,6 +77,26 @@ export function makeShowPage(slug) {
       grid.append(makeClipCard(clip));
     }
     results.replaceChildren(grid);
+  }
+
+  function showProblem(error) {
+    console.error(error);
+    count.textContent = "";
+    if (error.kind === "not-found") {
+      results.replaceChildren(
+        makeErrorMessage("We couldn't find that show.", "Back to shows", goHome));
+    } else {
+      results.replaceChildren(makeErrorMessage("We couldn't load the clips.", "Try again", () => {
+        heading.focus({ preventScroll: true }); // the button that has the focus now goes away
+        load();
+      }));
+    }
+  }
+
+  function load() {
+    count.textContent = "Loading clips…";
+    results.replaceChildren(makeLoadingGrid());
+    loadShow(slug, { setTitle, showClips, showProblem });
   }
 
   load();
