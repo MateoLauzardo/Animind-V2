@@ -21,7 +21,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
 ## Phase 1: Shows list and show page
 - **Goal:** a visitor can browse real data from the API.
-- **Lanes:** backend (task 1), ui (tasks 2-5)
+- **Lanes:** backend (task 1), ui (tasks 2-6)
 - **Tasks:**
   1. backend-coder (P1, label `backend`, the first backend issue): `POST /shows` needs the admin key
      (`X-Admin-Key`, 401 `UnauthorizedError` without it), like the other admin routes. Update the
@@ -37,6 +37,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
      browser, loading, empty and error states and a placeholder for a missing poster.
   5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
      null) and download count. Same three states, plus "show not found" for a 404.
+  6. ui-coder: a frontend job in the existing CI that runs `node --test` (shared file .github/; the two
+     existing jobs stay as they are). Do it with or right after task 2, so the later tasks are covered.
 - **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
   `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
 - **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is
@@ -101,8 +103,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 - **Frontend tasks:**
   1. Responsive check at 768px on every page.
   2. Accessibility: keyboard use, focus, labels, contrast, image alt text.
-  3. Add a frontend job to the existing CI (shared file; the two existing jobs stay as they are).
-  4. Anime search page (decisions.md, 2026-12-26; its place in this phase is Tentative): upload a
+  3. Anime search page on its own route (decisions.md, 2026-12-26): upload a
      screenshot, show the guessed anime, episode and timestamp from trace.moe. First read trace.moe's
      current docs for its limits and errors and put them in the issue. Tests use a fake reply, never
      the live service. Tell visitors that their image is sent to trace.moe. The
@@ -114,7 +115,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 
   Each one that visitors see gets a ui issue after its backend PR merges.
 - **Real-example test:** searching the One Piece data for "Episode 25" finds clip 12.
-- **Done when:** the four frontend tasks are merged and Mateo has accepted or dropped each backend item.
+- **Done when:** the three frontend tasks are merged and Mateo has accepted or dropped each backend item.
 
 ## Backlog
 Not in a phase. Not filed until its condition is true.
