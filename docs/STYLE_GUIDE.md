@@ -116,6 +116,8 @@ thing on the site that moves on its own.
 - Muted, looping, plays by itself, and plays inside the page on phones (`playsinline`).
 - **Pause button:** always visible in a corner, on a dark backing, with the accessible name "Pause video"
   or "Play video". Nothing else sits on top of the video.
+- **Screen readers** hear one short name for the video, "Animind intro video, no sound" (Tentative), and the
+  pause button.
 - **Poster:** one frame of the video with the "AniMind" name. It shows until the video plays, and stays
   if the video can't load or play, or the browser blocks autoplay. No error message.
 - **With `prefers-reduced-motion: reduce`:** only the poster shows and the video isn't downloaded. The
