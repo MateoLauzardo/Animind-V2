@@ -1,7 +1,7 @@
 // Made-up answer of GET /shows, in the shape of the real API (specs/context/plan.md).
 // From Mateo: the slug "one-piece".
 // Made up for tests: the ids, the other shows and the thumbnail address.
-// thumbnail_url comes in Phase 3. Until then the API leaves it out, and it can also be null.
+// thumbnail_url is null for a show without an image. An older API leaves it out, like the last show here.
 
 export const shows = [
   {
