@@ -287,12 +287,8 @@ body {
   max-width: 380px;
   height: 44px;
   overflow: hidden;
-  border: 1px solid var(--control-line);
+  border: 1px solid var(--control);
   border-radius: 8px;
-}
-
-.footer-search:focus-within {
-  border-color: var(--control);
 }
 
 .footer-search input {
