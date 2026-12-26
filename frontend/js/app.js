@@ -1,20 +1,10 @@
 // Starts the site: shows the right page for the address, and again each time the address changes.
-import { make, makeHeading } from "./elements.js";
+import { makeBackLink, makeHeading } from "./elements.js";
 import { makeHomePage } from "./home-page.js";
 import { findPage } from "./router.js";
+import { makeShowPage } from "./show-page.js";
 
 const pageArea = document.querySelector("#page");
-
-function makeBackLink() {
-  const link = make("a", "back-link", "Back to shows");
-  link.href = "#/";
-  return link;
-}
-
-// The clip grid goes here in issue #20. Until then the slug stands in for the show's title
-function makeShowPage(slug) {
-  return { title: `${slug} - Animind`, parts: [makeBackLink(), makeHeading(slug)] };
-}
 
 function makeNotFoundPage() {
   return {

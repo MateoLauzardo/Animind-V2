@@ -310,7 +310,7 @@
   transition: background-color var(--quick) var(--ease);
 }
 
-.clip-card:hover {
+.clip-card:not(.loading):hover {
   background: var(--raised);
 }
 
@@ -369,6 +369,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 48px; /* the same with and without the menu button */
   padding: 0 4px 4px 16px;
 }
 
