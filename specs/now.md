@@ -12,14 +12,20 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - [x] Review and commit the setup files: commit 719c9f0, on origin/main.
 - [x] Create the GitHub labels: `ui`, `db`, `backend`, `needs-all`, `needs-mateo`, `P0`, `P1`, `P2`,
       `type:feature`, `type:bug`, `type:task`. All 11 seen with `gh label list` on 2026-12-26.
-- [ ] Review and commit the lead's planning changes from 2026-12-25 and 2026-12-26 (specs/,
-      AGENTS.md, owners/mateo.md). Lead's docs-only changes, no issue needed.
-- [ ] Turn on branch protection for main: require a PR and require CI to pass.
-- [ ] Set the test environment variables (names in AGENTS.md, Commands) and restart the crew tabs.
-- [ ] Start the local services.
+- [x] Review and commit the lead's planning changes from 2026-12-25 and 2026-12-26 (specs/,
+      AGENTS.md, owners/mateo.md): commit b3d2fc1, on origin/main.
+- [ ] Turn on branch protection for main: require a PR and require CI to pass. GitHub
+      showed main as not protected on 2026-12-26.
+- [x] Set the test environment variables (names in AGENTS.md, Commands) and restart the crew tabs. All
+      six seen set in the lead's tab on 2026-12-26, with DATABASE_URL on animind_test.
+- [x] Start the local services: postgres, minio and redis seen healthy on 2026-12-26.
 - [ ] Answer specs/inbox.md, or accept the defaults.
 
 ## Machine setup (Mateo)
+- Python packages are in the repo's .venv, not in the `python` on PATH. Run the checks with
+  `.venv/Scripts/python.exe -m ruff check .` and `.venv/Scripts/python.exe -m pytest -rs`. From a
+  worktree, use the full path to the main folder's .venv. The Playwright package is in there too;
+  whether its Chromium is installed has not been checked.
 - Playwright is not in requirements-dev.txt and won't be added there. Mateo installs it by hand
   (`pip install playwright` and `playwright install chromium`, from the tooling/shoot.py header). If
   it is missing, screenshots wait; ask the lead, don't install it into a requirements file.
@@ -61,6 +67,9 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Phase 0 issues filed: #1 design references, #2 frontend stack, #3 style guide (after
+  #1), #4 tooling/shoot.py placeholders (after #2), #5 epic. ui-coder has posted its questions on
+  #1 and its proposal on #2. Both wait on Mateo's answers. No backend or db issues in this phase. GO.
 - 2026-12-26: `POST /shows` admin check scheduled as Phase 1 task 1, the first backend issue (P1),
   in roadmap.md and decisions.md. Checklist corrected: the setup commit (719c9f0) and the labels are
   done. Planning changes not committed. GO.
