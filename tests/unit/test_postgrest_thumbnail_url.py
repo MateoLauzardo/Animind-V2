@@ -3,14 +3,13 @@ import os
 import psycopg
 import pytest
 
-from app.config import get_database_url, get_s3_settings
+from app.config import get_database_url
 from app.postgres_repository import PostgresClipRepository, PostgresShowRepository
 from app.s3_storage import S3FileStorage
 from app.service import ClipService
 
 
 ##SECTION - these tests need a REAL Postgres, so skip them all if DATABASE_URL isn't set
-# the links are made by the real S3 storage too, but making a link doesn't contact it
 pytestmark = pytest.mark.skipif(
     not os.getenv("DATABASE_URL"),
     reason="DATABASE_URL is not set, so there is no Postgres to test against",
@@ -25,7 +24,10 @@ def service():
     with psycopg.connect(url) as conn:
         conn.execute("TRUNCATE clips, shows RESTART IDENTITY")
 
-    return ClipService(PostgresShowRepository(url), PostgresClipRepository(url), S3FileStorage(**get_s3_settings()))
+    # made-up settings are fine, because making a link doesn't contact S3
+    storage = S3FileStorage("animind-test-clips", "http://localhost:9000", "test-user", "test-password")
+
+    return ClipService(PostgresShowRepository(url), PostgresClipRepository(url), storage)
 
 
 
