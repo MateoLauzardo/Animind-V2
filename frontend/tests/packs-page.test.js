@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { makePack, makePacksPage, PACKS } from "../js/packs-page.js";
 import { fakeDocument, findAll } from "./fixtures/fake-page.js";
 
@@ -26,4 +27,16 @@ test("a pack with a link has a download button", () => {
   assert.equal(link.href, "https://example.test/pack");
   assert.ok(link.textContent.startsWith("Download Test pack"));
   assert.ok(!item.textContent.includes("Coming soon"));
+});
+
+test("the presets are a zip on this site with all 22 presets in it", () => {
+  const pack = PACKS.find((one) => one.title === "After Effects presets");
+  const zip = readFileSync(new URL(`../${pack.file}`, import.meta.url));
+  const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6])); // the last block of a zip has the number of files
+  assert.equal(zip.readUInt16LE(end + 10), 22);
+
+  const [link] = findAll(makePack(pack), (part) => part.tag === "a");
+  assert.equal(link.href, "packs/after-effects-presets.zip");
+  assert.equal(link.attributes.download, "");
+  assert.equal(link.target, undefined);
 });

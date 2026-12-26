@@ -1,12 +1,13 @@
 // The packs page: presets and overlays for video editors.
 import { make, makeHeading, markNewTab } from "./elements.js";
 
-// What is in Mateo's packs folder. link is null until Mateo says which files may be shared, and where they are
+// What is in Mateo's packs folder. file is a zip on this site, link is a folder somewhere else. A pack without
+// either isn't online yet. Mateo collected the presets, and says they are free to share
 export const PACKS = [
   { title: "After Effects presets",
-    text: "22 presets for shakes, twitches, camera moves, color and sharpening.",
+    text: "22 free presets from the editing community: shakes, twitches, camera moves, color and sharpening.",
     details: "FFX files for After Effects. Some also need the Sapphire plugin.",
-    link: null },
+    file: "packs/after-effects-presets.zip" },
   { title: "Light leaks",
     text: "5 light leak videos to lay over your clips.",
     details: "MP4 files for any video editor.",
@@ -23,11 +24,15 @@ export function makePack(pack) {
   words.append(make("h2", "pack-title", pack.title), make("p", "", pack.text),
     make("p", "details", pack.details));
   item.append(words);
-  if (pack.link) {
+  if (pack.file || pack.link) {
     const link = make("a", "button pack-get", "Download");
-    link.href = pack.link;
+    link.href = pack.file ?? pack.link;
     link.append(make("span", "hidden-text", ` ${pack.title}`));
-    markNewTab(link);
+    if (pack.file) {
+      link.setAttribute("download", ""); // saves it under its own name
+    } else {
+      markNewTab(link);
+    }
     item.append(link);
   } else {
     item.append(make("span", "pack-soon", "Coming soon"));
