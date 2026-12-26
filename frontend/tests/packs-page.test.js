@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { makePack, makePacksPage, PACKS } from "../js/packs-page.js";
 import { fakeDocument, findAll } from "./fixtures/fake-page.js";
 
@@ -50,5 +50,14 @@ test("the other packs open their own Google Drive folder in a new tab", () => {
     const [link] = findAll(makePack(pack), (part) => part.tag === "a");
     assert.equal(link.target, "_blank");
     assert.equal(link.rel, "noopener noreferrer");
+  }
+});
+
+test("every pack has a picture: its image, or a folder", () => {
+  for (const pack of PACKS) {
+    const pictures = findAll(makePack(pack), (part) => part.tag === (pack.image ? "img" : "svg")
+      && part.attributes.class !== "icon");
+    assert.equal(pictures.length, 1, pack.title);
+    assert.ok(!pack.image || existsSync(new URL(`../${pack.image}`, import.meta.url)), pack.title);
   }
 });

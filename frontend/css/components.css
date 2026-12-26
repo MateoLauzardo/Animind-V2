@@ -1120,6 +1120,30 @@ html:has(.popup[open]) {
   background: var(--panel-dark-item);
 }
 
+.pack-picture {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 208px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--panel-light);
+}
+
+.pack-picture .thumbnail {
+  width: 100%;
+}
+
+.pack-picture .logo {
+  width: 60%;
+  height: auto;
+}
+
+.pack-words {
+  flex: 1;
+}
+
 .pack-title {
   margin: 0 0 4px;
   font-size: 1.25rem;
@@ -1148,6 +1172,10 @@ html:has(.popup[open]) {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+
+  .pack-picture {
+    width: 100%;
   }
 }
 
