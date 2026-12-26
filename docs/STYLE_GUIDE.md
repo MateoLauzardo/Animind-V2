@@ -108,6 +108,8 @@ Set `scroll-padding-top` to its height, so it never covers the item with keyboar
 2. Heading "Collection" and the number of shows displayed, centred.
 3. One centred row with the search box, the filter, the sort control and the "Surprise me" button.
 4. The show grid.
+5. "Popular clips" (#72, Tentative): the 10 most downloaded clips, as clip cards with the name of their show.
+   Without clips, or without an answer from the API, this part isn't there.
 
 **Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
 grid in the order the API gives.
