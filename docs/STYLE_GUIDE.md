@@ -144,8 +144,13 @@ thing on the site that moves on its own.
 `grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, used for both shows and
 clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 24px apart, or 16px
 under 600px wide, because they have text below the image. A page never scrolls sideways.
-For shows the smallest tile is 220px instead of 240px (Tentative), so the column still fits 3 tiles per
-row at 768px, and 5 at 1440px and wider.
+For shows the smallest tile is 270px (Tentative), so the images are bigger: 4 per row at 1440px and wider,
+2 at 768px and 1 on a phone.
+
+**Scroll window** (Mateo, 2026-12-26, #56): the show grid sits in a window about two and a half rows high,
+at most 70% of the browser window, and scrolls inside it (Tentative sizes). The rows at the edges are cut off,
+without a fade or a visible scrollbar. At its end the page scrolls on. With few results it shrinks to
+fit. It can take keyboard focus, and a focused tile always scrolls fully into view.
 
 ## Show card
 - The image fills the card and isn't darkened. Mateo's images already have the show's title drawn on
@@ -166,6 +171,8 @@ row at 768px, and 5 at 1440px and wider.
 - **Tilt and glow** (Mateo, 2026-12-26, #51): the tile tilts towards the pointer, at most about 6 degrees, and
   a soft white glow follows it. Keyboard focus gets the glow, centred, without the tilt. No tilt on
   touch screens. The glow is white only, because the artwork is the colour.
+- **The others dim** (#51): while one tile has the pointer or the keyboard focus, the other tiles go to about
+  60% opacity (Tentative).
 - **Hover and focus** (Tentative): the image grows to 1.04 inside its box. On hover the card also gets
   a 1px `--text` edge with a 1px `--bg` line inside it, so it can be seen on a bright image too.
 - **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
@@ -222,6 +229,7 @@ same shape. No stock picture and no broken-image icon.
 ## Movement (Tentative)
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
+- The show grid fades in and rises about 24px the first time it comes into view (Tentative, #51).
 - **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
   ones fade in, 200ms. The results, the count and clicks never wait for it.
 - With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes
