@@ -901,7 +901,7 @@ html:has(.popup[open]) {
 .popular-belt {
   display: flex;
   width: max-content;
-  animation: left-to-right 60s linear infinite;
+  animation: left-to-right 45s linear infinite;
 }
 
 .popular-frame:hover .popular-belt,
@@ -922,7 +922,7 @@ html:has(.popup[open]) {
 }
 
 .popular-row > li {
-  width: clamp(220px, 24vw, 340px);
+  width: max(150px, min(15vw, 210px), 10.5vw); /* ten of them always fill the width of the page */
   padding-right: 8px;
 }
 
