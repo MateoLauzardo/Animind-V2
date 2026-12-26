@@ -729,6 +729,96 @@ html:has(.popup[open]) {
   padding: 16px 0;
 }
 
+/* The panel with video editors, at the end of the home page */
+.editors {
+  margin-top: 64px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.editors-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.editors-format {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.editors-body {
+  display: grid;
+  padding: 48px 32px 32px;
+}
+
+.editors .section-heading {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.editors-text {
+  max-width: 48ch;
+  margin: 8px auto 40px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.editors-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editor {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 128px;
+  padding: 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.editor-letters {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--raised);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 599px) {
+  .editors-body {
+    padding: 32px 16px 16px;
+  }
+
+  .editors-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Loading, empty and error messages */
 .message {
   display: grid;

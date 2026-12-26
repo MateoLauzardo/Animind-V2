@@ -1,6 +1,7 @@
 // The home page: every show in a grid, with search, filter and sort. The shows from Mega are in a file, so
 // they are there at once. The ones from the API join them when they arrive.
 import { getShows } from "./api.js";
+import { makeEditors } from "./editors.js";
 import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage } from "./elements.js";
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
@@ -113,6 +114,7 @@ export function makeHomePage() {
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
   const popularClips = makePopularClips();
+  const editors = makeEditors();
   const problem = make("div"); // the error, when the API can't be reached
 
   // the window with the grid, or a message
@@ -211,7 +213,7 @@ export function makeHomePage() {
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results,
-      popularClips.box],
+      popularClips.box, editors.box],
     leave: leave,
   };
 }
