@@ -5,7 +5,7 @@
 Kept by the lead. If you are a new lead, start here, then mission.md, decisions.md and inbox.md.
 No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 
-**Focus:** Phase 0, setup (specs/context/roadmap.md).
+**Focus:** Phase 1, shows list and show page (specs/context/roadmap.md).
 **Allowed during HOLD:** the lead drafts plans in specs/ and collects questions in inbox.md.
 
 ## Before GO (Mateo)
@@ -66,6 +66,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Phase 0's "Done when" is true on main: the stack, the style guide (Mateo merged PR #9)
+  and the thumbnail contract are approved. Phase 1 starts. GO.
 - 2026-12-26: Mateo decided that Mega shows live only in the frontend data file, with their images. The
   Mega-shows issue waits for the data and images from Mateo. GO.
 - 2026-12-26: Mateo answered the style guide questions (#3): 16:9 images, white accent, the rest as

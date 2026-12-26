@@ -2,7 +2,7 @@
 
 Phases in the order they run: 0, 1, 4, 2, 3, 5 (Mateo moved the Mega shows up on 2026-12-26; the
 numbers stay the same). The lead files issues for the current phase only, about one per numbered task.
-Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
+Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
@@ -34,7 +34,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   3. ui-coder: API client: lists, paging, and one way to report errors, including error bodies that
      aren't JSON.
   4. ui-coder: shows list page (home), requesting `?limit=100`, with show search and A-Z sort in the
-     browser (built so Phase 4 can add the Mega list to the same search and sort), loading, empty and error states and a placeholder for a missing poster.
+     browser (built so Phase 4 can add the Mega list to the same search and sort), loading, empty and
+     error states and a placeholder for a missing image.
   5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
      null) and download count. Same three states, plus "show not found" for a 404.
   6. ui-coder: a frontend job in the existing CI that runs `node --test` (shared file .github/; the two

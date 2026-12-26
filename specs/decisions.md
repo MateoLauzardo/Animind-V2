@@ -3,6 +3,8 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **docs/STYLE_GUIDE.md is approved.** Mateo merged PR #9 after the lead said that
+  merging it confirms the look. Visuals can be built from it.
 - 2026-12-26, Mateo: **Mega shows have their images from the first Mega-shows issue**, never titles
   only. The frontend data file holds each show's title, Mega link and image, and the image files are in
   `frontend/images/`. Mateo supplies the data and the images first; agents download nothing. The show
