@@ -20,8 +20,8 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - [ ] Answer specs/inbox.md, or accept the defaults.
 
 ## To do before the site goes public (Mateo)
-- [ ] Turn on branch protection for main: require a PR and the three CI checks `test`, `frontend` and
-      `docker-build`. Off for now, by Mateo's choice on 2026-12-26. Agents still never push to main.
+- [x] Branch protection for main: the lead saw the active ruleset "protect main" on 2026-12-26. It requires a PR
+      and the checks `test`, `frontend` and `docker-build`, and blocks force-pushes and deletion.
 - [ ] Take `http://localhost:3000` out of the live `CORS_ORIGINS` (#77).
 
 ## Machine setup (Mateo)
@@ -65,6 +65,12 @@ The lead hands out the slot by message, in the order it is asked for.
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo is putting the site online (#77). Done, as Mateo reports: the certificate, and
+  https://api.animindclips.com/health answers over HTTPS; the thumbnail migration is on the local database and on
+  RDS; the API runs image `bfc2572`. `/clips/popular` answers, `CORS_ORIGINS` allows both site addresses and
+  `http://localhost:3000`, and the logs show no Redis failure (#76, steps 1 and 2). PR #102 (#101) has the live
+  address for the site. Next: the One Piece image, then hosting the site. The clip thumbnails wait until the site
+  is up (Mateo). GO.
 - 2026-12-26: the first UI batch (PR #99) is merged at a11092f and #52 is closed. Mateo merged it before the
   review was posted. The review after the merge found nothing to undo and five small fixes for the next batch
   (390 backend and 192 frontend tests passed, none skipped). Everything else filed for

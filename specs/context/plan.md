@@ -49,8 +49,8 @@ Flask's HTML page instead, so the frontend must not assume an error body is JSON
 container has 512 MB. Use `download-url`.
 
 **CORS:** the API allows another website only if its address is in the `CORS_ORIGINS` setting. Mateo
-adds his local dev address to his own .env; agents never touch .env. The live API is HTTP only, so a
-site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in front of it.
+adds his local dev address to his own .env; agents never touch .env. The live API has HTTPS
+at https://api.animindclips.com, and its setting allows the public site's two addresses (#77).
 
 ## Mega shows
 - Not stored by us. Mateo supplies the title, thumbnail image and Mega link of each one, starting with
@@ -107,8 +107,8 @@ Mateo decides. Until then agents use the default, marked Tentative.
    JavaScript, no framework and no build step.
 2. **Look and structure.** **Decided by Mateo, 2026-12-26** (#1, decisions.md): dark only, with
    the layout and feel of animeclips.online.
-3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
-   handles hosting and HTTPS.
+3. **Where the frontend is hosted and how the API gets HTTPS.** **Decided by Mateo, 2026-12-26** (#77,
+   decisions.md): animindclips.com on CloudFront and S3, the API at api.animindclips.com on the load balancer.
 4. **Where the Mega link list lives.** **Decided by Mateo, 2026-12-26** (decisions.md): a data file in
    frontend/ with title, link and image, which Mateo provides.
 5. **How thumbnails are made.** **Decided by Mateo, 2026-12-25:** Mateo picks show images by hand.
