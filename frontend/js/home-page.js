@@ -60,7 +60,11 @@ function makeSearchBox(onChange) {
   });
 
   box.append(makeIcon("search"), input, clearButton);
-  return { box, input, clear };
+  function write(text) {
+    input.value = text;
+    clearButton.hidden = false;
+  }
+  return { box, input, clear, write };
 }
 
 // A row of chips where one is chosen, the first one to begin with
@@ -97,6 +101,13 @@ function makeChips(name, choices, onChange) {
 // how far down the grid was when the visitor left the home page, for when they come back
 let keptPlace = 0;
 
+// what the visitor searched for in the footer. The next home page starts with it
+let firstSearch = "";
+
+export function startSearchWith(text) {
+  firstSearch = text;
+}
+
 export function makeHomePage() {
   const shows = megaShows.map(fromMega);
   let status = "loading"; // of the shows from the API: "loading", "ready" or "failed"
@@ -112,6 +123,11 @@ export function makeHomePage() {
   const sort = makeChips("Sort", ORDERS, showNewMatches);
   const controls = make("div", "controls");
   controls.append(search.box, filter.group, sort.group);
+  if (firstSearch !== "") {
+    search.write(firstSearch);
+    firstSearch = "";
+    keptPlace = 0;
+  }
 
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");

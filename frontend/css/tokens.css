@@ -34,6 +34,7 @@
   --white-panel-light: linear-gradient(#FFFFFF, #E2E4E9);
   --top-light: inset 0 1px 0 rgb(255 255 255 / 7%); /* the thin light edge on top of a panel */
   --under-light: 0 28px 44px -30px rgb(255 255 255 / 28%); /* a soft light below a big panel */
+  --footer-light: rgb(255 255 255 / 22%); /* the light below the footer */
   --image-shade: rgb(0 0 0 / 60%); /* behind text on an image. Never lighter */
   --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
   --dimmed: 0.6; /* the other show tiles */

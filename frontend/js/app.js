@@ -2,7 +2,9 @@
 import { makeAnimeSearchPage } from "./anime-search-page.js";
 import { showShapes, startBackdrop } from "./backdrop.js";
 import { makeBackLink, makeHeading } from "./elements.js";
-import { makeHomePage } from "./home-page.js";
+import { makeFooter } from "./footer.js";
+import { makeHomePage, startSearchWith } from "./home-page.js";
+import { revealOnScroll } from "./reveal.js";
 import { findPage } from "./router.js";
 import { makeShowPage } from "./show-page.js";
 
@@ -48,12 +50,35 @@ function showPage() {
   }
 }
 
+// A search in the footer opens the home page with the matches in view
+let toMatches = false;
+
+function searchShows(text) {
+  startSearchWith(text);
+  toMatches = true;
+  if (findPage(window.location.hash).name === "home") {
+    openPage(); // the address stays the same, so nothing else would do it
+  } else {
+    window.location.hash = "#/";
+  }
+}
+
 startBackdrop();
 showPage();
+const footer = makeFooter(searchShows);
+pageArea.after(footer);
+revealOnScroll([footer], "footer");
 
 // A new address doesn't reload the page, so go back to the top and tell screen readers what opened
-window.addEventListener("hashchange", () => {
+function openPage() {
   showPage();
   window.scrollTo(0, 0);
-  pageArea.querySelector(".page-heading").focus({ preventScroll: true });
-});
+  const heading = pageArea.querySelector(".page-heading");
+  heading.focus({ preventScroll: true });
+  if (toMatches) {
+    toMatches = false;
+    heading.scrollIntoView();
+  }
+}
+
+window.addEventListener("hashchange", openPage);
