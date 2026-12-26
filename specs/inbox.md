@@ -6,13 +6,13 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
-2. animeclips screenshots: Mateo pastes them in the lead's tab or gives a folder path. Default: the style guide follows the written answer.
+2. animeclips screenshots: ui-coder takes them (one-time exception, decisions.md). Mateo only if the site blocks the browser.
 3. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
 4. Branch protection on main is off. Default: agents still never push to main.
 5. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
 6. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
 7. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-8. Style guide (#3, PR #9): three choices left, then a yes to the guide. The lead asks them in chat, one at a time.
+8. Style guide (#3, PR #9): two choices left (accent colour, logo and fonts), then a yes to the guide. The lead asks them in chat, one at a time.
 
 ## Log
 - [open] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,

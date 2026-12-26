@@ -3,6 +3,13 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#3): **one-time exception, for this task only.** ui-coder may open
+  https://animeclips.online/clips/ with Playwright and take reference screenshots at 1440px and 768px:
+  the header, the tile grid, a hovered tile and, if it works without logging in, the clip pop-up.
+  Public pages only, no login, no clicking Download, no scraping text or assets. They are saved in
+  `D:\design-refs\animeclips`, outside the repo, and never copied into the site. ui-coder then updates
+  the style guide notes. If the site blocks the browser, ui-coder stops and Mateo takes them.
+  Non-negotiable 5 is otherwise unchanged.
 - 2026-12-26, Mateo (#3): show images are wide, 16:9, like animeclips. Any image that isn't 16:9 is
   cropped to fit.
 - 2026-12-26, Mateo: **questions go through the lead.** Agents never ask Mateo to comment on a GitHub
