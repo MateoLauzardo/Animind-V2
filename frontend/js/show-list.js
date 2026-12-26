@@ -3,7 +3,7 @@
 //
 // Every show in the list looks like this, wherever it comes from:
 //   { title, image, address, label }
-// The label says where a click goes. The filter uses the same words.
+// The label says where a click goes, in the words of the filter.
 
 export const WATCH_HERE = "Watch here";
 export const ON_MEGA = "Opens on Mega";

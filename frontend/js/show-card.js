@@ -1,5 +1,5 @@
 // The card of one show in the grid. The whole card is one link.
-import { make, makeThumbnail, markNewTab } from "./elements.js";
+import { make, makeThumbnail, openInNewTab } from "./elements.js";
 import { ON_MEGA } from "./show-list.js";
 
 // The images have the title drawn on them, so the card's own title is hidden text for screen readers.
@@ -17,11 +17,15 @@ export function makeShowCard(show) {
     title.className = VISIBLE_TITLE;
   });
 
-  const label = make("span", "show-card-label", show.label);
+  // most shows are on Mega, so only the others get a label. Screen readers hear it for every show
+  let place;
   if (show.label === ON_MEGA) {
-    markNewTab(card, label);
+    openInNewTab(card);
+    place = make("span", "hidden-text", "Opens on Mega in a new tab");
+  } else {
+    place = make("span", "show-card-label", show.label);
   }
 
-  card.append(thumbnail, title, label);
+  card.append(thumbnail, title, place);
   return card;
 }

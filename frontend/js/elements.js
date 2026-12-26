@@ -60,11 +60,15 @@ export function makeThumbnail(imageAddress, onMissing = () => {}) {
   return box;
 }
 
-// The arrow and the hidden words for a link that opens in a new tab
-export function markNewTab(link, label) {
+export function openInNewTab(link) {
   link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  label.append(makeIcon("out"), make("span", "hidden-text", ", opens in a new tab"));
+  link.rel = "noopener noreferrer"; // the other site gets no hold on this one
+}
+
+// A link that opens in a new tab and says so, with an arrow and hidden words
+export function markNewTab(link) {
+  openInNewTab(link);
+  link.append(makeIcon("out"), make("span", "hidden-text", ", opens in a new tab"));
 }
 
 // An empty or error message with one button. onClick runs when the button is clicked

@@ -219,7 +219,7 @@
   transition: transform var(--quick) var(--ease);
 }
 
-/* Show card: the image, with the title drawn on it, and a small label */
+/* Show card: the image, with the title drawn on it. A show that plays here also has a small label */
 .show-card {
   position: relative;
   display: block;
@@ -253,19 +253,11 @@
   position: absolute;
   left: 8px;
   bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--image-shade);
   font-size: 0.875rem;
   line-height: 1.25rem;
-}
-
-.show-card-label .icon {
-  width: 16px;
-  height: 16px;
 }
 
 .show-card:hover img,
