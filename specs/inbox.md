@@ -6,7 +6,7 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Data for the 38 Mega shows: title, thumbnail image, Mega link. Needed right after Phase 1 (Phase 4 moved up).
-2. animeclips screenshots: ui-coder takes them (one-time exception, decisions.md). Mateo only if the site blocks the browser.
+2. animeclips screenshots: the site blocked ui-coder's browser (403), so only Mateo can take them. Default: the layout from the written description.
 3. Images for the Mega shows arrive only in Phase 3. OK with placeholders until then? Default: yes.
 4. Branch protection on main is off. Default: agents still never push to main.
 5. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
