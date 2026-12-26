@@ -1,5 +1,6 @@
 // The home page: every show in a grid, with search, filter and sort. The shows from Mega are in a file, so
 // they are there at once. The ones from the API join them when they arrive.
+import { makeQuestions, makeWhoWeAre } from "./about.js";
 import { getShows } from "./api.js";
 import { makeCounters } from "./counters.js";
 import { makeEditors } from "./editors.js";
@@ -136,6 +137,8 @@ export function makeHomePage() {
   const popularClips = makePopularClips();
   const editors = makeEditors();
   const counters = makeCounters();
+  const whoWeAre = makeWhoWeAre();
+  const questions = makeQuestions();
   const problem = make("div"); // the error, when the API can't be reached
 
   // the window with the grid, or a message
@@ -239,10 +242,11 @@ export function makeHomePage() {
   rise.start(); // the shows from Mega are in the grid by now
   revealOnScroll([editors.box, ...editors.items], "editors");
   revealOnScroll([...counters.children], "counters");
+  revealOnScroll([whoWeAre, ...questions.children], "about");
   return {
     title: "Animind",
     parts: [hero.box, makePopularShows(), heading, count, controls, megaMessage, problem, results,
-      popularClips.box, editors.box, counters],
+      popularClips.box, editors.box, counters, whoWeAre, questions],
     leave: leave,
   };
 }

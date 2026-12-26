@@ -1073,6 +1073,77 @@ html:has(.popup[open]) {
   }
 }
 
+/* Who are we, and the questions */
+.who-we-are,
+.questions {
+  width: 100%;
+  max-width: 760px;
+  margin: 96px auto 0;
+}
+
+.who-we-are > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  text-align: center;
+}
+
+.question {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-dark-item);
+}
+
+.question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus that turns into a cross */
+.question summary::after {
+  content: "+";
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-weight: 400;
+  transition: transform var(--slow) var(--ease);
+}
+
+.question[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.question summary:hover {
+  background: var(--panel-light);
+}
+
+.question > p {
+  margin: 0;
+  padding: 4px 20px 20px;
+  color: var(--muted);
+}
+
+.question[open] > p {
+  animation: answer-in 250ms var(--ease);
+}
+
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
 /* Loading, empty and error messages */
 .message {
   display: grid;
