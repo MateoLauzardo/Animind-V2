@@ -1,8 +1,9 @@
 // The page of one show: all its clips in a grid.
 import { clipButtonName, clipCountText, downloadsText, durationText, sizeText } from "./clip-text.js";
 import { make, makeBackLink, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage,
-  makeThumbnail } from "./elements.js";
+  makeThumbnail, markNewTab } from "./elements.js";
 import { loadShow } from "./load-show.js";
+import { moreOnMega } from "./mega-shows.js";
 
 const LOADING_CARDS = 8; // two rows on a wide window
 
@@ -44,6 +45,17 @@ function makeLoadingGrid() {
     grid.append(card);
   }
   return grid;
+}
+
+// Some shows also have a folder on Mega. Returns the link in a list, or an empty list
+function makeMegaLinks(slug) {
+  if (!moreOnMega.has(slug)) {
+    return [];
+  }
+  const link = make("a", "mega-link", "More on Mega");
+  link.href = moreOnMega.get(slug);
+  markNewTab(link, link);
+  return [link];
 }
 
 function goHome() {
@@ -100,5 +112,5 @@ export function makeShowPage(slug) {
   }
 
   load();
-  return { title: "Animind", parts: [makeBackLink(), heading, count, results] };
+  return { title: "Animind", parts: [makeBackLink(), heading, count, ...makeMegaLinks(slug), results] };
 }
