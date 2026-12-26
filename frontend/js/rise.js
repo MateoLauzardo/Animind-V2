@@ -89,10 +89,13 @@ export function makeRise(grid, scrollBox) {
     }
     // just before the first time the tiles are painted, so they don't flash
     requestAnimationFrame(() => {
-      if (first) {
-        rise(tilesInView());
-      }
       observer = new IntersectionObserver(useScroll, { threshold: 0.01 }); // 0 counts a tile that only touches
+      // decided before anything moves, because a rising tile starts lower and could count as out of view
+      const tiles = tilesInView();
+      tiles.forEach(show);
+      if (first) {
+        rise(tiles);
+      }
       grid.addEventListener("focusin", showFocused);
       update();
     });

@@ -111,6 +111,19 @@ test("the tiles in view rise, one after the other, within 600ms", async () => {
   }
 });
 
+test("a tile at the edge of the view rises once, although it starts lower", async () => {
+  const openHomePage = await loadPage();
+  const grid = makeGrid([400, 690]); // the browser window ends at 700
+  for (const tile of grid.children) {
+    const { animate } = tile;
+    tile.animate = (...how) => { animate(...how); tile.top += 24; };
+  }
+  openHomePage(grid);
+  assert.deepEqual(findHidden(grid), [false, false]);
+  scrollTo(...grid.children);
+  assert.deepEqual(countRises(grid), [1, 1]);
+});
+
 test("a single tile rises at once", async () => {
   const openHomePage = await loadPage();
   const grid = makeGrid([400]);
