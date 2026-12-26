@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+/* without this, any display setting would show a hidden element again */
+[hidden] {
+  display: none !important;
+}
+
 html {
   /* the header stays at the top, so keep the item with keyboard focus out from under it */
   scroll-padding-top: calc(var(--header-height) + 8px);
