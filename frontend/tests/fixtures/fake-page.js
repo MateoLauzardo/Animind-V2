@@ -46,7 +46,13 @@ function makeFakeElement(tag) {
   };
   element.setAttribute = (name, value) => { element.attributes[name] = value; };
   element.removeAttribute = (name) => { delete element[name]; };
-  element.classList = { add: (name) => { element.className += ` ${name}`; } };
+  element.classList = {
+    add: (name) => { element.className += ` ${name}`; },
+    toggle: (name, wanted) => {
+      const others = element.className.split(" ").filter((other) => other !== name);
+      element.className = [...others, ...(wanted ? [name] : [])].join(" ");
+    },
+  };
   element.querySelector = (wantedTag) => findAll(element, (child) => child.tag === wantedTag)[0];
 
   element.contains = (other) => other === element

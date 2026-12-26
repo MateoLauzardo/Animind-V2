@@ -690,14 +690,48 @@ html:has(.popup[open]) {
   padding: 24px;
   border: 2px dashed var(--control);
   border-radius: 10px;
+  cursor: pointer;
+  transition: background-color var(--slow) var(--ease), border-color var(--slow) var(--ease),
+    transform var(--slow) var(--ease);
 }
 
+.image-box.chosen {
+  border-style: solid;
+  border-color: var(--line);
+}
+
+.image-box:not(.searching):hover,
 .image-box.dragging {
   border-color: var(--accent);
   background: var(--surface);
 }
 
+.image-box.dragging {
+  transform: scale(1.02);
+}
+
+.image-box.searching {
+  cursor: default;
+}
+
+/* a light that goes down over the image while the search runs */
+.image-box.searching .image-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 2px solid var(--accent);
+  background: linear-gradient(transparent 60%, var(--glow));
+  animation: scan 1400ms linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
 .image-preview {
+  position: relative;
+  overflow: hidden;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -726,7 +760,38 @@ html:has(.popup[open]) {
 .search-result {
   display: grid;
   gap: 8px;
-  padding: 16px 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.sure-bar {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--raised);
+}
+
+.sure-bar-filled {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-box {
+    transition: none;
+  }
+
+  .image-box.dragging {
+    transform: none;
+  }
+
+  .image-box.searching .image-preview::after {
+    display: none;
+  }
 }
 
 /* The panel with video editors, at the end of the home page */
