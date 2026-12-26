@@ -47,7 +47,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
      Mateo to look at (#23).
   9. ui-coder, after task 4 (#19) is merged: the hero video at the top of the home page, as in
      docs/STYLE_GUIDE.md, "Hero video". The issue is filed then. **Needs from Mateo:** the file, copied to
-     `frontend/media/hero.mp4` when the lead says so.
+     `frontend/media/hero.mp4` when the lead says so. Filed as #35; the file is there.
 - **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
   `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
 - **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is
