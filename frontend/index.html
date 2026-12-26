@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animind</title>
+  <meta name="description" content="Browse anime shows, preview clips and download them.">
+  <!-- no logo yet: an empty icon stops the browser from asking for a file that doesn't exist -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="#/">Animind</a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="#/" data-page="home">Shows</a>
+    </nav>
+  </header>
+
+  <!-- app.js fills this in, depending on the address -->
+  <main id="page" class="page"></main>
+
+  <noscript><p class="page">Animind needs JavaScript to show the clips.</p></noscript>
+</body>
+</html>

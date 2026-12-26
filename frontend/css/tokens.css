@@ -1,0 +1,32 @@
+/* The values from docs/STYLE_GUIDE.md. Every other file uses the variable, never the value itself. */
+:root {
+  color-scheme: dark;
+
+  /* colours */
+  --bg: #0A0A0B;
+  --surface: #131315;
+  --raised: #1E1E21;
+  --line: #2A2A2E;
+  --control: #7A808D;
+  --text: #F2F3F5;
+  --muted: #A9AFBA;
+  --accent: #F2F3F5;
+  --accent-hover: #D3D6DC;
+  --on-accent: #0A0A0B;
+  --danger: #FF8A80;
+  --focus: #7CC4FF;
+
+  /* type */
+  --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* layout */
+  --page-width: 1280px;
+  --page-margin: 32px;
+  --header-height: 56px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --page-margin: 16px;
+  }
+}

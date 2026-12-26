@@ -55,7 +55,9 @@ def create_app(service, admin_key, cors_origins=None):
     
     @app.route("/shows", methods=["POST"])
     def create_show_route():
-        
+
+        require_admin()
+
         # reads the json body from a request
         # {"slug": "naruto", "title": "Naruto"} -> could just do two strings but we are requesting json so needs to be in that format PLUS its fragile 
         # we use json cuz its POST and post sends data in json format 
