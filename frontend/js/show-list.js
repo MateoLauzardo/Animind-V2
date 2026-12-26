@@ -53,6 +53,14 @@ export function countText(count) {
   return count === 1 ? "1 show" : `${count} shows`;
 }
 
+// The line under the heading. status is about the shows from the API, as in chooseView
+export function statusText(count, status) {
+  if (status !== "loading") {
+    return countText(count);
+  }
+  return count === 0 ? "Loading shows…" : `${countText(count)}, loading more…`;
+}
+
 // Decides what goes below the search box:
 //   "list"      the shows to display, in order
 //   "no-match"  there are shows, but none fit the search and the filter

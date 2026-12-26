@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { megaShows, moreOnMega } from "../js/mega-shows.js";
-import { chooseView, fromApi, fromMega } from "../js/show-list.js";
+import { chooseView, fromApi, fromMega, statusText } from "../js/show-list.js";
 import { shows as apiShows } from "./fixtures/shows.js";
 
 const onePiece = fromApi(apiShows[0]);
@@ -114,4 +114,21 @@ test("the Mega shows are there without the API", () => {
     // "Watch here" has nothing yet, which isn't the same as "nothing matches"
     assert.equal(chooseView(megaOnly, "", "A to Z", "Watch here", status).kind, status);
   }
+});
+
+test("the count says what is still loading", () => {
+  const megaOnly = megaShows.map(fromMega);
+
+  // what the line under the heading says for a filter
+  function lineFor(shows, filter, status) {
+    return statusText(chooseView(shows, "", "A to Z", filter, status).shows.length, status);
+  }
+
+  assert.equal(lineFor(megaOnly, "Watch here", "loading"), "Loading shows…");
+  assert.equal(lineFor(megaOnly, "All", "loading"), "25 shows, loading more…");
+  // One Piece arrives
+  assert.equal(lineFor(allShows, "Watch here", "ready"), "1 show");
+  assert.equal(lineFor(allShows, "All", "ready"), "26 shows");
+  // the API can't be reached
+  assert.equal(lineFor(megaOnly, "Watch here", "failed"), "0 shows");
 });

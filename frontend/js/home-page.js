@@ -6,7 +6,7 @@ import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { makeShowCard } from "./show-card.js";
-import { chooseView, countText, FILTERS, fromApi, fromMega, ON_MEGA } from "./show-list.js";
+import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 
 const ORDERS = ["A to Z", "Z to A"];
 const LOADING_CARDS = 10; // two rows on a wide window
@@ -133,8 +133,7 @@ export function makeHomePage() {
   function showMatches() {
     const view = chooseView(shows, search.input.value, sort.chosen(), filter.chosen(), status);
 
-    const more = status === "loading" ? ", loading more…" : "";
-    count.textContent = countText(view.shows.length) + more;
+    count.textContent = statusText(view.shows.length, status);
     megaMessage.hidden = !view.shows.some((show) => show.label === ON_MEGA);
 
     if (view.kind === "list") {
