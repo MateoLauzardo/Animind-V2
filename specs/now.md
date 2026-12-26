@@ -14,12 +14,14 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
       `type:feature`, `type:bug`, `type:task`. All 11 seen with `gh label list` on 2026-12-26.
 - [x] Review and commit the lead's planning changes from 2026-12-25 and 2026-12-26 (specs/,
       AGENTS.md, owners/mateo.md): commit b3d2fc1, on origin/main.
-- [ ] Turn on branch protection for main: require a PR and require CI to pass. GitHub
-      showed main as not protected on 2026-12-26.
 - [x] Set the test environment variables (names in AGENTS.md, Commands) and restart the crew tabs. All
       six seen set in the lead's tab on 2026-12-26, with DATABASE_URL on animind_test.
 - [x] Start the local services: postgres, minio and redis seen healthy on 2026-12-26.
 - [ ] Answer specs/inbox.md, or accept the defaults.
+
+## To do before the site goes public (Mateo)
+- [ ] Turn on branch protection for main: require a PR and the three CI checks `test`, `frontend` and
+      `docker-build`. Off for now, by Mateo's choice on 2026-12-26. Agents still never push to main.
 
 ## Machine setup (Mateo)
 - Python packages are in the repo's .venv, not in the `python` on PATH. Run the checks with
@@ -29,7 +31,8 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 - Playwright is not in requirements-dev.txt and won't be added there. It is already installed (line
   above). If it goes missing, screenshots wait; ask the lead, don't install it into a requirements file.
 - ffmpeg (with ffprobe) on Mateo's PC only, for the Phase 3 frame-grab script in tooling/. It is
-  never added to the API image or to a requirements file. Agents never run the script.
+  never added to the API image or to a requirements file. Agents never run the script. One exception:
+  ui-coder uses ffmpeg once, to make the hero video's poster image (decisions.md, 2026-12-26).
 
 ## Phase checkpoint
 One tag per phase. When the phase's "Done when" is true, CI on main is green and the reviewer has
@@ -66,7 +69,7 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
-- 2026-12-26: Mateo approved the style preview (#23). PR #27 goes to review, then the home page (#19). GO.
+- 2026-12-26: Mateo approved the style preview (#23), and PR #27 is merged. The home page (#19) is next. GO.
 - 2026-12-26: Mateo approved the hero video for the home page. Its issue is filed when #19 is merged. GO.
 - 2026-12-26: Mateo redeployed the API with #14 and saw `POST /shows` return 401 without the admin key on
   the live API. #25 is closed. GO.
