@@ -66,6 +66,9 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo answered the style guide questions (#3): 16:9 images, white accent, the rest as
+  written. ui-coder finishes PR #9. #2 is closed, and PR #11 (#4) is approved. Phase 0 is done when #9
+  and #11 are on main. GO.
 - 2026-12-26: Mateo approved the frontend stack (#2) and moved the frontend CI job to Phase 1. #4 can
   start once this is on main. Phase 0 then needs only #3 and #4. GO.
 - 2026-12-26: Mateo decided: dark only, Mega shows right after Phase 1, and one show filter. Rules

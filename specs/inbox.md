@@ -11,10 +11,9 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
 5. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
 6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
-7. Style guide (#3, PR #9): two choices left (accent colour, logo and fonts), then a yes to the guide. The lead asks them in chat, one at a time.
 
 ## Log
-- [open] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
+- [done, Mateo: white accent, keep the rest as written] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
   wide 16:9, cropped to fit (decisions.md). Accent colour: amber `#FFB23E` on near-black. Logo and fonts: none, so "Animind" as
   plain text in the visitor's system font. Screenshots: the layout follows the written description.
   Then Mateo approves the guide as a whole; that one has no default.

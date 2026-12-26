@@ -3,6 +3,9 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#3): **style guide.** "White accent, as in animeclips. Keep the rest as ui-coder
+  wrote it." The accent is white, not amber. The rest of the guide in PR #9 stays as written, with
+  "Animind" as plain text and the visitor's system font.
 - 2026-12-26, Mateo (#3): the site blocked ui-coder's browser (403), so Mateo took nine animeclips
   screenshots by hand. They stay on his PC as design references only and never go into the repo or the
   site. The lead updated the style guide notes from them, for ui-coder to merge into #9.
