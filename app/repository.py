@@ -36,7 +36,7 @@ class ShowRepository(ABC):
 class ClipRepository(ABC):
     
     @abstractmethod
-    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None):
+    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None, thumbnail_key=None):
         pass 
     
     @abstractmethod
@@ -166,7 +166,7 @@ class InMemoryClipRepository(ClipRepository):
 
 
         
-    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None):
+    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None, thumbnail_key=None):
             
         #     1: {
         #     "id": 1,
@@ -176,7 +176,8 @@ class InMemoryClipRepository(ClipRepository):
         #     "size_bytes": 4500000,
         #     "duration_seconds": 42,
         #     "download_count": 0,
-        #     "status": "pending" 
+        #     "status": "pending",
+        #     "thumbnail_key": "thumbnails/clips/1.jpg"
         # },
         
         # two clips can't share one file (Postgres checks this too)
@@ -193,7 +194,8 @@ class InMemoryClipRepository(ClipRepository):
             "size_bytes": size_bytes,
             "duration_seconds": duration_seconds,
             "download_count": 0,
-            "status": "pending"
+            "status": "pending",
+            "thumbnail_key": thumbnail_key
         }
         
         current_id = self.__id_counter

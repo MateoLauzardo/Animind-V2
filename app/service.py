@@ -66,7 +66,7 @@ class ClipService():
                 return cached
         
         # not in the cache, so ask the repository and remember the answer
-        shows = self.shows.list(limit, offset)
+        shows = self.add_thumbnail_urls(self.shows.list(limit, offset))
         
         if self.cache is not None:
             self.cache.set(key, shows, SHOWS_CACHE_SECONDS)
@@ -139,7 +139,7 @@ class ClipService():
                 return cached
 
         # not in the cache, so ask the repository and remember the answer
-        clips = self.clips.list_by_show(show["id"], limit, offset, status="approved")
+        clips = self.add_thumbnail_urls(self.clips.list_by_show(show["id"], limit, offset, status="approved"))
 
         if self.cache is not None:
             self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
@@ -164,7 +164,7 @@ class ClipService():
                 return cached
 
         # not in the cache, so ask the repository and remember the answer
-        clips = self.add_show_names(self.clips.list_popular(limit, offset))
+        clips = self.add_thumbnail_urls(self.add_show_names(self.clips.list_popular(limit, offset)))
 
         if self.cache is not None:
             self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
@@ -182,7 +182,22 @@ class ClipService():
         validate_search_text(text)
         validate_pagination(limit, offset)
 
-        return self.add_show_names(self.clips.search(text, limit, offset))
+        return self.add_thumbnail_urls(self.add_show_names(self.clips.search(text, limit, offset)))
+
+
+
+    # adds thumbnail_url to every show or clip: a temporary link to its image, or None if it has no image
+    # the link lasts 1 hour and lists are cached for 60 seconds, so a cached link still works
+    def add_thumbnail_urls(self, items):
+
+        for item in items:
+            # an empty key counts as no key
+            if item["thumbnail_key"]:
+                item["thumbnail_url"] = self.storage.url(item["thumbnail_key"])
+            else:
+                item["thumbnail_url"] = None
+
+        return items
 
 
 

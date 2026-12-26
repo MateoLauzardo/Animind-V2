@@ -115,7 +115,6 @@ export function makeHomePage() {
   // the window with the grid, or a message
   const results = make("div", "show-results");
   const showWindow = makeShowWindow(keptPlace);
-  riseOnce(showWindow.box);
   const grid = make("ul", "card-grid shows");
   const items = new Map(); // the grid item of every show, made once
 
@@ -196,6 +195,7 @@ export function makeHomePage() {
   }
 
   load();
+  riseOnce(grid, showWindow.box); // the shows from Mega are in the grid by now
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results],

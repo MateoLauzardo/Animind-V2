@@ -72,6 +72,18 @@ def test_search_has_same_fields_as_popular(client):
     assert sorted(found) == sorted(popular)
 
 
+##SECTION - a clip with a thumbnail has a link to it, and one without has null
+def test_search_has_thumbnail_url(client, service):
+    clip = service.clips.create(1, "Gear 5", "one-piece/gear.mp4", 100, thumbnail_key="thumbnails/clips/16.jpg")
+    service.clips.approve(clip["id"])
+
+    with_image = client.get("/clips/search?q=Gear 5").get_json()[0]
+    without_image = client.get("/clips/search?q=Episode 25").get_json()[0]
+
+    assert with_image["thumbnail_url"] == "memory://thumbnails/clips/16.jpg"
+    assert without_image["thumbnail_url"] is None
+
+
 ##SECTION - letter case doesn't matter, a part of the title is enough, and spaces around it are ignored
 def test_search_other_ways_to_write_it(client):
 
