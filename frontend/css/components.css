@@ -202,6 +202,12 @@
   gap: var(--show-gap, 4px);
 }
 
+/* black behind a dimmed tile, so the shapes in the background don't show through it */
+.card-grid.shows > li {
+  border-radius: 4px;
+  background: var(--bg);
+}
+
 /* The window that the show grid scrolls in. js/show-window.js measures --tile-height. The half row says
    that there is more, so there is no scrollbar. At its end the page scrolls on, as usual */
 .show-window {
@@ -249,7 +255,8 @@
   border-radius: 4px;
   color: var(--text);
   text-decoration: none;
-  transition: transform var(--quick) var(--ease), opacity var(--quick) var(--ease);
+  transition: transform var(--quick) var(--ease), opacity var(--quick) var(--ease),
+    box-shadow var(--slow) var(--ease);
 }
 
 .show-card:hover {
@@ -335,6 +342,11 @@
 }
 
 @media (hover: hover) {
+  /* the tile cuts off what is outside it, so the glow around it is its own */
+  .show-card:hover {
+    box-shadow: 0 0 22px var(--neon);
+  }
+
   .show-card:hover::after,
   .clip-card:not(.loading):hover::after,
   .editor:hover::after {
