@@ -92,6 +92,17 @@ def create_app(service, admin_key, cors_origins=None):
     
     
     
+    # the most downloaded clips from every show
+    @app.route("/clips/popular", methods=["GET"])
+    def list_popular_clips_route():
+
+        limit = request.args.get("limit", default=10, type=int)
+        offset = request.args.get("offset", default=0, type=int)
+
+        return jsonify(service.list_popular_clips(limit, offset))
+
+
+
     @app.route("/clips/<int:clip_id>/download", methods=["GET"])
     def download_clip_route(clip_id:int):
 
