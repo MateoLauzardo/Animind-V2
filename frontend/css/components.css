@@ -294,6 +294,59 @@
   }
 }
 
+/* A glowing frame like the ones around the clips in the video, in another colour for every card */
+.card-grid > li,
+.editor {
+  --neon: var(--neon-pink);
+}
+
+.card-grid > li:nth-child(5n + 2),
+.editor:nth-child(5n + 2) {
+  --neon: var(--neon-green);
+}
+
+.card-grid > li:nth-child(5n + 3),
+.editor:nth-child(5n + 3) {
+  --neon: var(--neon-blue);
+}
+
+.card-grid > li:nth-child(5n + 4),
+.editor:nth-child(5n + 4) {
+  --neon: var(--neon-yellow);
+}
+
+.card-grid > li:nth-child(5n + 5),
+.editor:nth-child(5n + 5) {
+  --neon: var(--neon-red);
+}
+
+.show-card::after,
+.clip-card:not(.loading)::after,
+.editor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--neon);
+  border-radius: inherit;
+  box-shadow: 0 0 22px var(--neon), inset 0 0 14px var(--neon);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+}
+
+@media (hover: hover) {
+  .show-card:hover::after,
+  .clip-card:not(.loading):hover::after,
+  .editor:hover::after {
+    opacity: 1;
+  }
+}
+
+.show-card:focus-visible::after,
+.clip-card:has(.clip-open:focus-visible)::after {
+  opacity: 1;
+}
+
 /* only without an image */
 .show-card-title {
   position: absolute;
@@ -849,6 +902,7 @@ html:has(.popup[open]) {
 }
 
 .editor {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;

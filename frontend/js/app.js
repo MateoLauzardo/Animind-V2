@@ -1,5 +1,6 @@
 // Starts the site: shows the right page for the address, and again each time the address changes.
 import { makeAnimeSearchPage } from "./anime-search-page.js";
+import { startBackdrop } from "./backdrop.js";
 import { makeBackLink, makeHeading } from "./elements.js";
 import { makeHomePage } from "./home-page.js";
 import { findPage } from "./router.js";
@@ -46,6 +47,7 @@ function showPage() {
   }
 }
 
+startBackdrop();
 showPage();
 
 // A new address doesn't reload the page, so go back to the top and tell screen readers what opened

@@ -15,6 +15,12 @@
   --on-accent: #0A0A0B;
   --danger: #FF8A80;
   --focus: #7CC4FF;
+  --neon-pink: #FF2BD6; /* the glowing colours of the intro video */
+  --neon-yellow: #E6FF2B;
+  --neon-green: #3DFF7C;
+  --neon-blue: #2BB8FF;
+  --neon-red: #FF2447;
+  --rainbow: var(--neon-pink), var(--neon-red), var(--neon-yellow), var(--neon-green), var(--neon-blue);
   --image-shade: rgb(0 0 0 / 60%); /* behind text on an image. Never lighter */
   --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
   --glow: rgb(255 255 255 / 25%); /* on the show tile under the mouse */
