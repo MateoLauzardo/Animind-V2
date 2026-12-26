@@ -22,6 +22,7 @@ No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 ## To do before the site goes public (Mateo)
 - [ ] Turn on branch protection for main: require a PR and the three CI checks `test`, `frontend` and
       `docker-build`. Off for now, by Mateo's choice on 2026-12-26. Agents still never push to main.
+- [ ] Take `http://localhost:3000` out of the live `CORS_ORIGINS` (#77).
 
 ## Machine setup (Mateo)
 - Python packages are in the repo's .venv, not in the `python` on PATH. Run the checks with
@@ -64,6 +65,10 @@ The lead hands out the slot by message, in the order it is asked for.
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: the first UI batch (PR #99) is merged at a11092f and #52 is closed. Mateo merged it before the
+  review was posted, so the reviewer is checking it now; fixes go in the next batch. Everything else filed for
+  backend and db is merged. Mateo tried a copy of the site against the live API: One Piece, its 15 episodes and
+  playback worked. Waiting on Mateo: the domain for #77, and the local steps for #84. GO.
 - 2026-12-26: merged: #51, #60 pop-up, #63 image search, #64 thumbnail column, #69 popular clips, #71 upload
   limit. The reviewer ran main at 3826113: 330 backend and 122 frontend tests passed, none skipped, CI
   green. ui-coder is on #78, backend-coder on #65. #84 waits for Mateo's hosts file line and test clip. GO.
