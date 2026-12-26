@@ -1,30 +1,14 @@
 // Starts the site: shows the right page for the address, and again each time the address changes.
+import { make, makeHeading } from "./elements.js";
+import { makeHomePage } from "./home-page.js";
 import { findPage } from "./router.js";
 
 const pageArea = document.querySelector("#page");
 
-// textContent, never innerHTML, so text from the address or the API can't become code
-function makeHeading(text) {
-  const heading = document.createElement("h1");
-  heading.className = "page-heading";
-  heading.textContent = text;
-  heading.tabIndex = -1; // lets us move focus here when the page changes
-  return heading;
-}
-
 function makeBackLink() {
-  const link = document.createElement("a");
-  link.className = "back-link";
+  const link = make("a", "back-link", "Back to shows");
   link.href = "#/";
-  link.textContent = "Back to shows";
   return link;
-}
-
-// The shows list goes here in issue #19
-function makeHomePage() {
-  const heading = makeHeading("Collection");
-  heading.classList.add("centred");
-  return { title: "Animind", parts: [heading] };
 }
 
 // The clip grid goes here in issue #20. Until then the slug stands in for the show's title

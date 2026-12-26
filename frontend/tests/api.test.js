@@ -137,3 +137,30 @@ test("a good answer that isn't a list is an error", async () => {
   fakeAnswer('{"shows": []}');
   assert.equal((await getError(getShows)).kind, "failed");
 });
+
+
+//SECTION - the time limit
+
+test("an API that never answers is no-connection when the time is up", async () => {
+  // like the real fetch, it only ends when the signal stops it
+  globalThis.fetch = (address, options) => new Promise((resolve, reject) => {
+    options.signal.addEventListener("abort", () => reject(options.signal.reason));
+  });
+
+  assert.equal((await getError(() => getShows(20))).kind, "no-connection");
+  assert.equal((await getError(() => getClips("one-piece", 20))).kind, "no-connection");
+});
+
+test("an answer that starts but never finishes is no-connection too", async () => {
+  globalThis.fetch = async (address, options) => {
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("["));
+        options.signal.addEventListener("abort", () => controller.error(options.signal.reason));
+      },
+    });
+    return new Response(body, { headers: { "Content-Type": "application/json" } });
+  };
+
+  assert.equal((await getError(() => getShows(20))).kind, "no-connection");
+});

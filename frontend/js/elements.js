@@ -1,0 +1,72 @@
+// Small helpers that build the parts every page uses. They look like docs/STYLE_GUIDE.md through
+// css/components.css. Text always goes in as text, never as HTML, so nothing from the address or the
+// API can become code.
+
+export function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+  return element;
+}
+
+export function makeButton(className, text) {
+  const button = make("button", className, text);
+  button.type = "button";
+  return button;
+}
+
+// The icons are drawn in index.html
+export function makeIcon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `#icon-${name}`);
+  svg.append(use);
+  return svg;
+}
+
+export function makeHeading(text) {
+  const heading = make("h1", "page-heading", text);
+  heading.tabIndex = -1; // lets app.js move focus here when the page changes
+  return heading;
+}
+
+// A thumbnail box. The image only joins it when there is one, and leaves again when it can't load.
+// The empty box is the plain placeholder
+export function makeThumbnail(imageAddress) {
+  const box = make("span", "thumbnail");
+  if (imageAddress) {
+    const image = make("img");
+    image.alt = ""; // the title is always written on or below the image
+    image.loading = "lazy";
+    image.addEventListener("error", () => image.remove());
+    image.src = imageAddress;
+    box.append(image);
+  }
+  return box;
+}
+
+// An empty or error message with one button. onClick runs when the button is clicked
+export function makeMessage(text, buttonText, onClick) {
+  const message = make("div", "message");
+  message.append(make("p", "", text));
+  if (buttonText) {
+    const button = makeButton("button", buttonText);
+    button.addEventListener("click", onClick);
+    message.append(button);
+  }
+  return message;
+}
+
+export function makeErrorMessage(text, buttonText, onClick) {
+  const message = makeMessage(text, buttonText, onClick);
+  message.classList.add("error");
+  message.setAttribute("role", "alert");
+  message.querySelector("p").prepend(makeIcon("error"));
+  return message;
+}

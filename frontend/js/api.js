@@ -1,12 +1,13 @@
 // The one place where the website talks to the API. Every page uses these functions.
-import { API_BASE_URL } from "./config.js";
+import { API_BASE_URL, API_TIME_LIMIT_MS } from "./config.js";
 
 // The API sends only 10 items if we don't ask for more, and never more than 100
 const PAGE_SIZE = 100;
 
 // What went wrong, so a page can choose its message:
 //   "not-found"      the API answered 404
-//   "no-connection"  there was no answer: the API is off, the network is down, or CORS blocked it
+//   "no-connection"  there was no answer: the API is off or too slow, the network is down, or
+//                    CORS blocked it
 //   "failed"         any other error, or an answer we can't read
 // The message is for us, in the browser's console. Visitors see the words from docs/STYLE_GUIDE.md.
 export class ApiError extends Error {
@@ -32,10 +33,13 @@ async function readErrorMessage(response) {
   return `The API answered ${response.status}`;
 }
 
-async function getList(path) {
+async function getList(path, timeLimit) {
+  // stops the request when the time is up, also when the answer has started but never finishes
+  const signal = AbortSignal.timeout(timeLimit);
+
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}?limit=${PAGE_SIZE}`);
+    response = await fetch(`${API_BASE_URL}${path}?limit=${PAGE_SIZE}`, { signal: signal });
   } catch {
     throw new ApiError("no-connection", "The API didn't answer");
   }
@@ -49,6 +53,9 @@ async function getList(path) {
   try {
     list = await response.json();
   } catch {
+    if (signal.aborted) {
+      throw new ApiError("no-connection", "The API didn't finish its answer");
+    }
     throw new ApiError("failed", "The API's answer wasn't JSON", response.status);
   }
   if (!Array.isArray(list)) {
@@ -57,10 +64,11 @@ async function getList(path) {
   return list;
 }
 
-export function getShows() {
-  return getList("/shows");
+// the time limit is only passed in by the tests, so they don't have to wait 10 seconds
+export function getShows(timeLimit = API_TIME_LIMIT_MS) {
+  return getList("/shows", timeLimit);
 }
 
-export function getClips(slug) {
-  return getList(`/shows/${encodeURIComponent(slug)}/clips`);
+export function getClips(slug, timeLimit = API_TIME_LIMIT_MS) {
+  return getList(`/shows/${encodeURIComponent(slug)}/clips`, timeLimit);
 }

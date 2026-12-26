@@ -67,11 +67,23 @@ body {
   color: var(--text);
 }
 
-/* The page area */
+/* The page area: a middle column for the content, with a margin on each side. A part with the class
+   full-width covers the margins too */
 .page {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 32px var(--page-margin) 48px;
+  display: grid;
+  grid-template-columns:
+    minmax(var(--page-margin), 1fr)
+    minmax(0, calc(var(--page-width) - 2 * var(--page-margin)))
+    minmax(var(--page-margin), 1fr);
+  padding: 32px 0 48px;
+}
+
+.page > * {
+  grid-column: 2;
+}
+
+.page > .full-width {
+  grid-column: 1 / -1;
 }
 
 .page-heading {
@@ -94,12 +106,24 @@ body {
 .back-link {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   min-height: 44px;
   color: var(--muted);
 }
 
 .back-link:hover {
   color: var(--text);
+}
+
+/* Home page */
+.show-count {
+  min-height: 1.25rem; /* keeps its place while it is empty */
+  margin: 8px 0 24px;
+  text-align: center;
+}
+
+.controls + .full-width {
+  margin-top: 32px;
 }
 
 @media (max-width: 599px) {
