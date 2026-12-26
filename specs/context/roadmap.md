@@ -21,7 +21,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
 
 ## Phase 1: Shows list and show page
 - **Goal:** a visitor can browse real data from the API.
-- **Lanes:** backend (task 1), ui (tasks 2-8)
+- **Lanes:** backend (task 1), ui (tasks 2-9)
 - **Tasks:**
   1. backend-coder (P1, label `backend`, the first backend issue): `POST /shows` needs the admin key
      (`X-Admin-Key`, 401 `UnauthorizedError` without it), like the other admin routes. Update the
@@ -45,6 +45,9 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
      `MSYS_NO_PATHCONV=1`, or use PowerShell.
   8. ui-coder, right after task 2: a one-page visual style preview built from docs/STYLE_GUIDE.md, for
      Mateo to look at (#23).
+  9. ui-coder, after task 4 (#19) is merged: the hero video at the top of the home page, as in
+     docs/STYLE_GUIDE.md, "Hero video". The issue is filed then. **Needs from Mateo:** the file, copied to
+     `frontend/media/hero.mp4` when the lead says so.
 - **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
   `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
 - **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is

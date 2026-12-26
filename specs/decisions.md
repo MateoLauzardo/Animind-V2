@@ -3,6 +3,15 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **hero video at the top of the home page**, from his own file (Animind_Website.mp4, 5.5
+  MB, 20 seconds), used as it is, with no compression. That includes its "animind.com" ending and the
+  image search scene, which Phase 5 delivers. The whole video shows, never cropped, at most 60% of the
+  window height, on black. Muted, looping, autoplay, with a pause button, a poster, a fallback and no
+  autoplay with reduced motion. It is the one exception to "nothing moves on its own"
+  (docs/STYLE_GUIDE.md).
+- 2026-12-26, Mateo: the hero video is its own Phase 1 issue, filed when #19 is merged. Mateo then copies
+  the file to `frontend/media/hero.mp4`. ui-coder makes the poster from it with the ffmpeg on Mateo's PC;
+  this covers only that one image.
 - 2026-12-26, Mateo: **Mega titles and links supplied**, in specs/context/mega-shows.md. The links may be
   public and committed. Agents never open them or download from them. Mateo supplies a 16:9 image for
   each show later, and about 12 more shows will come. Number 11 is "Cyberpunk: Edgerunners".
