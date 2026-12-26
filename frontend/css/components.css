@@ -194,8 +194,9 @@
   list-style: none;
 }
 
-/* show images read as one wall */
+/* Show images read as one wall. The tiles can be narrower than clip cards, so 3 fit at 768px */
 .card-grid.shows {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 4px;
 }
 

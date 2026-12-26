@@ -104,8 +104,8 @@ export function makeHomePage() {
     "Shows marked Opens on Mega are stored on Mega, which limits free downloads.");
   const problem = make("div"); // the error, when the API can't be reached
 
-  // the grid or a message, across the full width of the window
-  const results = make("div", "full-width show-results");
+  // the grid or a message
+  const results = make("div", "show-results");
   const grid = make("ul", "card-grid shows");
   const items = new Map(); // the grid item of every show, made once
 
