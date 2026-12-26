@@ -1,5 +1,5 @@
-// The moving background behind every page, in the look of Mateo's intro video: white dust, a thin looping
-// line and a few glowing shapes. The shapes move out of the way of the mouse, and a click makes them spin
+// The moving background behind every page, in the look of Mateo's intro video: white dust and a few
+// glowing shapes. The shapes move out of the way of the mouse, and a click makes them spin
 // and sets off sparks. It is one canvas behind the page, so it never gets a click itself. With reduced
 // motion it is drawn once and stands still.
 import { wantsLessMovement } from "./motion.js";
@@ -112,7 +112,6 @@ export function startBackdrop() {
       speedX: (Math.random() - 0.5) * 0.012, speedY: -0.003 - near * 0.012, blink: Math.random() * 6 };
   });
   const sparks = [];
-  const line = { x: 0.5, y: 0.5 }; // the line follows the mouse slowly
   let mouse = null;
   let width = 0;
   let height = 0;
@@ -128,19 +127,6 @@ export function startBackdrop() {
 
   function draw(time) {
     pen.clearRect(0, 0, width, height);
-
-    // the looping line
-    const swing = Math.sin(time * 0.3) * 0.08;
-    pen.globalAlpha = 0.22;
-    pen.strokeStyle = colours.white;
-    pen.lineWidth = 1.2;
-    pen.beginPath();
-    pen.moveTo(-20, height * (0.2 + swing));
-    pen.bezierCurveTo(width * 0.5, height * (0.1 - swing), width * (line.x + 0.25), height * (line.y + 0.4),
-      width * line.x, height * (line.y + 0.12));
-    pen.bezierCurveTo(width * (line.x - 0.25), height * (line.y - 0.2), width * 0.7, height * (0.4 + swing),
-      width + 20, height * (0.8 - swing));
-    pen.stroke();
 
     // near dust moves more than far dust when the page scrolls
     pen.fillStyle = colours.white;
@@ -228,9 +214,6 @@ export function startBackdrop() {
       spark.left -= seconds * 1.1;
     }
     sparks.splice(0, sparks.length, ...sparks.filter((spark) => spark.left > 0));
-    const goal = mouse ? { x: mouse.x / width, y: mouse.y / height } : { x: 0.5, y: 0.5 };
-    line.x += (goal.x - line.x) * seconds;
-    line.y += (goal.y - line.y) * seconds;
     draw(now / 1000);
     requestAnimationFrame(frame);
   }
