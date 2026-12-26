@@ -9,24 +9,17 @@ Each agent takes the next issue of its lane that isn't blocked. The issue has th
 
 | Order | Issue | Lane | What | Blocked by |
 |---|---|---|---|---|
-| 1 | #78 | ui | tiles rise into place when the page opens | |
-| 2 | #52 | ui | smooth search, filter and sort | #78 |
-| 3 | #53 | ui | "Surprise me" button | #52 |
-| 4 | #61 | ui | three-dots menu on clip cards | |
-| 5 | #62 | ui | previous and next in the pop-up | |
-| 6 | #65 | backend | `thumbnail_url` on the clip and show lists | |
-| 7 | #66 | backend | admin routes for thumbnails | #65 |
-| 8 | #67 | ui | thumbnails on the site | #65 |
-| 9 | #68 | backend | frame-grab script, run only by Mateo | #66 |
-| 10 | #70 | backend | clip search | |
-| 11 | #72 | ui | popular clips on the home page | |
-| 12 | #73 | ui | clips in the home page search | #70 |
-| 13 | #74 | ui | every page at every width | #67, #73 |
-| 14 | #75 | ui | accessibility of every page | #74 |
+| 1 | #53 | ui | "Surprise me" button | |
+| 2 | #73 | ui | clips in the home page search | |
+| 3 | #74 | ui | every page at every width | #73 |
+| 4 | #75 | ui | accessibility of every page | #74 |
 
-Only Mateo: #76 (the thumbnails go live, after #66 and #68) and #77 (the site goes public).
+These wait while Mateo asks ui-coder for visual changes directly, or join a batch (AGENTS.md, "UI fast lane").
+
+Only Mateo: #76 (the thumbnails go live; the steps with the admin key wait for HTTPS) and #77 (the site goes
+public).
 Also open: #84, ui-coder tries the pop-up on the local stack once Mateo's test clip is there.
-Merged from this list: #51, #60, #63, #64, #69, #71.
+Merged from this list: #51, #52, #60 to #72, #78, #91.
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
