@@ -45,6 +45,20 @@ test("a card whose image can't load shows its title", () => {
   assert.equal(withClass(card, "show-card-title")[0].textContent, "Fullmetal Alchemist");
 });
 
+test("One Piece's image from the API works like the others, and keeps its label", () => {
+  const card = makeShowCard(fromApi(apiShows[0]));
+  assert.equal(imagesOf(card)[0].src, "http://storage.test/thumbnails/shows/one-piece.jpg");
+  assert.equal(withClass(card, "show-card-title").length, 0);
+  assert.equal(withClass(card, "hidden-text")[0].textContent, "One Piece");
+  assert.equal(withClass(card, "show-card-label")[0].textContent, "Watch here");
+
+  // the link has expired
+  imagesOf(card)[0].dispatchEvent(new Event("error"));
+  assert.equal(imagesOf(card).length, 0);
+  assert.equal(withClass(card, "show-card-title")[0].textContent, "One Piece");
+  assert.equal(withClass(card, "show-card-label")[0].textContent, "Watch here");
+});
+
 
 //SECTION - where a card goes
 

@@ -3,7 +3,7 @@
 // From Mateo: 15 episodes with clip ids 1-15, and clip 12 is Episode 25, about 399 MiB.
 // Made up for tests: every other title and size, and all durations, download counts, file keys and
 // thumbnail addresses.
-// thumbnail_url comes in Phase 3. Until then the API leaves it out, and it can also be null.
+// thumbnail_url is null for a clip without an image.
 
 const MIB = 1024 * 1024;
 
