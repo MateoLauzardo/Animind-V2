@@ -83,7 +83,8 @@ Docker or the disk is full.
 
 ## Messages
 Anyone may message anyone. Run ListAgents and use the full session name it prints. Message the lead
-only for a decision, a question for Mateo, a blocker or the test slot. Read specs/now.md before asking what's going on.
+only for a decision, a question for Mateo, a blocker or the test slot. Read specs/now.md before asking
+what's going on.
 
 ## Loop
 Run /loop so you keep going. Hold when specs/now.md says HOLD or PAUSED: push your work, comment
