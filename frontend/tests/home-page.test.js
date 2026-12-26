@@ -53,6 +53,20 @@ async function openHomePage() {
 }
 
 
+//SECTION - the chips
+
+test("every filter and sort chip has a check mark for when it is chosen", () => {
+  const root = fakeDocument.createElement("main");
+  root.append(...makeHomePage().parts);
+  const chips = findAll(root, (part) => part.className === "chip");
+  assert.equal(chips.length, 5);
+  for (const chip of chips) {
+    const [use] = findAll(chip, (part) => part.tag === "use");
+    assert.equal(use.attributes.href, "#icon-check", chip.textContent);
+  }
+});
+
+
 //SECTION - the tiles are kept
 
 test("searching naruto leaves Naruto and Naruto Shippuden, the same tiles as before", async () => {

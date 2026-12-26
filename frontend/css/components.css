@@ -232,6 +232,18 @@
   color: var(--on-accent);
 }
 
+/* the check mark means the choice isn't shown by colour alone */
+.chip .icon {
+  display: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+}
+
+.chip:has(input:checked) .icon {
+  display: block;
+}
+
 .chip:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

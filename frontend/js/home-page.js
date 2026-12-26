@@ -82,7 +82,7 @@ function makeChips(name, choices, onChange) {
     input.value = choice;
     input.checked = choice === choices[0];
     input.addEventListener("change", onChange);
-    chip.append(input, choice);
+    chip.append(input, makeIcon("check"), choice); // only visible on the chosen one
     group.append(chip);
     inputs.push(input);
   }
