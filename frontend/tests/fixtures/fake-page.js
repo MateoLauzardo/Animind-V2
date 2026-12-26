@@ -61,10 +61,14 @@ function makeFakeElement(tag) {
       element.dispatchEvent(new Event("close"));
     }
   };
+  element.value = ""; // an input
   // a video
   element.pause = () => { element.paused = true; };
   element.load = () => {};
 
+  Object.defineProperty(element, "firstElementChild", {
+    get: () => element.children.find((child) => typeof child !== "string") ?? null,
+  });
   Object.defineProperty(element, "textContent", {
     get: () => element.children
       .map((child) => (typeof child === "string" ? child : child.textContent)).join(""),

@@ -10,6 +10,7 @@ import { makeShowCard } from "./show-card.js";
 import { makeRise } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 import { makeShowWindow } from "./show-window.js";
+import { slideTiles } from "./slide.js";
 
 const ORDERS = ["A to Z", "Z to A"];
 const LOADING_CARDS = 10; // two rows on a wide window
@@ -167,9 +168,11 @@ export function makeHomePage() {
 
   // after a new search, filter or sort. A show that arrives late leaves the grid where it is
   function showNewMatches() {
-    showMatches();
-    showWindow.goToTop();
-    rise.update();
+    slideTiles(grid, showWindow.box, () => {
+      showMatches();
+      showWindow.goToTop();
+      rise.update();
+    });
   }
 
   function leave() {
@@ -197,8 +200,10 @@ export function makeHomePage() {
         load();
       }));
     }
-    showMatches();
-    rise.update();
+    slideTiles(grid, showWindow.box, () => {
+      showMatches();
+      rise.update();
+    });
   }
 
   load();
