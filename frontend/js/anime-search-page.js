@@ -1,6 +1,9 @@
 // The page where a visitor chooses a screenshot, and trace.moe guesses which anime it comes from.
-import { make, makeButton, makeErrorMessage, makeHeading, makeMessage } from "./elements.js";
+import { burst } from "./backdrop.js";
+import { make, makeButton, makeErrorMessage, makeMessage } from "./elements.js";
 import { EASE, wantsLessMovement } from "./motion.js";
+import { makePixelHeading } from "./pixel-text.js";
+import { followPointer } from "./tilt.js";
 import { searchImage } from "./trace-moe.js";
 
 const MESSAGES = {
@@ -59,14 +62,20 @@ export function makeAnimeSearchPage() {
   let searching = false;
   const left = new AbortController(); // stops a search when the visitor goes to another page
 
+  // the box leans towards the mouse, and the stage around it stands still
+  const stage = make("div", "image-stage");
   const box = make("div", "image-box");
+  stage.append(box);
+  followPointer(box);
   const input = make("input");
   input.type = "file";
   input.accept = "image/*";
   input.hidden = true;
   const chooseButton = makeButton("button", "Choose an image");
   const preview = make("div", "image-preview");
-  preview.append(make("p", "details", "Drop an image anywhere on this page, paste one, or choose one."));
+  const plus = make("div", "image-plus"); // the glowing plus from the intro video
+  plus.setAttribute("aria-hidden", "true");
+  preview.append(plus, make("p", "details", "Drop an image anywhere on this page, paste one, or choose one."));
   box.append(preview, chooseButton);
 
   const searchButton = makeButton("button main", "Search");
@@ -127,6 +136,10 @@ export function makeAnimeSearchPage() {
     }
     bringIn(answer, "translateY(24px)", 400);
     sureBar.fill();
+    if (result.sure) {
+      const place = answer.getBoundingClientRect();
+      burst(place.left, place.top, place.width, place.height);
+    }
   }
 
   async function search() {
@@ -196,7 +209,7 @@ export function makeAnimeSearchPage() {
   const form = make("div", "image-search");
   form.append(
     make("p", "", "Choose a screenshot to find out which anime, episode and moment it comes from."),
-    box,
+    stage,
     input,
     make("p", "details",
       "Your image is sent to trace.moe, which guesses the anime. It is not sent to us."),
@@ -204,7 +217,7 @@ export function makeAnimeSearchPage() {
     results);
   return {
     title: "Anime search - Animind",
-    parts: [makeHeading("Anime search"), form],
+    parts: [makePixelHeading("Anime search"), form],
     leave: leave,
   };
 }

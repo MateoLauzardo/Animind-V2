@@ -823,9 +823,12 @@ html:has(.popup[open]) {
 /* Anime search page */
 .image-search {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 16px;
-  margin-top: 8px;
+  width: 100%;
+  max-width: 800px;
+  margin: 8px auto 0;
+  text-align: center;
 }
 
 .image-search > p,
@@ -833,47 +836,109 @@ html:has(.popup[open]) {
   margin: 0;
 }
 
+.image-stage {
+  width: 100%;
+  margin: 16px 0;
+}
+
+/* A black box in a frame of moving neon colours. --around turns the colours */
+@property --around {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
 .image-box {
+  position: relative;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 16px;
-  width: 100%;
-  min-height: 320px;
-  padding: 24px;
-  border: 2px dashed var(--control);
-  border-radius: 10px;
+  min-height: 360px;
+  padding: 32px 24px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    conic-gradient(from var(--around), var(--rainbow), var(--neon-pink)) border-box;
+  box-shadow: 0 0 28px -6px var(--neon-pink);
   cursor: pointer;
-  transition: background-color var(--slow) var(--ease), border-color var(--slow) var(--ease),
-    transform var(--slow) var(--ease);
+  animation: around 9s linear infinite;
+  transition: box-shadow var(--slow) var(--ease), transform var(--slow) var(--ease);
 }
 
-.image-box.chosen {
-  border-style: solid;
-  border-color: var(--line);
+@keyframes around {
+  to { --around: 360deg; }
 }
 
-.image-box:not(.searching):hover,
+/* half as much as a show tile, because this one is much bigger. js/tilt.js */
+.image-box:hover {
+  box-shadow: 0 0 44px -4px var(--neon-blue);
+  transform: perspective(1200px) rotateX(calc(var(--turn-x, 0deg) / 2)) rotateY(calc(var(--turn-y, 0deg) / 2));
+}
+
 .image-box.dragging {
-  border-color: var(--accent);
-  background: var(--surface);
-}
-
-.image-box.dragging {
-  transform: scale(1.02);
+  box-shadow: 0 0 70px var(--neon-green);
+  transform: scale(1.03);
+  animation-duration: 2s;
 }
 
 .image-box.searching {
+  box-shadow: 0 0 60px var(--neon-pink);
   cursor: default;
+  animation-duration: 1.5s;
 }
 
-/* a light that goes down over the image while the search runs */
+/* The glowing plus turns slowly, and opens up under the mouse or an image */
+.image-plus {
+  width: 96px;
+  height: 96px;
+  margin: 8px auto 24px;
+  filter: drop-shadow(0 0 16px var(--neon-blue));
+  animation: turn 14s linear infinite;
+  transition: scale var(--slow) var(--ease);
+}
+
+.image-plus::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: conic-gradient(var(--rainbow), var(--neon-pink));
+  clip-path: polygon(39% 0, 61% 0, 61% 39%, 100% 39%, 100% 61%, 61% 61%, 61% 100%, 39% 100%, 39% 61%,
+    0 61%, 0 39%, 39% 39%);
+}
+
+.image-box:hover .image-plus {
+  scale: 1.15;
+}
+
+.image-box.dragging .image-plus {
+  scale: 1.5;
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+.image-preview {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.image-box.chosen .image-preview {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* a line of light goes down over the image while the search runs */
 .image-box.searching .image-preview::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-bottom: 2px solid var(--accent);
-  background: linear-gradient(transparent 60%, var(--glow));
+  border-bottom: 3px solid var(--neon-green);
+  background: linear-gradient(transparent 55%, var(--neon-green));
+  opacity: 0.7;
   animation: scan 1400ms linear infinite;
 }
 
@@ -882,23 +947,26 @@ html:has(.popup[open]) {
   to { transform: translateY(0); }
 }
 
-.image-preview {
-  position: relative;
-  overflow: hidden;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
 /* the whole image, whatever its shape */
 .image-preview img {
   display: block;
   max-width: 100%;
   max-height: 360px;
-  border-radius: 4px;
 }
 
 .image-preview p {
   margin: 0;
+}
+
+.image-search > .button {
+  min-width: 200px;
+  border-radius: 22px;
+  transition: background-color var(--quick) var(--ease), box-shadow var(--slow) var(--ease);
+}
+
+/* there is an image, so this is the next step */
+.image-stage:has(.chosen:not(.searching)) ~ .button.main {
+  box-shadow: 0 0 28px var(--neon-blue);
 }
 
 .search-results {
@@ -906,38 +974,39 @@ html:has(.popup[open]) {
 }
 
 .search-results .message {
-  justify-items: start;
   padding: 16px 0;
 }
 
 .search-result {
   display: grid;
   gap: 8px;
-  padding: 24px;
+  padding: 32px 24px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--surface);
 }
 
+.search-result .popup-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+}
+
 .sure-bar {
-  height: 6px;
+  height: 8px;
   margin-top: 8px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--raised);
 }
 
 .sure-bar-filled {
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--rainbow));
   transform-origin: left;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-box {
-    transition: none;
-  }
-
+  .image-box:hover,
   .image-box.dragging {
     transform: none;
   }
