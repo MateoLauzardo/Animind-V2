@@ -234,15 +234,18 @@
   outline-offset: 2px;
 }
 
-/* Words in pixel letters (js/pixel-text.js). The height is a multiple of their 7 rows, so they stay sharp */
+/* Words in pixel letters (js/pixel-text.js). The thin edge makes them bolder */
 .pixel-text {
   display: block;
-  height: 21px;
+  height: 24px;
+  overflow: visible;
   fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.35;
 }
 
 .chip .pixel-text {
-  height: 7px;
+  height: 9px;
 }
 
 .page-heading .pixel-text {

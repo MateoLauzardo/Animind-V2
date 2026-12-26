@@ -143,7 +143,7 @@ function makeChips(area, name, choices) {
     input.value = choice;
     input.checked = choice === choices[0];
     input.addEventListener("change", showMatches);
-    chip.append(input, makeIcon("check"), choice);
+    chip.append(input, choice);
     find(area).append(chip);
   }
 }
