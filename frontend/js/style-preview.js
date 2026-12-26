@@ -1,8 +1,9 @@
 // Fills in style-preview.html, the page where Mateo checks the look. The site itself never loads this.
 // It uses the test data and never calls the API. The real pages get their own code in their own issues;
-// what they share with this page is the CSS.
+// what they share with this page is the CSS and the words on a clip.
 import { shows } from "../tests/fixtures/shows.js";
 import { onePieceClips } from "../tests/fixtures/one-piece-clips.js";
+import { clipButtonName, downloadsText, durationText, sizeText } from "./clip-text.js";
 
 const find = (selector) => document.querySelector(selector);
 
@@ -208,24 +209,6 @@ function startShows() {
 
 //SECTION - clip cards and their menu
 
-function sizeText(bytes) {
-  return `${Math.round(bytes / 1024 / 1024)} MiB`;
-}
-
-function durationText(seconds) {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const rest = String(seconds % 60).padStart(2, "0");
-  if (hours > 0) {
-    return `${hours}:${String(minutes).padStart(2, "0")}:${rest}`;
-  }
-  return `${minutes}:${rest}`;
-}
-
-function downloadsText(count) {
-  return count === 1 ? "1 download" : `${count} downloads`;
-}
-
 let openMenu = null; // the clip menu that is open now, if there is one
 
 function closeMenu() {
@@ -302,6 +285,7 @@ function makeMenu(clip) {
 function makeClipCard(clip, picture) {
   const card = make("li", "clip-card");
   const open = makeButton("clip-open");
+  open.setAttribute("aria-label", clipButtonName(clip));
 
   const thumbnail = make("span", "thumbnail");
   if (picture) {
