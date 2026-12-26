@@ -5,18 +5,21 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. Data and image files for the 38 Mega shows: title, image (16:9, about 800px wide, under 150 KB), Mega link. The Mega-shows issue isn't filed until they are here.
+1. Images for the Mega shows (16:9, about 800px wide, under 150 KB each), and about 12 more shows. The Mega-shows issue isn't filed until the images are here.
 2. Branch protection on main is off. Default: agents still never push to main.
-3. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
-4. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
-5. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+3. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
+4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 
 ## Log
+- [done, Mateo: "Cyberpunk: Edgerunners"] 2026-12-26, lead: title of Mega show 11.
+- [done, in specs/context/mega-shows.md] 2026-12-26, Mateo: titles and links of 26 shows supplied.
+- [done, Mateo redeployed and checked it] 2026-12-26, backend-coder (#25): Mateo redeploys the API after PR #22 (#14) is merged. Until then
+  the live `POST /shows` still works without the admin key. After it, creating shows needs `X-Admin-Key`.
 - [done, Mateo: white accent, keep the rest as written] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
   wide 16:9, cropped to fit (decisions.md). Accent colour: amber `#FFB23E` on near-black. Logo and fonts: none, so "Animind" as
   plain text in the visitor's system font. Screenshots: the layout follows the written description.
   Then Mateo approves the guide as a whole; that one has no default.
-- [open] 2026-12-26, ui-coder (#2): Mateo adds `http://localhost:3000` to CORS_ORIGINS in his .env and
+- [done, ui-coder saw the local API accept it] 2026-12-26, ui-coder (#2): Mateo adds `http://localhost:3000` to CORS_ORIGINS in his .env and
   restarts the API, so the site can call it. Default: the site is built against fixtures until then.
 - [done, in decisions.md] 2026-12-26, Mateo (#2): frontend stack approved.
 - [done, Mateo: yes, no rows] 2026-12-26, lead (no issue): each Mega show was going to be a row in `shows` so it could have a
@@ -41,7 +44,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
   `http://minio:9000`, so preview and download links should carry a name that only works inside
   Docker. Read from the code, not confirmed by running it. Mateo: add `127.0.0.1 minio` to the
   Windows hosts file? No code change. Local stack only. Default: nothing changes; needed by Phase 2.
-- [open] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
+- [done, Mateo: leave it as it is] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
   Non-negotiable 9 requires of every migration. Mateo: add one? Default: leave it as it is.
 - [open] 2026-12-26, lead (no issue): GitHub shows main as not protected. Mateo: turn on branch
   protection (require a PR and CI). Default: agents still never push to main.
