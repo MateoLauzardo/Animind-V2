@@ -233,8 +233,9 @@ same shape. No stock picture and no broken-image icon.
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
 - **Page opens** (Mateo, 2026-12-26, #78): the show tiles in view fade in and rise about 24px, once, with a
-  short stagger, all within about 600ms (Tentative). Not again after a search, a filter, a sort or
-  scrolling. With reduced motion they are simply there.
+  short stagger, all within about 600ms (Tentative). Tiles further down do the same the first time
+  the visitor scrolls to them (Tentative, #91). Each tile does it once: not again after a search, a filter
+  or a sort. With reduced motion they are simply there.
 - **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
   ones fade in, 200ms. The results, the count and clicks never wait for it.
 - With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes

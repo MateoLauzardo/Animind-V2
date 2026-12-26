@@ -213,6 +213,11 @@
   scrollbar-width: none;
 }
 
+/* a tile of the last row that rises from below doesn't make the grid longer */
+.show-window > .card-grid {
+  overflow: clip;
+}
+
 .show-window::-webkit-scrollbar {
   display: none; /* for browsers that don't know scrollbar-width */
 }
@@ -597,6 +602,20 @@ html:has(.popup[open]) {
 .popup-bottom {
   flex-wrap: wrap;
   padding: 16px;
+}
+
+/* Previous and Next stay in the same place, whatever the text and the button after them say */
+.popup-steps {
+  display: flex;
+  gap: 8px;
+}
+
+.popup-bottom .details {
+  margin-right: auto;
+}
+
+.popup-bottom .main {
+  margin-left: auto; /* also on its own line, on a narrow screen */
 }
 
 .popup-title {

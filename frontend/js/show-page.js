@@ -75,10 +75,11 @@ export function makeShowPage(slug) {
   const count = make("p", "details clip-count");
   count.setAttribute("aria-live", "polite");
   const results = make("div");
+  const clipButtons = new Map(); // the button of every clip, in the order of the grid
   let popup = null;
 
   function openPopup(clip, button) {
-    popup = openClipPopup(clip, button);
+    popup = openClipPopup(clip, button, [...clipButtons.keys()], (other) => clipButtons.get(other));
   }
 
   // the pop-up lies over every page, so it closes when the address changes
@@ -107,7 +108,9 @@ export function makeShowPage(slug) {
     count.textContent = clipCountText(clips.length);
     const grid = make("ul", "card-grid");
     for (const clip of clips) {
-      grid.append(makeClipCard(clip, openPopup));
+      const card = makeClipCard(clip, openPopup);
+      clipButtons.set(clip, card.querySelector(".clip-open"));
+      grid.append(card);
     }
     results.replaceChildren(grid);
   }

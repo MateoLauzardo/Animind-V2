@@ -109,6 +109,24 @@ class PostgresShowRepository(ShowRepository):
                 return shows
 
 
+    # saves which image belongs to the show, a new key replaces the old one
+    def set_thumbnail(self, show_id, thumbnail_key):
+
+        with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
+            with conn.cursor() as cur:
+
+                cur.execute(
+                    "UPDATE shows SET thumbnail_key = %s WHERE id = %s RETURNING *", (thumbnail_key, show_id)
+                )
+
+                show = cur.fetchone()
+
+                if show is None:
+                    raise ShowNotFoundError(show_id)
+
+                return show
+
+
 
 
 
@@ -265,6 +283,25 @@ class PostgresClipRepository(ClipRepository):
                 if clip is None:
                     raise ClipNotFoundError(clip_id)
 
+
+                return clip
+
+
+
+    # saves which image belongs to the clip, a new key replaces the old one
+    def set_thumbnail(self, clip_id, thumbnail_key):
+
+        with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
+            with conn.cursor() as cur:
+
+                cur.execute(
+                    "UPDATE clips SET thumbnail_key = %s WHERE id = %s RETURNING *", (thumbnail_key, clip_id)
+                )
+
+                clip = cur.fetchone()
+
+                if clip is None:
+                    raise ClipNotFoundError(clip_id)
 
                 return clip
 

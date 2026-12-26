@@ -7,7 +7,7 @@ import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
-import { riseOnce } from "./rise.js";
+import { makeRise } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 import { makeShowWindow } from "./show-window.js";
 
@@ -118,6 +118,7 @@ export function makeHomePage() {
   const results = make("div", "show-results");
   const showWindow = makeShowWindow(keptPlace);
   const grid = make("ul", "card-grid shows");
+  const rise = makeRise(grid, showWindow.box);
   const items = new Map(); // the grid item of every show, made once
 
   function itemOf(show) {
@@ -168,10 +169,12 @@ export function makeHomePage() {
   function showNewMatches() {
     showMatches();
     showWindow.goToTop();
+    rise.update();
   }
 
   function leave() {
     hero.stop();
+    rise.stop();
     // coming back starts with an empty search, so the place only fits if that is how it was left
     const unchanged = search.input.value === "" && filter.isFirst() && sort.isFirst();
     keptPlace = unchanged ? showWindow.box.scrollTop : 0;
@@ -195,10 +198,11 @@ export function makeHomePage() {
       }));
     }
     showMatches();
+    rise.update();
   }
 
   load();
-  riseOnce(grid, showWindow.box); // the shows from Mega are in the grid by now
+  rise.start(); // the shows from Mega are in the grid by now
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results,
