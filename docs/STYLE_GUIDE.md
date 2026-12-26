@@ -144,8 +144,8 @@ thing on the site that moves on its own.
 `grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))`, used for both shows and
 clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 24px apart, or 16px
 under 600px wide, because they have text below the image. A page never scrolls sideways.
-For shows the smallest tile is 270px (Tentative), so the images are bigger: 4 per row at 1440px and wider,
-2 at 768px and 1 on a phone.
+For shows the smallest tile is 220px instead of 240px (Tentative), so the column still fits 3 tiles per
+row at 768px, and 5 at 1440px and wider.
 
 **Scroll window** (Mateo, 2026-12-26, #56): the show grid sits in a window about two and a half rows high,
 at most 70% of the browser window, and scrolls inside it (Tentative sizes). The rows at the edges are cut off,
