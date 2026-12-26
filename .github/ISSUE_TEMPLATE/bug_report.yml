@@ -1,0 +1,32 @@
+name: Bug
+description: Something the app does wrong.
+title: "fix(<area>): "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Start with who wrote it, for example "From Mateo's reviewer agent." No private customer data here.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Exact steps or commands.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: Example or test data
+      description: The test example involved, if any.

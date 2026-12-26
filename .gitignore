@@ -6,3 +6,10 @@ __pycache__/
 htmlcov/
 .pytest_cache/
 .ruff_cache/
+
+# agent crew: local launchers, screenshots, frontend packages
+start-crew.ps1
+launch-agent.ps1
+.screenshots/
+frontend/.screenshots/
+node_modules/

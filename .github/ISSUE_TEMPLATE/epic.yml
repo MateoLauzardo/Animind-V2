@@ -1,0 +1,34 @@
+name: Epic
+description: One roadmap phase for one lane (specs/context/roadmap.md).
+title: "epic(<lane>): Phase <n>: "
+labels: ["type:task"]
+body:
+  - type: markdown
+    attributes:
+      value: Start with who wrote it, for example "From Mateo's lead agent."
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the phase proves, from specs/context/roadmap.md.
+    validations:
+      required: true
+  - type: textarea
+    id: realjob
+    attributes:
+      label: Real-example tests
+      description: The phase's real-example tests and their numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Issues
+      description: The technical task issues under this epic.
+  - type: input
+    id: done
+    attributes:
+      label: Done when
+      description: One line, from the roadmap.
+    validations:
+      required: true

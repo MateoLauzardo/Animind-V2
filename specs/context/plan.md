@@ -1,0 +1,97 @@
+# Plan
+
+The source of truth for what Animind does. Agents never change a "Still to decide" item; only Mateo
+settles one, recorded in specs/decisions.md.
+
+## What it does, step by step
+1. **Shows list:** the site calls `GET /shows` and shows every show, stored and Mega.
+2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
+   grid of clips.
+3. **Pop-up:** clicking a clip asks for a fresh preview link and plays it in a `<video controls>`.
+4. **Download:** the Download button asks for a download link and navigates to it. This counts one
+   download.
+5. **Mega show:** a link or button opens the show's Mega folder page. It has no show page or episode
+   list on our site.
+
+## The API today
+The base URL is one config value. Local default: `http://localhost:5000`.
+
+| Route | Returns | Notes |
+|---|---|---|
+| `GET /shows` | `[{id, slug, thumbnail_key, title}]` | `thumbnail_key` is empty today |
+| `GET /shows/<slug>/clips` | `[{id, show_id, title, file_key, size_bytes, duration_seconds, download_count, status}]` | Approved clips only. `duration_seconds` may be null. No thumbnail field yet |
+| `GET /clips/<id>/preview-url` | `{"url": "..."}` | Temporary S3 link, valid about 1 hour. Ask for a fresh one each time a pop-up opens. Doesn't count a download |
+| `GET /clips/<id>/download-url` | `{"url": "..."}` | Counts a download, and the link saves the file. Call it only when the visitor clicks Download |
+| `POST /shows/<slug>/clips` | the new clip | Form fields `title` and `file`. Starts pending. Not used by the site in the first phases |
+
+Admin routes (`X-Admin-Key` header, never used by the site): `DELETE /clips/<id>`,
+`POST /clips/<id>/approve`, `GET /admin/clips/pending`, `POST /admin/clips/register` (JSON
+`show_slug`, `title`, `storage_key`).
+
+**Paging:** both lists take `?limit=` and `?offset=`. The default is **10** and the maximum is 100,
+so the 15 One Piece episodes don't fit on a default page. The show page requests `?limit=100`. The
+response has no total: a page shorter than `limit` is the last one. No backend change now; raising the
+maximum is a Tentative backlog item (roadmap.md, Backlog).
+
+**Errors:** `{"error": "..."}` with 400, 401, 404 or 413. An unknown address or a crash (500) gives
+Flask's HTML page instead, so the frontend must not assume an error body is JSON.
+
+**Limits:** uploads up to 100 MB. Lists are cached for 60 seconds.
+
+**Don't use `GET /clips/<id>/download`.** It loads the whole video into the API's memory, and the
+container has 512 MB. Use `download-url`.
+
+**CORS:** the API allows another website only if its address is in the `CORS_ORIGINS` setting. Mateo
+adds his local dev address to his own .env; agents never touch .env. The live API is HTTP only, so a
+site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in front of it.
+
+## Mega shows
+- Not stored by us. Mateo supplies the links; agents never invent them.
+- Each Mega show has one link or button that opens its Mega folder page. Nothing from Mega plays or is
+  listed on our site.
+- Mega limits free visitors' downloads, so show a plain message about it.
+
+## Proposed API additions
+All **Tentative**. The lead and Mateo settle them in decisions.md before any code.
+- **`thumbnail_url`** (string or null): a temporary S3 link, added to every show in `GET /shows` and
+  every clip in `GET /shows/<slug>/clips`. The frontend codes against fixtures with this field until
+  the backend PR merges, and treats a missing field as null.
+- **Show poster:** use the existing `shows.thumbnail_key`. New admin route to set it.
+- **Clip thumbnail:** new nullable column `clips.thumbnail_key` (migration), plus an admin route to
+  set it.
+- **Later phases:** search, popular clips (order by `download_count`), upload rate limiting.
+
+To settle in the contract: the paths and JSON bodies of the two admin routes, which image types are
+allowed, and whether deleting a clip also deletes its thumbnail file.
+
+## Rules and settings
+| Setting | Default | Source | Tentative? |
+|---|---|---|---|
+| API base URL (frontend) | `http://localhost:5000`, one config value | Mateo | no |
+| Maximum page size | 100 | app/validation.py | no |
+| Upload limit | 100 MB | app/service.py | no |
+| Temporary link lifetime | 1 hour | app/s3_storage.py | no |
+| List cache time | 60 seconds | app/service.py | no |
+| Allowed websites | `CORS_ORIGINS`, empty means none | app/config.py | no |
+
+## Real examples (answer key)
+Live data, for reference and fixtures only. Agents never call the live API.
+
+| Example | Expected result | Source |
+|---|---|---|
+| Show `one-piece` | 15 episodes, clip ids 1-15 | Mateo |
+| Clip 12 | Episode 25, about 399 MiB | Mateo |
+
+## Still to decide
+Mateo decides. Until then agents use the default, marked Tentative.
+1. **Frontend stack.** Default: plain HTML/CSS/JavaScript with no build step (matches the current
+   site and GitHub Pages).
+2. **Look and structure.** No default: ask Mateo for references before building any visuals.
+3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
+   handles hosting and HTTPS.
+4. **Where the Mega link list lives.** Default: a data file in frontend/ that Mateo provides.
+5. **How thumbnails are made.** Default: Mateo makes them on his own PC with ffmpeg, uploads the
+   images to S3 and registers them through the new admin route. The API does not run ffmpeg (keeps
+   the image and memory small).
+6. **Visitor upload page.** Default: not in this task.
+7. **How upload rate limiting works.** Default: a counter in Redis that fails open like the cache.

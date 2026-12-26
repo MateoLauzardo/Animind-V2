@@ -1,0 +1,92 @@
+# Roadmap
+
+Phases in order. The lead files issues for the current phase only, about one per numbered task.
+Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
+
+## Phase 0: Setup
+- **Goal:** everything Mateo must decide first is asked and written down.
+- **Lanes:** lead, ui (questions only, no code)
+- **Tasks:**
+  1. ui-coder: ask Mateo for design references (sites, images, what he likes about each).
+  2. ui-coder: propose the frontend stack, with its install, test and run commands and a dev URL.
+  3. lead: draft the thumbnail contract from plan.md ("Proposed API additions") for Mateo's approval.
+  4. lead: record the answers in decisions.md. ui-coder drafts docs/STYLE_GUIDE.md from the
+     references, and Mateo approves it.
+  5. lead: add the frontend commands to AGENTS.md. ui-coder sets the dev URL and theme key in
+     tooling/shoot.py.
+- **Real-example test:** none.
+- **Done when:** the stack, the style guide and the thumbnail contract are approved in decisions.md.
+
+## Phase 1: Shows list and show page
+- **Goal:** a visitor can browse real data from the API.
+- **Lanes:** ui
+- **Tasks:**
+  1. Create frontend/ with one config value for the API base URL and fixtures in the real API shapes
+     (including `thumbnail_url`, which may be null).
+  2. API client: lists, paging, and one way to report errors, including error bodies that aren't JSON.
+  3. Shows list page, with loading, empty and error states and a placeholder for a missing poster.
+  4. Show page with the clip grid, requesting `?limit=100`: title, size, duration (may be null) and download count. Same
+     three states, plus "show not found" for a 404.
+- **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10.
+- **Done when:** both pages work against the local API and against fixtures.
+
+## Phase 2: Clip pop-up
+- **Goal:** a visitor can watch and download a clip.
+- **Lanes:** ui
+- **Tasks:**
+  1. Pop-up with `<video controls>`. It asks for a fresh preview link on every open and stops the
+     video on close. Closes with Escape, and keyboard focus stays inside while it is open.
+  2. Download button: calls `download-url` only on click, once per click, then navigates to the link.
+  3. Error states: clip not found, the link can't be fetched, the video won't play or its link expired.
+- **Real-example test:** with clip 12 (Episode 25) in fixtures, opening the pop-up makes no
+  `download-url` call and one click on Download makes exactly one.
+- **Done when:** preview and download work against the local stack.
+
+## Phase 3: Thumbnails
+- **Goal:** shows and clips have images.
+- **Lanes:** db, then backend, then ui. Needs the approved contract.
+- **Tasks:**
+  1. db-coder: add the nullable `clips.thumbnail_key` in a migration file and in schema.sql, with the
+     undo in a comment and database tests. Nothing for shows: the column exists.
+  2. backend-coder: `thumbnail_url` on both lists, null when there is no key.
+  3. backend-coder: admin routes to set a show's poster and a clip's thumbnail. They need the admin
+     key, check that the file is in storage, and clear the cached lists.
+  4. ui-coder: show the images, and a placeholder when the value is null or the image fails to load.
+- **Needs from Mateo:** run the migration on the local animind database and on RDS before deploying
+  the new API; make and upload the images.
+- **Real-example test:** One Piece in the local stack or a fixture: a clip with a thumbnail returns a
+  link, one without returns null, and all 15 still list.
+- **Done when:** the thumbnails show on both pages and the old API code still works on the new database.
+
+## Phase 4: Mega shows
+- **Goal:** shows we don't store sit next to the ones we do.
+- **Lanes:** ui. Needs the data file from Mateo.
+- **Tasks:**
+  1. A data file with the Mega links, filled in by Mateo.
+  2. A link or button per show that opens its Mega folder page, with a plain message that Mega limits
+     free downloads.
+- **Real-example test:** one show from Mateo's file opens the right Mega folder page.
+- **Done when:** every show in the data file opens its Mega folder and no link was made up.
+
+## Phase 5: Polish and stretch
+- **Goal:** ready for the public, plus backend extras one at a time.
+- **Lanes:** ui, backend, db if an item needs it
+- **Frontend tasks:**
+  1. Responsive check at 768px on every page.
+  2. Light and dark mode on every page.
+  3. Accessibility: keyboard use, focus, labels, contrast, image alt text.
+  4. Add a frontend job to the existing CI (shared file; the two existing jobs stay as they are).
+- **Backend tasks, one at a time, each with its contract in decisions.md first:**
+  1. Search.
+  2. Popular clips, ordered by `download_count`.
+  3. Rate limiting for uploads.
+
+  Each one that visitors see gets a ui issue after its backend PR merges.
+- **Real-example test:** searching the One Piece data for "Episode 25" finds clip 12.
+- **Done when:** the four frontend tasks are merged and Mateo has accepted or dropped each backend item.
+
+## Backlog
+Not in a phase. Not filed until its condition is true.
+- **Tentative, `backend`, P2:** raise the maximum page size (`MAX_PAGE_SIZE` in app/validation.py,
+  100 today), only if a show passes 100 clips. With tests in Mateo's style (AGENTS.md,
+  Non-negotiable 7).

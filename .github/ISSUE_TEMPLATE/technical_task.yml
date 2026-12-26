@@ -1,0 +1,50 @@
+name: Technical task
+description: One piece of work for one lane, small enough for one PR.
+title: "<lane>: "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with who wrote it, for example "From Mateo's lead agent."
+        Check it against specs/context/plan.md: every rule value comes from a setting, and nothing answers a "Still to decide" item.
+  - type: textarea
+    id: what
+    attributes:
+      label: What to build
+      description: A few lines.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files to touch
+      description: The lane's folders. List any shared file separately, marked "Shared" (AGENTS.md Owners).
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: A short numbered list.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests needed
+      description: Real-example numbers from specs/context/plan.md, and the fakes needed for parts not merged yet.
+    validations:
+      required: true
+  - type: textarea
+    id: tentative
+    attributes:
+      label: Tentative values
+      description: Configurable defaults for any "Still to decide" item, marked Tentative.
+  - type: input
+    id: done
+    attributes:
+      label: Done when
+      description: One line.
+    validations:
+      required: true
