@@ -33,7 +33,7 @@
   /* movement */
   --quick: 150ms;
   --slow: 200ms;
-  --zoom: 700ms; /* the image under the mouse */
+  --zoom: 400ms; /* the image under the mouse */
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* layout */
