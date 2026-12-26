@@ -29,9 +29,7 @@ function makeFakeVideo(problem = null) {
 }
 
 function start(video) {
-  const states = [];
-  const control = controlVideo(video, (playing) => states.push(playing));
-  return { control, states };
+  return { control: controlVideo(video) };
 }
 
 function makeProblem(name) {
@@ -56,25 +54,12 @@ test("the video is muted, loops, plays inside the page and has a poster", () => 
 test("nothing is downloaded until it has to play", async () => {
   const video = makeFakeVideo();
   const { control } = start(video);
-  // with reduced motion the page stops here, until the visitor presses play
+  // with reduced motion the page stops here
   assert.equal(video.getAttribute("src"), null);
   assert.equal(video.preload, "none");
 
   await control.play();
   assert.equal(video.getAttribute("src"), VIDEO);
-});
-
-test("the button pauses and plays", async () => {
-  const video = makeFakeVideo();
-  const { control, states } = start(video);
-
-  await control.play();
-  control.toggle();
-  assert.equal(video.paused, true);
-  assert.equal(video.getAttribute("src"), VIDEO); // it goes on from the same place
-  control.toggle();
-  assert.equal(video.paused, false);
-  assert.deepEqual(states, [true, false, true]);
 });
 
 
@@ -83,22 +68,22 @@ test("the button pauses and plays", async () => {
 test("blocked autoplay or a broken video goes back to the poster", async () => {
   for (const name of ["NotAllowedError", "NotSupportedError"]) {
     const video = makeFakeVideo(makeProblem(name));
-    const { control, states } = start(video);
+    const { control } = start(video);
 
     await control.play();
     assert.equal(video.getAttribute("src"), null, name);
-    assert.equal(states.at(-1), false, name);
+    assert.equal(video.paused, true, name);
   }
 });
 
 test("an error halfway goes back to the poster", async () => {
   const video = makeFakeVideo();
-  const { control, states } = start(video);
+  const { control } = start(video);
 
   await control.play();
   video.dispatchEvent(new Event("error"));
   assert.equal(video.getAttribute("src"), null);
-  assert.equal(states.at(-1), false);
+  assert.equal(video.paused, true);
 });
 
 test("pausing before it has started isn't treated as an error", async () => {

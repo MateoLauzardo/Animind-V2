@@ -144,19 +144,6 @@ body {
   object-fit: contain; /* never cropped: the captions sit near the edges */
 }
 
-/* Bottom left: on a wide window it is beside the picture, and on a narrow one the captions stay free */
-.hero .hero-button {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  border: 1px solid var(--control);
-  background: var(--page-shade);
-}
-
-.hero .hero-button:hover {
-  border-color: var(--text);
-}
-
 .show-count {
   min-height: 1.25rem; /* keeps its place while it is empty */
   margin: 8px 0 24px;
