@@ -418,6 +418,14 @@
   overflow-wrap: anywhere;
 }
 
+.clip-show {
+  display: block;
+  overflow: hidden;
+  margin: 4px 16px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .clip-footer {
   display: flex;
   align-items: center;

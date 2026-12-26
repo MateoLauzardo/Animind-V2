@@ -3,6 +3,7 @@ import { API_BASE_URL, API_TIME_LIMIT_MS } from "./config.js";
 
 // The API sends only 10 items if we don't ask for more, and never more than 100
 const PAGE_SIZE = 100;
+const POPULAR_CLIPS = 10;
 
 // What went wrong, so a page can choose its message:
 //   "not-found"      the API answered 404
@@ -60,8 +61,8 @@ async function getJson(path, timeLimit) {
   }
 }
 
-async function getList(path, timeLimit) {
-  const list = await getJson(`${path}?limit=${PAGE_SIZE}`, timeLimit);
+async function getList(path, timeLimit, limit = PAGE_SIZE) {
+  const list = await getJson(`${path}?limit=${limit}`, timeLimit);
   if (!Array.isArray(list)) {
     throw new ApiError("failed", "The API's answer wasn't a list");
   }
@@ -83,6 +84,11 @@ export function getShows(timeLimit = API_TIME_LIMIT_MS) {
 
 export function getClips(slug, timeLimit = API_TIME_LIMIT_MS) {
   return getList(`/shows/${encodeURIComponent(slug)}/clips`, timeLimit);
+}
+
+// the most downloaded clips of all shows, the most popular one first. Each has its show_title
+export function getPopularClips(timeLimit = API_TIME_LIMIT_MS) {
+  return getList("/clips/popular", timeLimit, POPULAR_CLIPS);
 }
 
 // Both links only work for a while, so ask for a new one each time

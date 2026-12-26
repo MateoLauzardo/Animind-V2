@@ -5,6 +5,7 @@ import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage 
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
+import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
 import { riseOnce } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
@@ -110,6 +111,7 @@ export function makeHomePage() {
 
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
+  const popularClips = makePopularClips();
   const problem = make("div"); // the error, when the API can't be reached
 
   // the window with the grid, or a message
@@ -173,6 +175,7 @@ export function makeHomePage() {
     // coming back starts with an empty search, so the place only fits if that is how it was left
     const unchanged = search.input.value === "" && filter.isFirst() && sort.isFirst();
     keptPlace = unchanged ? showWindow.box.scrollTop : 0;
+    popularClips.leave();
   }
 
   async function load() {
@@ -198,7 +201,8 @@ export function makeHomePage() {
   riseOnce(grid, showWindow.box); // the shows from Mega are in the grid by now
   return {
     title: "Animind",
-    parts: [hero.box, heading, count, controls, megaMessage, problem, results],
+    parts: [hero.box, heading, count, controls, megaMessage, problem, results,
+      popularClips.box],
     leave: leave,
   };
 }
