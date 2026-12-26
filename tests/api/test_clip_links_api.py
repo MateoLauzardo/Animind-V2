@@ -51,6 +51,7 @@ def test_register_returns_201(client):
         "duration_seconds": None,
         "download_count": 0,
         "status": "approved",
+        "thumbnail_key": None,
     }
     assert len(client.get("/shows/naruto/clips").get_json()) == 1
 

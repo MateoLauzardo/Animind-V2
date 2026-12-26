@@ -61,6 +61,8 @@ def test_popular_returns_clips(client, service):
         "duration_seconds": None,
         "download_count": 1,
         "status": "approved",
+        "thumbnail_key": None,
+        "thumbnail_url": None,
         "show_slug": "naruto",
         "show_title": "Naruto",
     }
