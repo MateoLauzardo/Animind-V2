@@ -38,9 +38,10 @@ const scrollBox = makeBox(400, 800); // the browser window ends at 700
 
 // a tile of 100 pixels high that keeps the animations it was given
 function makeTile(name, top) {
-  const card = { href: `https://mega.test/${name}` };
+  const card = {}; // without a link, like a show that is coming soon
   const tile = {
     top: top,
+    textContent: name,
     firstElementChild: card,
     style: {},
     animations: [],
@@ -133,6 +134,16 @@ test("a tile further down waits, and rises once when it comes into view", async 
 
   scrollTo(...grid.children); // away and back
   scrollTo(...grid.children);
+  assert.deepEqual(countRises(grid), [1, 1, 1]);
+});
+
+test("tiles without a link each rise once", async () => {
+  const openHomePage = await loadPage();
+  const grid = makeGrid([750, 850, 950]);
+  openHomePage(grid);
+  assert.deepEqual(findHidden(grid), [true, true, true]);
+  scrollTo(grid.children[0]);
+  scrollTo(grid.children[1], grid.children[2]);
   assert.deepEqual(countRises(grid), [1, 1, 1]);
 });
 

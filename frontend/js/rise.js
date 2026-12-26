@@ -8,10 +8,11 @@ const ONE_TILE = 350; // milliseconds
 const LAST_START = 250; // milliseconds, so all of it takes 600
 
 let opened = false; // the home page has been opened before
-const seen = new Set(); // the addresses of the shows whose tile has been in view
+const seen = new Set(); // the names of the shows whose tile has been in view
 
-function addressOf(tile) {
-  return tile.firstElementChild.href;
+// its text has the title of the show. Not its link, because a show that is coming soon has none
+function nameOf(tile) {
+  return tile.textContent;
 }
 
 function rise(tiles) {
@@ -37,7 +38,7 @@ export function makeRise(grid, scrollBox) {
   let observer = null; // null while nothing should move
 
   function show(tile) {
-    seen.add(addressOf(tile));
+    seen.add(nameOf(tile));
     waiting.delete(tile);
     tile.style.opacity = "";
     observer.unobserve(tile);
@@ -54,7 +55,7 @@ export function makeRise(grid, scrollBox) {
     }
     tilesInView().forEach(show);
     for (const tile of grid.children) {
-      if (!seen.has(addressOf(tile)) && !waiting.has(tile)) {
+      if (!seen.has(nameOf(tile)) && !waiting.has(tile)) {
         waiting.add(tile);
         tile.style.opacity = "0";
         observer.observe(tile);
