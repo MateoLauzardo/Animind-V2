@@ -752,81 +752,64 @@ html:has(.popup[open]) {
   margin: 16px 0;
 }
 
-/* A black box in a frame of moving neon colours. --around turns the colours */
-@property --around {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-
 .image-box {
-  position: relative;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 16px;
   min-height: 360px;
   padding: 32px 24px;
-  border: 3px solid transparent;
+  border: 2px dashed var(--control-line);
   border-radius: 16px;
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    conic-gradient(from var(--around), var(--rainbow), var(--neon-pink)) border-box;
-  box-shadow: 0 0 28px -6px var(--neon-pink);
+  background: var(--surface);
   cursor: pointer;
-  animation: around 9s linear infinite;
-  transition: box-shadow var(--slow) var(--ease), transform var(--slow) var(--ease);
+  transition: background-color var(--slow) var(--ease), border-color var(--slow) var(--ease);
 }
 
-@keyframes around {
-  to { --around: 360deg; }
+.image-box.chosen {
+  border-style: solid;
 }
 
-.image-box:hover {
-  box-shadow: 0 0 44px -4px var(--neon-blue);
-}
-
+.image-box:not(.searching):hover,
 .image-box.dragging {
-  box-shadow: 0 0 70px var(--neon-green);
-  transform: scale(1.03);
-  animation-duration: 2s;
+  border-color: var(--text);
+  background: var(--raised);
 }
 
 .image-box.searching {
-  box-shadow: 0 0 60px var(--neon-pink);
   cursor: default;
-  animation-duration: 1.5s;
 }
 
-/* The glowing plus turns slowly, and opens up under the mouse or an image */
-.image-plus {
-  width: 96px;
-  height: 96px;
-  margin: 8px auto 24px;
-  filter: drop-shadow(0 0 16px var(--neon-blue));
-  animation: turn 14s linear infinite;
-  transition: scale var(--slow) var(--ease);
-}
-
-.image-plus::before {
-  content: "";
+/* The folder opens under the mouse, and when an image is dragged over the page */
+.folder {
   display: block;
-  height: 100%;
-  background: conic-gradient(var(--rainbow), var(--neon-pink));
-  clip-path: polygon(39% 0, 61% 0, 61% 39%, 100% 39%, 100% 61%, 61% 61%, 61% 100%, 39% 100%, 39% 61%,
-    0 61%, 0 39%, 39% 39%);
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  fill: var(--raised);
+  stroke: var(--text);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
 }
 
-.image-box:hover .image-plus {
-  scale: 1.15;
+.folder-front {
+  fill: var(--surface);
+  transform-origin: 50% 82%;
+  transition: transform var(--slow) var(--ease);
 }
 
-.image-box.dragging .image-plus {
-  scale: 1.5;
+.image-box:hover .folder-front,
+.image-box.dragging .folder-front {
+  transform: skewX(-14deg) scaleY(0.82);
 }
 
-@keyframes turn {
-  to { transform: rotate(360deg); }
+.folder-image {
+  transition: transform var(--slow) var(--ease);
+}
+
+.image-box:hover .folder-image,
+.image-box.dragging .folder-image {
+  transform: translateY(-3px);
 }
 
 .image-preview {
@@ -845,9 +828,9 @@ html:has(.popup[open]) {
   content: "";
   position: absolute;
   inset: 0;
-  border-bottom: 3px solid var(--neon-green);
-  background: linear-gradient(transparent 55%, var(--neon-green));
-  opacity: 0.7;
+  border-bottom: 3px solid var(--text);
+  background: linear-gradient(transparent 60%, var(--text));
+  opacity: 0.5;
   animation: scan 1400ms linear infinite;
 }
 
@@ -870,12 +853,6 @@ html:has(.popup[open]) {
 .image-search > .button {
   min-width: 200px;
   border-radius: 22px;
-  transition: background-color var(--quick) var(--ease), box-shadow var(--slow) var(--ease);
-}
-
-/* there is an image, so this is the next step */
-.image-stage:has(.chosen:not(.searching)) ~ .button.main {
-  box-shadow: 0 0 28px var(--neon-blue);
 }
 
 .search-results {
@@ -910,13 +887,13 @@ html:has(.popup[open]) {
 
 .sure-bar-filled {
   height: 100%;
-  background: linear-gradient(90deg, var(--rainbow));
+  background: var(--accent);
   transform-origin: left;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-box:hover,
-  .image-box.dragging {
+  .image-box:hover .folder *,
+  .image-box.dragging .folder * {
     transform: none;
   }
 

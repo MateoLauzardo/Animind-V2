@@ -1,6 +1,6 @@
 // Starts the site: shows the right page for the address, and again each time the address changes.
 import { makeAnimeSearchPage } from "./anime-search-page.js";
-import { startBackdrop } from "./backdrop.js";
+import { showShapes, startBackdrop } from "./backdrop.js";
 import { makeBackLink, makeHeading } from "./elements.js";
 import { makeHomePage } from "./home-page.js";
 import { findPage } from "./router.js";
@@ -35,6 +35,7 @@ function showPage() {
     page = makeNotFoundPage();
   }
 
+  showShapes(address.name !== "anime-search");
   document.title = page.title;
   pageArea.replaceChildren(...page.parts);
 

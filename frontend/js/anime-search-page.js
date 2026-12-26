@@ -1,5 +1,4 @@
 // The page where a visitor chooses a screenshot, and trace.moe guesses which anime it comes from.
-import { burst } from "./backdrop.js";
 import { make, makeButton, makeErrorMessage, makeMessage } from "./elements.js";
 import { EASE, wantsLessMovement } from "./motion.js";
 import { makePixelHeading } from "./pixel-text.js";
@@ -36,6 +35,26 @@ function makeSureBar(percent) {
   } };
 }
 
+// A folder with an image in it. It is made of parts, because it opens (css/components.css)
+function makeFolder() {
+  const space = "http://www.w3.org/2000/svg";
+  const folder = document.createElementNS(space, "svg");
+  folder.setAttribute("class", "folder");
+  folder.setAttribute("viewBox", "0 0 24 24");
+  folder.setAttribute("aria-hidden", "true");
+  for (const [name, path] of [
+    ["folder-back", "M3 19.5v-14h6l2 2.5h10v11.5z"],
+    ["folder-image", "M6 6.5h12v9h-12zM7.5 14l3-3.5 2.5 2.5 1.5-1.5 2 2.5"],
+    ["folder-front", "M3 19.5v-9h18v9z"],
+  ]) {
+    const part = document.createElementNS(space, "path");
+    part.setAttribute("class", name);
+    part.setAttribute("d", path);
+    folder.append(part);
+  }
+  return folder;
+}
+
 function makeResult(result) {
   const box = make("div", "search-result");
   const place = [result.episode, result.time].filter((text) => text !== null).join(" · ");
@@ -70,9 +89,7 @@ export function makeAnimeSearchPage() {
   input.hidden = true;
   const chooseButton = makeButton("button", "Choose an image");
   const preview = make("div", "image-preview");
-  const plus = make("div", "image-plus"); // the glowing plus from the intro video
-  plus.setAttribute("aria-hidden", "true");
-  preview.append(plus, make("p", "details", "Drop an image anywhere on this page, paste one, or choose one."));
+  preview.append(makeFolder(), make("p", "details", "Drop an image anywhere on this page, paste one, or choose one."));
   box.append(preview, chooseButton);
 
   const searchButton = makeButton("button main", "Search");
@@ -133,10 +150,6 @@ export function makeAnimeSearchPage() {
     }
     bringIn(answer, "translateY(24px)", 400);
     sureBar.fill();
-    if (result.sure) {
-      const place = answer.getBoundingClientRect();
-      burst(place.left, place.top, place.width, place.height);
-    }
   }
 
   async function search() {

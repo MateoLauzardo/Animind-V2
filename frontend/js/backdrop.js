@@ -45,6 +45,15 @@ export function moveShape(shape, mouse, width, height, seconds) {
   shape.angle += (shape.spin + shape.extra) * seconds;
 }
 
+let shapesWanted = true;
+let drawAgain = () => {}; // for when nothing moves
+
+// The anime search page is calmer: there it is only the dust
+export function showShapes(wanted) {
+  shapesWanted = wanted;
+  drawAgain();
+}
+
 let addSparks = null; // only while the background moves
 
 // Sparks from the edge of a box on the screen, or from one point
@@ -140,7 +149,7 @@ export function startBackdrop() {
     }
 
     const small = Math.min(1, Math.max(0.55, width / 1440)); // smaller shapes on a phone
-    for (const shape of shapes) {
+    for (const shape of shapesWanted ? shapes : []) {
       pen.save();
       pen.globalAlpha = 0.75;
       pen.translate(shape.x * width + shape.moveX, shape.y * height + shape.moveY);
@@ -162,7 +171,8 @@ export function startBackdrop() {
   colours.white = style.getPropertyValue("--text").trim();
   fit();
   if (wantsLessMovement()) {
-    draw(0);
+    drawAgain = () => draw(0);
+    drawAgain();
     window.addEventListener("resize", () => { fit(); draw(0); });
     return;
   }
@@ -186,6 +196,9 @@ export function startBackdrop() {
   document.documentElement.addEventListener("pointerleave", () => { mouse = null; });
   window.addEventListener("click", (event) => {
     // only on the empty background. A click on a card, a button or a text is for that
+    if (!shapesWanted) {
+      return;
+    }
     if (event.target === document.documentElement || event.target === document.body
       || event.target.classList.contains("page")) {
       burst(event.clientX, event.clientY);
