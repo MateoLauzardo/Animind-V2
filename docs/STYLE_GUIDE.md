@@ -49,7 +49,7 @@ variable, never the hex value, outside the file that defines them.
 | Variable | Value | Use |
 |---|---|---|
 | `--bg` | `#000000` | page |
-| `--surface` | `#08080A` | under the panels, inputs |
+| `--surface` | `#08080A` | the folder drawing on the anime search page |
 | `--raised` | `#17171A` | menus, placeholders |
 | `--line` | `#222226` | dividers and clip card edges (decoration only) |
 | `--control` | `#7A808D` | borders of inputs and buttons |
@@ -64,7 +64,7 @@ variable, never the hex value, outside the file that defines them.
 
 **Panels** (Mateo, 2026-12-26: "this gradient look", then darker with less grain): the header, cards, buttons
 and boxes go from dark grey at the top to almost black, with a very fine grain and a thin light edge on top.
-The video editors, "What is Animind" and the footer are the darkest. The main button and the chosen chip go
+The video editors, the open FAQ answer and the footer are the darkest. The main button and the chosen chip go
 from white to light grey. The values are the `--panel` and `--white-panel` variables. Never on an image.
 
 **Contrast** (calculated with the WCAG formula). The lowest result for each colour is on the lightest panel,
@@ -107,8 +107,9 @@ letters anywhere (Mateo, 2026-12-26).
   of the window.
 - The header and the hero video are not in the column: they use the full width of the window (Mateo's
   choice from screenshots, #47).
-- Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
-  on filter and sort chips.
+- Corners: 4px on show cards, 8px on buttons and inputs, 10px on clip cards, panels and the pop-up, 14px on
+  the footer, 16px on the image box and the result of the anime search. Round only on the search, filter and
+  sort controls and on the main button of the anime search page (22px).
 - Shadows only on things that float: the menu and the pop-up.
 - Anything clickable is at least 44px high. The filter and sort chips look 32px high (Mateo's
   example, 2026-12-26), but the area that takes the click is 44px.
@@ -252,8 +253,8 @@ same shape. No stock picture and no broken-image icon.
 
 ## Buttons and inputs
 - **Main button:** the white gradient of `--accent` with `--on-accent` text. At most one on screen per task.
-- **Second button:** no fill, a `--control` border and `--text`.
-- **Input:** `--surface` with a `--control` border.
+- **Second button:** the `--panel` gradient, a `--control` border and `--text`.
+- **Input:** a very dark background with a `--control` border.
 - **Focus:** a 2px `--focus` outline, 2px away from the item, using `:focus-visible`. Never remove it
   without a replacement. Show cards draw it inside (see Show card).
 - **Disabled:** still readable, with the reason or progress in its text.
