@@ -1151,75 +1151,251 @@ html:has(.popup[open]) {
   }
 }
 
-/* Who are we, and the questions */
-.who-we-are,
-.questions {
-  width: 100%;
-  max-width: 760px;
-  margin: 96px auto 0;
+/* What is Animind: words on the left, and a wall of pictures that fades into the page. Below it three parts */
+.what-is {
+  --side: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
+  margin-top: 96px;
 }
 
-.who-we-are > p {
+.what-is-top {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 480px;
+  padding-inline: var(--side);
+}
+
+.what-is-wall {
+  position: absolute;
+  inset: 0 0 0 42%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 2px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 45%),
+    linear-gradient(to bottom, transparent, black 12%, black 75%, transparent);
+  mask-composite: intersect;
+}
+
+.what-is-wall .thumbnail {
+  border-radius: 4px;
+}
+
+.what-is-words {
+  position: relative;
+  max-width: 460px;
+}
+
+.what-is-heading {
   margin: 0;
-  color: var(--muted);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.what-is-words p {
+  margin: 20px 0 0;
   font-size: 1.125rem;
   line-height: 1.75rem;
-  text-align: center;
+}
+
+.what-is-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  padding: 32px var(--side) 0;
+}
+
+.what-is-parts h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.what-is-parts p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The questions: a list, with the open answer next to it. The answer is in the list right after its question,
+   and the grid puts it in the second column */
+.questions {
+  margin-top: 112px;
+}
+
+.questions-heading {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+
+.question-list {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 32px;
+}
+
+.question-group {
+  grid-column: 1;
+  margin: 0;
+  padding: 20px 16px 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.question-group:first-child {
+  padding-top: 0;
 }
 
 .question {
-  margin-top: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel-dark-item);
-}
-
-.question summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 0 20px;
-  border-radius: 10px;
+  grid-column: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
   font-weight: 600;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
 }
 
-.question summary::-webkit-details-marker {
-  display: none;
+.question:hover {
+  background: var(--panel-dark-item);
 }
 
-/* a plus that turns into a cross */
-.question summary::after {
-  content: "+";
-  color: var(--muted);
-  font-size: 1.5rem;
-  font-weight: 400;
-  transition: transform var(--slow) var(--ease);
-}
-
-.question[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.question summary:hover {
+.question[aria-expanded="true"] {
+  border-color: var(--line);
   background: var(--panel-light);
 }
 
-.question > p {
-  margin: 0;
-  padding: 4px 20px 20px;
-  color: var(--muted);
+.question[aria-expanded="true"]::after {
+  content: "\2192" / ""; /* an arrow to the answer, which screen readers skip */
+  font-weight: 400;
 }
 
-.question[open] > p {
+.answer {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-dark);
   animation: answer-in 250ms var(--ease);
 }
 
+.answer[hidden] {
+  display: none;
+}
+
 @keyframes answer-in {
-  from { opacity: 0; transform: translateY(-6px); }
+  from { opacity: 0; }
+}
+
+.answer-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.answer-text {
+  margin: 12px 0 24px;
+}
+
+.answer-pictures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.answer-pictures .thumbnail {
+  border-radius: 4px;
+}
+
+.answer-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-points li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-dark-item);
+}
+
+.answer-points h4 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.answer-points p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+@media (max-width: 899px) {
+  .question-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question[aria-expanded="true"]::after {
+    rotate: 90deg; /* the answer is below it */
+  }
+
+  .answer {
+    align-self: stretch;
+    margin: 8px 0 16px;
+    padding: 20px;
+  }
+
+  .what-is-parts {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .what-is-top {
+    display: block;
+    min-height: 0;
+  }
+
+  .what-is-wall {
+    position: static;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    max-height: 300px;
+    margin-inline: calc(-1 * var(--side));
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .what-is-parts,
+  .answer-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    animation: none;
+  }
 }
 
 /* Loading, empty and error messages */

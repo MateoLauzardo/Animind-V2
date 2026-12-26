@@ -68,6 +68,7 @@ function makeFakeElement(tag) {
     }
   };
   element.value = ""; // an input
+  element.style = {};
   // a video
   element.pause = () => { element.paused = true; };
   element.load = () => {};
