@@ -101,7 +101,7 @@ export function makeHomePage() {
   controls.append(search.box, filter.group, sort.group);
 
   const megaMessage = make("p", "details mega-message",
-    "Shows marked Opens on Mega are stored on Mega, which limits free downloads.");
+    "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
   const problem = make("div"); // the error, when the API can't be reached
 
   // the grid or a message

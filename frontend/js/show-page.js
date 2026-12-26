@@ -54,7 +54,7 @@ function makeMegaLinks(slug) {
   }
   const link = make("a", "mega-link", "More on Mega");
   link.href = moreOnMega.get(slug);
-  markNewTab(link, link);
+  markNewTab(link);
   return [link];
 }
 
