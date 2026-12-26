@@ -229,7 +229,8 @@ same shape. No stock picture and no broken-image icon.
 ## Movement (Tentative)
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
-- The show grid fades in and rises about 24px the first time it comes into view (Tentative, #51).
+- The show grid fades in and rises about 24px, once, when the visitor scrolls down to it (Tentative, #51).
+  If it is already in view when the page opens, it is simply there, so nothing moves on its own.
 - **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
   ones fade in, 200ms. The results, the count and clicks never wait for it.
 - With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes
