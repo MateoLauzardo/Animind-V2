@@ -57,7 +57,7 @@ async function openHomePage() {
 
 test("searching naruto leaves Naruto and Naruto Shippuden, the same tiles as before", async () => {
   const page = await openHomePage();
-  assert.equal(page.count(), "26 shows");
+  assert.equal(page.count(), "43 shows");
   const before = new Map(page.titles().map((title, i) => [title, page.tiles()[i]]));
 
   page.search("naruto");
@@ -80,5 +80,5 @@ test("Z to A reverses the order, also when it is chosen twice quickly", async ()
   page.sort("Z to A");
   page.sort("Z to A");
   assert.deepEqual(page.tiles(), [...before].reverse());
-  assert.equal(page.count(), "26 shows");
+  assert.equal(page.count(), "43 shows");
 });

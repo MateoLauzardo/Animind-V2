@@ -6,6 +6,7 @@ import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage 
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
+import { moreShows, ONE_PIECE } from "./more-shows.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
 import { revealOnScroll } from "./reveal.js";
@@ -107,7 +108,7 @@ export function startSearchWith(text) {
 }
 
 export function makeHomePage() {
-  const shows = megaShows.map(fromMega);
+  const shows = [...megaShows, ...moreShows].map(fromMega);
   let status = "loading"; // of the shows from the API: "loading", "ready" or "failed"
   const hero = makeHeroVideo();
 
@@ -209,7 +210,13 @@ export function makeHomePage() {
     showMatches();
 
     try {
-      shows.push(...(await getShows()).map(fromApi));
+      const stored = (await getShows()).map(fromApi);
+      for (const show of stored) {
+        if (show.address === ONE_PIECE.address) {
+          show.image ??= ONE_PIECE.image;
+        }
+      }
+      shows.push(...stored);
       status = "ready";
     } catch (error) {
       console.error(error);
