@@ -3,6 +3,18 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **docs/STYLE_GUIDE.md is approved.** Mateo merged PR #9 after the lead said that
+  merging it confirms the look. Visuals can be built from it.
+- 2026-12-26, Mateo: **Mega shows have their images from the first Mega-shows issue**, never titles
+  only. The frontend data file holds each show's title, Mega link and image, and the image files are in
+  `frontend/images/`. Mateo supplies the data and the images first; agents download nothing. The show
+  thumbnail route in the backend is only for AWS shows (One Piece). Phase 3 keeps only the clip
+  frame-grab and the backend thumbnails for AWS shows. Replaces the part of the thumbnail contract
+  that gave Mega shows a backend thumbnail.
+- 2026-12-26, Mateo: **Mega shows live only in the frontend data file**, with no database rows. Only AWS
+  shows (One Piece) come from the API. Search and sort run in the browser over both lists together.
+  Replaces the earlier decision of the same day that made each Mega show a row in `shows`.
+- 2026-12-26, Mateo: show images in `frontend/images/` are about 800px wide and under 150 KB each.
 - 2026-12-26, Mateo (#3): **style guide.** "White accent, as in animeclips. Keep the rest as ui-coder
   wrote it." The accent is white, not amber. The rest of the guide in PR #9 stays as written, with
   "Animind" as plain text and the visitor's system font.
