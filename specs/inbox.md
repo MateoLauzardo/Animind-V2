@@ -8,6 +8,8 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 1. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up anything.
 2. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
 3. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+4. Click each Mega show once: does it open the right folder? Agents never open the links.
+5. One small playable clip, uploaded and approved locally, to check the pop-up (Phase 2).
 
 ## Log
 - [done, copied and checked] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.

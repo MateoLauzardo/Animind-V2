@@ -2,7 +2,7 @@
 
 Phases in the order they run: 0, 1, 4, 2, 3, 5 (Mateo moved the Mega shows up on 2026-12-26; the
 numbers stay the same). The lead files issues for the current phase only, about one per numbered task.
-Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
+Nothing is filed while specs/now.md says HOLD. **Current phase: 4.**
 
 ## Phase 0: Setup
 - **Goal:** everything Mateo must decide first is asked and written down.
