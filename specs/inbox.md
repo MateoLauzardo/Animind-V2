@@ -5,12 +5,34 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. Design references for the look and structure. Mateo answers after GO in Phase 0 issue D1. No default: visuals wait for this.
-2. Frontend stack. Mateo answers after GO in Phase 0 issue D2.
-3. Mega link list. Mateo provides it in Phase 4.
-4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+1. Design references for the look and structure (#1). No default: visuals wait for this.
+2. Frontend stack (#2), proposal posted: approve or change it. Default: plain HTML/CSS/JavaScript, no build step.
+3. Branch protection on main is off. Default: agents still never push to main.
+4. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
+5. Mega link list. Mateo provides it in Phase 4.
+6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+7. Move the frontend CI job from Phase 5 to Phase 1? Default: it stays in Phase 5.
+8. Local clip links may not open in a browser. Needed by Phase 2. Default: nothing changes until you answer.
 
 ## Log
+- [open] 2026-12-26, ui-coder (#2): move the frontend CI job from Phase 5 to Phase 1, so CI runs the
+  frontend tests from the start. The lead recommends it. Default: it stays in Phase 5.
+- [open] 2026-12-26, ui-coder (#2): docker-compose.yml gives the local API the storage address
+  `http://minio:9000`, so preview and download links should carry a name that only works inside
+  Docker. Read from the code, not confirmed by running it. Mateo: add `127.0.0.1 minio` to the
+  Windows hosts file? No code change. Local stack only. Default: nothing changes; needed by Phase 2.
+- [open] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
+  Non-negotiable 9 requires of every migration. Mateo: add one? Default: leave it as it is.
+- [open] 2026-12-26, lead (no issue): GitHub shows main as not protected. Mateo: turn on branch
+  protection (require a PR and CI). Default: agents still never push to main.
+- [done, banner set to GO in 5b14b30] 2026-12-26, lead and db-coder (no issue): specs/now.md disagrees with itself. Commit
+  1487fa3 ("GO", by Mateo) changed only the newest Status line from HOLD to GO; the banner on line 1
+  still says HOLD, and the "Before GO" checklist has open boxes (branch protection, test env vars,
+  local services; the planning commit b3d2fc1 and the inbox answers look done but aren't ticked).
+  Mateo: replace the banner with GO on origin/main if you mean GO. Default: HOLD, nothing filed.
+- [done, both on PATH in the lead's Git Bash; packages are in .venv, see now.md] 2026-12-26, lead and db-coder (no issue): gh and python aren't on PATH in the crew tabs
+  (Git Bash or PowerShell); db-coder reached them by full path, and its PowerShell gh can't find git.
+  Mateo: fix PATH and restart the crew tabs. Default: the lead files no issues until gh works.
 - [done] 2026-12-26, Mateo: the `POST /shows` admin check is scheduled as Phase 1 task 1 (P1,
   `backend`). In roadmap.md and decisions.md.
 - [done] 2026-12-26, Mateo: the frame-grab script is in the `backend` lane, Tentative. In decisions.md,
@@ -36,7 +58,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 - [done, see above] 2026-12-25, lead (no issue yet): the thumbnail contract draft is in
   specs/context/thumbnail-contract.md, with four questions at the end. Default: no thumbnail code
   until it is in decisions.md.
-- [open] 2026-12-25, lead (no issue yet): the draft Phase 0 issues are in
+- [done, filed as #1 to #5] 2026-12-25, lead (no issue yet): the draft Phase 0 issues are in
   specs/context/phase-0-issues.md. They get filed only after GO and once the labels exist.
 - [done] 2026-12-25, Mateo: tooling/ joins the ui lane, shoot.py placeholders only; roadmap wording
   fixed. In decisions.md.

@@ -1,4 +1,7 @@
-# Phase 0 issues (DRAFT, not filed)
+# Phase 0 issues (FILED 2026-12-26)
+
+Filed as D1 = #1, D2 = #2, D4 = #3, D5 = #4, E = #5. The GitHub issues are the current version; the
+text below is the draft they came from.
 
 Drafted by Mateo's lead agent, 2026-12-25, during HOLD. Filed on GitHub only after Mateo writes GO
 in specs/now.md on origin/main and the labels exist. Each issue body starts "From Mateo's lead agent."
