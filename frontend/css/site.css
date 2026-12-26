@@ -48,7 +48,7 @@ body {
   align-items: center;
   min-height: var(--header-height);
   padding: 0 var(--page-margin);
-  background: var(--surface);
+  background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
 

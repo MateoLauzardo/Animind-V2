@@ -32,7 +32,8 @@
   padding: 0 16px;
   border: 1px solid var(--control);
   border-radius: 8px;
-  background: transparent;
+  background: var(--panel);
+  box-shadow: var(--top-light);
   color: var(--text);
   font: 600 1rem/1.5 var(--font);
   cursor: pointer;
@@ -40,17 +41,17 @@
 }
 
 .button:hover {
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .button.main {
   border-color: transparent;
-  background: var(--accent);
+  background: var(--white-panel);
   color: var(--on-accent);
 }
 
 .button.main:hover {
-  background: var(--accent-hover);
+  background: var(--white-panel-light);
 }
 
 .button:disabled,
@@ -111,7 +112,8 @@
   inset: 6px 0;
   border: 1px solid var(--control-line);
   border-radius: 16px;
-  background: var(--raised);
+  background: var(--panel-light);
+  box-shadow: var(--top-light);
 }
 
 .search:hover::before {
@@ -200,7 +202,8 @@
   padding: 0 16px;
   border: 1px solid var(--control-line);
   border-radius: 16px;
-  background: var(--bg);
+  background: var(--panel);
+  box-shadow: var(--top-light);
   color: var(--muted);
   font: 500 0.8125rem/1 var(--control-font);
   cursor: pointer;
@@ -225,7 +228,7 @@
 
 .chip:has(input:checked) {
   border-color: transparent;
-  background: var(--accent);
+  background: var(--white-panel);
   color: var(--on-accent);
 }
 
@@ -308,7 +311,7 @@
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .thumbnail img {
@@ -413,12 +416,13 @@
   position: relative;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: var(--top-light);
   transition: background-color var(--quick) var(--ease);
 }
 
 .clip-card:not(.loading):hover {
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .clip-card .thumbnail {
@@ -559,7 +563,7 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--raised);
+  background: var(--panel-light);
   box-shadow: 0 8px 24px var(--image-shade);
   animation: menu-in var(--quick) var(--ease);
 }
@@ -614,7 +618,7 @@
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
   color: var(--text);
 }
 
@@ -761,7 +765,7 @@ html:has(.popup[open]) {
   padding: 32px 24px;
   border: 2px dashed var(--control-line);
   border-radius: 16px;
-  background: var(--surface);
+  background: var(--panel);
   cursor: pointer;
   transition: background-color var(--slow) var(--ease), border-color var(--slow) var(--ease);
 }
@@ -773,7 +777,7 @@ html:has(.popup[open]) {
 .image-box:not(.searching):hover,
 .image-box.dragging {
   border-color: var(--text);
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .image-box.searching {
@@ -869,7 +873,8 @@ html:has(.popup[open]) {
   padding: 32px 24px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: var(--top-light), var(--under-light);
 }
 
 .search-result .popup-title {
@@ -887,7 +892,7 @@ html:has(.popup[open]) {
 
 .sure-bar-filled {
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--control), var(--accent));
   transform-origin: left;
 }
 
@@ -908,7 +913,8 @@ html:has(.popup[open]) {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: var(--top-light), var(--under-light);
 }
 
 .editors-bar {
@@ -966,7 +972,8 @@ html:has(.popup[open]) {
   padding: 16px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--bg);
+  background: var(--panel);
+  box-shadow: var(--top-light);
   font-size: 0.875rem;
   line-height: 1.25rem;
   text-align: center;
