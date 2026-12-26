@@ -1,0 +1,63 @@
+// A very small stand-in for the browser's document, because Node has no page. It only knows what
+// js/elements.js and js/grid.js use. Real browsers are checked by hand before each PR.
+
+function makeFakeElement(tag) {
+  const element = new EventTarget();
+  element.tag = tag;
+  element.className = "";
+  element.children = [];
+  element.attributes = {};
+  element.parent = null;
+  element.moves = 0; // how many times it was put somewhere, because a move loses the keyboard focus
+
+  function put(child, place) {
+    if (typeof child !== "string") {
+      child.remove();
+      child.parent = element;
+      child.moves += 1;
+    }
+    element.children.splice(place, 0, child);
+  }
+
+  element.append = (...children) => {
+    for (const child of children) {
+      put(child, element.children.length);
+    }
+  };
+  element.insertBefore = (child, next) => {
+    put(child, next === null ? element.children.length : element.children.indexOf(next));
+  };
+  element.remove = () => {
+    if (element.parent) {
+      element.parent.children.splice(element.parent.children.indexOf(element), 1);
+      element.parent = null;
+    }
+  };
+  element.setAttribute = (name, value) => { element.attributes[name] = value; };
+
+  Object.defineProperty(element, "textContent", {
+    get: () => element.children
+      .map((child) => (typeof child === "string" ? child : child.textContent)).join(""),
+    set: (text) => { element.children = [text]; },
+  });
+  return element;
+}
+
+export const fakeDocument = {
+  createElement: makeFakeElement,
+  createElementNS: (space, tag) => makeFakeElement(tag),
+};
+
+// every element inside this one that passes the check
+export function findAll(element, check) {
+  const found = [];
+  for (const child of element.children) {
+    if (typeof child !== "string") {
+      if (check(child)) {
+        found.push(child);
+      }
+      found.push(...findAll(child, check));
+    }
+  }
+  return found;
+}

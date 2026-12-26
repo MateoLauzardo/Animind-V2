@@ -1,9 +1,11 @@
 // Fills in style-preview.html, the page where Mateo checks the look. The site itself never loads this.
 // It uses the test data and never calls the API. The real pages get their own code in their own issues;
-// what they share with this page is the CSS and the words on a clip.
+// what they share with this page is the CSS, the show card and the words on a clip.
 import { shows } from "../tests/fixtures/shows.js";
 import { onePieceClips } from "../tests/fixtures/one-piece-clips.js";
 import { clipButtonName, downloadsText, durationText, sizeText } from "./clip-text.js";
+import { makeShowCard } from "./show-card.js";
+import { ON_MEGA, WATCH_HERE } from "./show-list.js";
 
 const find = (selector) => document.querySelector(selector);
 
@@ -35,15 +37,17 @@ function makeIcon(name) {
   return svg;
 }
 
-// A drawn picture that stands in for artwork, so the darkening and the hover can be seen.
-// "tall" is a poster shape, to show how an image that isn't 16:9 is cropped.
-function makeStandIn(hue, tall) {
+// A drawn picture that stands in for artwork. "tall" is a poster shape, to show how an image that isn't
+// 16:9 is cropped. Images of shows have the title drawn on them, so these can too.
+function makeStandIn(hue, tall = false, title = "") {
   const width = tall ? 400 : 800;
   const height = tall ? 600 : 450;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
     <rect width="100%" height="100%" fill="hsl(${hue} 70% 60%)"/>
     <circle cx="70%" cy="35%" r="25%" fill="hsl(${hue + 40} 90% 85%)"/>
     <path d="M0 ${height} L${width * 0.35} ${height * 0.4} L${width * 0.8} ${height} Z" fill="hsl(${hue + 200} 45% 35%)"/>
+    <text x="50%" y="52%" fill="white" font-family="sans-serif" font-weight="bold" font-size="${width / 16}"
+      text-anchor="middle">${title}</text>
   </svg>`;
   const image = make("img");
   image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -109,38 +113,20 @@ function fillType() {
 const LONG_TITLE = "Test show with a very long title that has to stop after two lines whatever happens";
 
 // the titles that aren't in the test data are made up
-const sampleShows = [
-  { title: shows[0].title, onMega: false, picture: makeStandIn(200) },
-  { title: shows[1].title, onMega: true, picture: makeStandIn(50) },
-  { title: shows[2].title, onMega: true, picture: makeStandIn(340, true) },
-  { title: LONG_TITLE, onMega: true, picture: makeStandIn(120) },
-  { title: "Test show without an image", onMega: true, picture: null },
-  { title: "Test show C", onMega: true, picture: makeStandIn(270) },
-  { title: "Test show D", onMega: false, picture: null },
-  { title: "Test show E", onMega: true, picture: makeStandIn(20) },
-];
-
-function makeShowCard(show) {
-  const card = make("a", "show-card");
-  card.href = "#shows";
-  card.addEventListener("click", (event) => event.preventDefault());
-
-  const picture = make("span", "thumbnail");
-  if (show.picture) {
-    picture.append(show.picture);
-  }
-
-  const title = make("span", "show-card-title");
-  title.append(make("span", "", show.title));
-
-  const label = make("span", "show-card-label", show.onMega ? "Opens on Mega" : "Watch here");
-  if (show.onMega) {
-    label.append(makeIcon("out"), make("span", "hidden-text", ", opens in a new tab"));
-  }
-
-  card.append(picture, title, label);
-  return card;
+function makeSample(title, label, hue, tall) {
+  const image = hue === undefined ? null : makeStandIn(hue, tall, title).src;
+  return { title: title, image: image, address: "#shows", label: label };
 }
+
+const sampleShows = [
+  makeSample(shows[0].title, WATCH_HERE, 200),
+  makeSample(shows[1].title, ON_MEGA, 50),
+  makeSample(shows[2].title, ON_MEGA, 340, true),
+  makeSample("Test show C", ON_MEGA, 270),
+  makeSample("Test show D", WATCH_HERE),
+  makeSample("Test show E", ON_MEGA, 20),
+  makeSample(LONG_TITLE, ON_MEGA),
+];
 
 function makeChips(area, name, choices) {
   for (const choice of choices) {
@@ -165,7 +151,7 @@ function showMatches() {
   const filter = chosen("filter");
 
   const matches = sampleShows.filter((show) => {
-    const rightPlace = filter === "All" || (filter === "Opens on Mega") === show.onMega;
+    const rightPlace = filter === "All" || filter === show.label;
     return rightPlace && show.title.toLowerCase().includes(search);
   });
 
@@ -177,7 +163,9 @@ function showMatches() {
   const items = [];
   for (const show of matches) {
     const item = make("li");
-    item.append(makeShowCard(show));
+    const card = makeShowCard(show);
+    card.addEventListener("click", (event) => event.preventDefault()); // nothing opens from here
+    item.append(card);
     items.push(item);
   }
   find("#show-grid").replaceChildren(...items);
@@ -185,7 +173,7 @@ function showMatches() {
   find("#show-count").textContent = matches.length === 1 ? "1 show" : `${matches.length} shows`;
   find("#clear-search").hidden = find("#search").value === "";
   find("#no-match").hidden = matches.length > 0;
-  find("#mega-message").hidden = !matches.some((show) => show.onMega);
+  find("#mega-message").hidden = !matches.some((show) => show.label === ON_MEGA);
 }
 
 function clearSearch() {

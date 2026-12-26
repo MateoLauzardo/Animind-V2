@@ -43,18 +43,28 @@ export function makeBackLink() {
 }
 
 // A thumbnail box. The image only joins it when there is one, and leaves again when it can't load.
-// The empty box is the plain placeholder
-export function makeThumbnail(imageAddress) {
+// The empty box is the plain placeholder. onMissing runs when the image can't load
+export function makeThumbnail(imageAddress, onMissing = () => {}) {
   const box = make("span", "thumbnail");
   if (imageAddress) {
     const image = make("img");
-    image.alt = ""; // the title is always written on or below the image
+    image.alt = ""; // the title is always there as text, in or below the card
     image.loading = "lazy";
-    image.addEventListener("error", () => image.remove());
+    image.addEventListener("error", () => {
+      image.remove();
+      onMissing();
+    });
     image.src = imageAddress;
     box.append(image);
   }
   return box;
+}
+
+// The arrow and the hidden words for a link that opens in a new tab
+export function markNewTab(link, label) {
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  label.append(makeIcon("out"), make("span", "hidden-text", ", opens in a new tab"));
 }
 
 // An empty or error message with one button. onClick runs when the button is clicked

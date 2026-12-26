@@ -150,11 +150,30 @@ body {
   text-align: center;
 }
 
-.controls + .full-width {
+.mega-message {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.show-results {
   margin-top: 32px;
 }
 
 /* Show page */
+.clip-count:has(+ .mega-link) {
+  margin-bottom: 4px;
+}
+
+.mega-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
 .clip-count {
   min-height: 1.25rem;
   margin: 8px 0 24px;
