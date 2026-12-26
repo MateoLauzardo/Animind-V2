@@ -4,14 +4,19 @@ The source of truth for what Animind does. Agents never change a "Still to decid
 settles one, recorded in specs/decisions.md.
 
 ## What it does, step by step
-1. **Shows list:** the site calls `GET /shows` and shows every show, stored and Mega.
+1. **Shows list (home page):** the site calls `GET /shows?limit=100` and shows every show, stored and
+   Mega, in a grid with show search and A-Z sort. The default page of 10 would cut off the 38 Mega
+   shows.
 2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
    grid of clips.
 3. **Pop-up:** clicking a clip asks for a fresh preview link and plays it in a `<video controls>`.
 4. **Download:** the Download button asks for a download link and navigates to it. This counts one
    download.
-5. **Mega show:** a link or button opens the show's Mega folder page. It has no show page or episode
-   list on our site.
+5. **Mega show:** a link or button opens the show's Mega folder page in a new tab. It has no show page
+   or episode list on our site.
+6. **Anime search:** on its own page, a visitor uploads a screenshot, and the site shows the anime,
+   episode and timestamp guessed by the public trace.moe API. The browser calls trace.moe directly.
+   The backend isn't involved.
 
 ## The API today
 The base URL is one config value. Local default: `http://localhost:5000`.
@@ -47,7 +52,8 @@ adds his local dev address to his own .env; agents never touch .env. The live AP
 site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in front of it.
 
 ## Mega shows
-- Not stored by us. Mateo supplies the links; agents never invent them.
+- Not stored by us. Mateo supplies the title, thumbnail image and Mega link of each one, starting with
+  the 38 shows on the old site; agents never invent, scrape or download them.
 - Each Mega show has one link or button that opens its Mega folder page. Nothing from Mega plays or is
   listed on our site.
 - Mega limits free visitors' downloads, so show a plain message about it.
@@ -92,7 +98,9 @@ Live data, for reference and fixtures only. Agents never call the live API.
 Mateo decides. Until then agents use the default, marked Tentative.
 1. **Frontend stack.** Default: plain HTML/CSS/JavaScript with no build step (matches the current
    site and GitHub Pages).
-2. **Look and structure.** No default: ask Mateo for references before building any visuals.
+2. **Look and structure.** **Decided by Mateo, 2026-12-26** (#1, decisions.md): dark theme, with the
+   layout and feel of animeclips.online. Still open: whether there is a light mode too. Default: dark
+   first, with a light mode, because AGENTS.md checks both.
 3. **Where the frontend is hosted and how the API gets HTTPS.** Default: develop locally only; Mateo
    handles hosting and HTTPS.
 4. **Where the Mega link list lives.** Default: a data file in frontend/ that Mateo provides.

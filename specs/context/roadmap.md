@@ -32,8 +32,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
      API shapes (including `thumbnail_url`, which may be null).
   3. ui-coder: API client: lists, paging, and one way to report errors, including error bodies that
      aren't JSON.
-  4. ui-coder: shows list page, with loading, empty and error states and a placeholder for a missing
-     poster.
+  4. ui-coder: shows list page (home), requesting `?limit=100`, with show search and A-Z sort in the
+     browser, loading, empty and error states and a placeholder for a missing poster.
   5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
      null) and download count. Same three states, plus "show not found" for a 404.
 - **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
@@ -84,7 +84,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 - **Lanes:** ui. Needs the data file from Mateo.
 - **Tasks:**
   1. A data file with the Mega links, filled in by Mateo.
-  2. A link or button per show that opens its Mega folder page, with a plain message that Mega limits
+  2. A link or button per show that opens its Mega folder page in a new tab, with a plain message that Mega limits
      free downloads.
 - **Real-example test:** one show from Mateo's file opens the right Mega folder page.
 - **Done when:** every show in the data file opens its Mega folder and no link was made up.
@@ -97,14 +97,19 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   2. Light and dark mode on every page.
   3. Accessibility: keyboard use, focus, labels, contrast, image alt text.
   4. Add a frontend job to the existing CI (shared file; the two existing jobs stay as they are).
+  5. Anime search page (decisions.md, 2026-12-26; its place in this phase is Tentative): upload a
+     screenshot, show the guessed anime, episode and timestamp from trace.moe. First read trace.moe's
+     current docs for its limits and errors and put them in the issue. Tests use a fake reply, never
+     the live service. Tell visitors that their image is sent to trace.moe. The
+     PR adds trace.moe to docs/tech-stack.md.
 - **Backend tasks, one at a time, each with its contract in decisions.md first:**
-  1. Search.
+  1. Search (clips; show search is in Phase 1, in the browser).
   2. Popular clips, ordered by `download_count`.
   3. Rate limiting for uploads.
 
   Each one that visitors see gets a ui issue after its backend PR merges.
 - **Real-example test:** searching the One Piece data for "Episode 25" finds clip 12.
-- **Done when:** the four frontend tasks are merged and Mateo has accepted or dropped each backend item.
+- **Done when:** the five frontend tasks are merged and Mateo has accepted or dropped each backend item.
 
 ## Backlog
 Not in a phase. Not filed until its condition is true.
