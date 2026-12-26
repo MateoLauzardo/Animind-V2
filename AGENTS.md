@@ -108,7 +108,7 @@ python -c "import os; print(os.getenv('DATABASE_URL', '').endswith('/animind_tes
 
 ## Lanes
 Owner: Mateo. Name an agent by owner and role: mateo/ui-coder, mateo/reviewer.
-- `ui`: frontend/ and its tests; tooling/shoot.py, only its placeholders (dev URL and theme key).
+- `ui`: frontend/ and its tests; tooling/shoot.py, only the dev URL and the dark-only change (#4).
 - `backend`: app/, tests/ (for backend code), requirements*.txt; in tooling/, only the frame-grab
   script (Tentative). Agents write and test it with fakes, but never run it.
 - `db`: db/ (schema.sql and migration files) and the database tests.
@@ -149,8 +149,8 @@ Go through this on every ready PR. Run the full checks yourself.
    signed S3 links). The Mega links in Mateo's data file are the one exception: they are public share
    links, and the part after # belongs in them.
 6. **Issue and plan:** built what the issue says, nothing extra, nothing that contradicts plan.md.
-7. **UI changes:** follow docs/STYLE_GUIDE.md; before and after screenshots in light mode, dark mode
-   and at 768px are listed in the PR; open the page in a browser at those sizes too.
+7. **UI changes:** follow docs/STYLE_GUIDE.md; before and after screenshots at 1440px and
+   768px (the site is dark only) are listed in the PR; open the page in a browser at those sizes too.
 8. **API use:** the frontend API base URL comes from one config value, and every API error and empty
    state is handled in the UI.
 9. **Migration safety:** Non-negotiable 9, with schema.sql and the migration in sync.
@@ -164,7 +164,8 @@ When unsure whether something is a violation, ask in the PR instead of guessing.
 ## Frontend
 Before changing anything in frontend/ that people see, read docs/STYLE_GUIDE.md and follow it. While
 it says it is waiting for Mateo's references, build no visuals.
-Check every change in a real browser in light mode, dark mode and at 768px, with before and after
+The site is dark only: no light mode and no theme switch (specs/decisions.md, 2026-12-26).
+Check every change in a real browser at 1440px and at 768px, with before and after
 screenshots (owners/mateo.md, "Screenshots"). They stay local: agents can't upload images, and
 screenshots are never committed.
 

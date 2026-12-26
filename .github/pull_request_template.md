@@ -22,7 +22,7 @@ Closes #n
 ## Questions for Mateo
 <each with the default used. Also tell the lead, who keeps specs/inbox.md.>
 ## Screenshots
-<for UI changes: folders and key files of the before/after sets (light, dark, 1440px and 768px), one
+<for UI changes: folders and key files of the before/after sets (1440px and 768px), one
 line each on what it shows, and what you checked. Local only, not uploaded. Otherwise N/A.>
 
 ## Checklist
