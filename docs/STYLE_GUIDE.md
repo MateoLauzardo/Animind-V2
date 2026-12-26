@@ -40,9 +40,9 @@ the file that defines them.
 | Variable | Value | Use |
 |---|---|---|
 | `--bg` | `#0A0A0B` | page |
-| `--surface` | `#131315` | cards, search box, pop-up |
-| `--raised` | `#1E1E21` | menus, a hovered card, placeholders |
-| `--line` | `#2A2A2E` | dividers and card edges (decoration only) |
+| `--surface` | `#131315` | header, clip cards, search box, pop-up |
+| `--raised` | `#1E1E21` | menus, a hovered clip card, placeholders |
+| `--line` | `#2A2A2E` | dividers and clip card edges (decoration only) |
 | `--control` | `#7A808D` | borders of inputs and buttons |
 | `--text` | `#F2F3F5` | main text |
 | `--muted` | `#A9AFBA` | details such as size and duration |
@@ -66,7 +66,8 @@ Tentative: the device's own font, because Mateo hasn't provided one and nothing 
 |---|---|---|
 | Page heading | 32 / 40px (26 / 32px under 600px wide) | 700 |
 | Section and pop-up heading | 20 / 28px | 600 |
-| Card title | 16 / 22px | 600 |
+| Show card title | 20 / 28px | 600 |
+| Clip card title | 16 / 22px | 600 |
 | Body, buttons, inputs | 16 / 24px | 400, buttons 600 |
 | Details | 14 / 20px | 400 |
 
@@ -76,17 +77,19 @@ Tentative: the device's own font, because Mateo hasn't provided one and nothing 
 
 ## Spacing and shape (Tentative)
 - Steps: 4, 8, 12, 16, 24, 32 and 48px. Nothing in between.
-- Page: at most 1280px wide, centred, except the show grid, which uses the full window width. Side margin 32px, or 16px under 600px wide.
-- Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only on filter chips.
+- Page: at most 1280px wide, centred. Side margin 32px, or 16px under 600px wide. The show grid is the
+  exception: it uses the full window width, with no side margin.
+- Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
+  on filter and sort chips.
 - Shadows only on things that float: the menu and the pop-up.
 - Anything clickable is at least 44px high.
 
 ## Page structure
 **Header**, on every page: the name "Animind" as plain text on the left (Tentative, until Mateo provides
-a logo), then links in the middle. "Shows" goes to the home page. "Anime search" is added only when that page is
-built. No login, perks, events or blog. The header is slim and stays at the
-top while scrolling, as in the reference. Set `scroll-padding-top` to its height, so it never covers the
-item with keyboard focus.
+a logo), then links in the middle. "Shows" goes to the home page. "Anime search" is added only when that
+page is built. No login, perks, events or blog. The header is slim and stays at the top while scrolling,
+as in the reference. It is solid `--surface` with a `--line` edge below, so images never show through it.
+Set `scroll-padding-top` to its height, so it never covers the item with keyboard focus.
 
 **Home page**, top to bottom:
 1. Heading "Collection" and the number of shows displayed, centred.
@@ -121,12 +124,14 @@ under 600px wide, because they have text below the image. A page never scrolls s
   new tab".
 - **Thumbnail shape: 16:9** (Mateo, #3). Any other shape is cropped to fit: the image fills the box from
   its centre (`object-fit: cover`). The file itself is never changed.
-- Images load lazily. The box keeps its shape before the image
-  arrives, so nothing jumps.
+- Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
 - The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
   new tab with `rel="noopener noreferrer"`.
-- **Hover and focus** (Tentative): the card gets a `--control` border, and the image grows to 1.04 inside
-  its box.
+- **Hover and focus** (Tentative): the image grows to 1.04 inside its box, under the black layer. On hover
+  the card also gets a 1px `--text` edge. `--control` is too faint on a bright image (1.4).
+- **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
+  the next card. `--focus` has a contrast of at least 3 there.
+- The edge and the ring are outlines, not borders, so nothing moves when they appear.
 
 **Mega message**, above the grid whenever Mega shows are displayed: "Shows marked Opens on Mega are
 stored on Mega, which limits free downloads." Wording is Tentative.
@@ -135,7 +140,11 @@ stored on Mega, which limits free downloads." Wording is Tentative.
 - A 16:9 thumbnail with the duration in a corner, then the title (at most 2 lines), then size and
   download count, such as "399 MiB · 12 downloads".
 - `duration_seconds` can be null: then leave the duration out. Never show "0:00" or "unknown".
-- Clicking the card opens the pop-up. A play icon appears on hover and focus.
+- Clicking the card opens the pop-up.
+- **Hover and focus** (Tentative): the card changes to `--raised`, the image grows to 1.04 inside its box
+  and a play icon appears on it.
+- The duration and the play icon sit on black at 60% or darker, in `--text`, so they can be read on any
+  image.
 - **Menu button** (three dots, accessible name "Options for" and the clip title), always visible, with
   "Quick preview" (opens the pop-up) and "Download".
 - The menu opens on click, closes on Escape or a click outside, and gives focus back to its button. The
@@ -144,7 +153,9 @@ stored on Mega, which limits free downloads." Wording is Tentative.
 
 ## Thumbnail placeholder
 Used when `thumbnail_url` is null or missing, or the image fails to load. A plain `--raised` box in the
-same shape, with the first letter of the title in `--muted`. No stock picture and no broken-image icon.
+same shape. No stock picture and no broken-image icon.
+- **Show card:** nothing else in the box, because the title and label already sit on top of it.
+- **Clip card:** the first letter of the title in `--muted`, because the title is below the image.
 
 ## Pop-up
 - A `<dialog>` opened with `showModal()`. At most 960px wide, 24px from the edges, or the full screen
@@ -162,7 +173,7 @@ same shape, with the first letter of the title in `--muted`. No stock picture an
 - **Second button:** no fill, a `--control` border and `--text`.
 - **Input:** `--surface` with a `--control` border.
 - **Focus:** a 2px `--focus` outline, 2px away from the item, using `:focus-visible`. Never remove it
-  without a replacement.
+  without a replacement. Show cards draw it inside (see Show card).
 - **Disabled:** still readable, with the reason or progress in its text.
 - Icons are simple inline SVG drawn for this project, one line style, 20px. No icon library, no emoji.
 
@@ -205,8 +216,8 @@ pop-up, the player box says "Loading preview…".
 - 1440px and 768px screenshots, and a look at 375px. No sideways scrolling, cut-off or overlapping text.
 - The whole page works with the keyboard alone, with focus always visible.
 - Every state above that the change touches has been opened in a real browser.
-- Every image has alt text: the show title on a show card. On a clip card the title is right beside it,
-  so the alt text is empty.
+- Thumbnails have empty alt text (`alt=""`), because the title is always written on or below them. A
+  screen reader would otherwise say it twice.
 
 ## Not covered yet
 - The anime search page. It gets its own section before it is built, including the notice that the
