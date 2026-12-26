@@ -7,7 +7,7 @@ settles one, recorded in specs/decisions.md.
 1. **Shows list (home page):** the site shows every show in one grid: the stored ones from
    `GET /shows?limit=100` (the default page is only 10) and the Mega ones from the frontend data
    file. Show search, A-Z sort and one filter ("Watch here" / "Opens on Mega") run in the browser
-   over both lists.
+   over both lists. Mateo's hero video plays at the top (docs/STYLE_GUIDE.md).
 2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
    grid of clips.
 3. **Pop-up:** clicking a clip asks for a fresh preview link and plays it in a `<video controls>`.

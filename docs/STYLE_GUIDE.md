@@ -24,8 +24,8 @@ them goes into the site.
 - Colour comes almost only from the artwork.
 
 **Left out on purpose:** the news bar, events, perks, blog and newsletter (not wanted, or not asked
-for), the grain over the whole page (it would also cover the video), the large banner image (Mateo
-hasn't provided one), and their pixel lettering.
+for), the grain over the whole page (it would also cover the video), the large banner image (we have
+Mateo's own hero video instead), and their pixel lettering.
 **Not in the screenshots:** a hovered tile, the clip menu, the clip pop-up and the 768px layout. Those
 sections follow Mateo's written answer and stay Tentative.
 **One difference:** the reference tiles on the clips page are about 3:1. Mateo chose 16:9 for ours.
@@ -35,6 +35,7 @@ sections follow Mateo's written answer and stay Tentative.
 2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
 3. **Always say where a click goes.** A visitor knows before clicking that a show opens on Mega.
 4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
+   The hero video on the home page is the one exception (Mateo, 2026-12-26).
 
 ## Colours
 Dark only: no light mode and no theme switch. The page sets `color-scheme: dark`, so scrollbars and
@@ -99,12 +100,27 @@ as in the reference. It is solid `--surface` with a `--line` edge below, so imag
 Set `scroll-padding-top` to its height, so it never covers the item with keyboard focus.
 
 **Home page**, top to bottom:
-1. Heading "Collection" and the number of shows displayed, centred.
-2. One centred row with the search box, the filter and the sort control.
-3. The show grid.
+1. The hero video.
+2. Heading "Collection" and the number of shows displayed, centred.
+3. One centred row with the search box, the filter and the sort control.
+4. The show grid.
 
 **Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
 grid in the order the API gives.
+
+## Hero video
+Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is the one
+thing on the site that moves on its own.
+- **Never cropped:** the whole picture shows (`object-fit: contain`), at most 60% of the window height, on
+  black. Its captions sit near the edges, so cropping would cut them off.
+- Muted, looping, plays by itself, and plays inside the page on phones (`playsinline`).
+- **Pause button:** always visible in a corner, on a dark backing, with the accessible name "Pause video"
+  or "Play video". Nothing else sits on top of the video.
+- **Poster:** one frame of the video with the "AniMind" name. It shows until the video plays, and stays
+  if the video can't load or play, or the browser blocks autoplay. No error message.
+- **With `prefers-reduced-motion: reduce`:** only the poster shows and the video isn't downloaded. The
+  visitor can still press play.
+- The space is reserved from the start, so the page doesn't jump. The show grid never waits for the video.
 
 ## Search, filter and sort
 - They work on the shows already loaded, as the visitor types. There is no submit button.
@@ -187,7 +203,8 @@ same shape. No stock picture and no broken-image icon.
 ## Movement (Tentative)
 - Hover and menus: 150ms. Pop-up: 200ms, fading in and growing from 0.97 to full size.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
-- With `prefers-reduced-motion: reduce`, nothing grows or slides. Changes happen at once.
+- With `prefers-reduced-motion: reduce`, nothing grows or slides. Changes happen at once,
+  and the hero video doesn't start.
 
 ## Loading, empty and error states
 Every view that asks the API for something has all three. Wording is Tentative.

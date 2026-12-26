@@ -9,8 +9,10 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 2. Branch protection on main is off. Default: agents still never push to main.
 3. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
 4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+5. Copy Animind_Website.mp4 to `frontend/media/hero.mp4`, but only when the lead says #19 is merged.
 
 ## Log
+- [open] 2026-12-26, Mateo: the hero video. Mateo copies the file when the lead says #19 is merged.
 - [done, Mateo: "Cyberpunk: Edgerunners"] 2026-12-26, lead: title of Mega show 11.
 - [done, in specs/context/mega-shows.md] 2026-12-26, Mateo: titles and links of 26 shows supplied.
 - [done, Mateo redeployed and checked it] 2026-12-26, backend-coder (#25): Mateo redeploys the API after PR #22 (#14) is merged. Until then
