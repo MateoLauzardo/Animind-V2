@@ -69,6 +69,7 @@ const COLOURS = [
   ["--accent", "Fill of the main button and chosen chips"],
   ["--accent-hover", "Main button on hover"],
   ["--on-accent", "Text on the accent"],
+  ["--control-line", "Edge of small round controls"],
   ["--danger", "Error icon and heading"],
   ["--focus", "Keyboard focus ring"],
 ];
@@ -137,7 +138,7 @@ function makeChips(area, name, choices) {
     input.value = choice;
     input.checked = choice === choices[0];
     input.addEventListener("change", showMatches);
-    chip.append(input, makeIcon("check"), choice);
+    chip.append(input, choice);
     find(area).append(chip);
   }
 }

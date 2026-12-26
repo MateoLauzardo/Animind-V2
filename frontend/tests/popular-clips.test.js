@@ -8,6 +8,7 @@ const POPULAR = "http://localhost:5000/clips/popular?limit=10";
 
 globalThis.document = fakeDocument;
 globalThis.window = { innerHeight: 900 };
+globalThis.matchMedia = () => ({ matches: true }); // reduced motion, so nothing moves in here
 console.error = () => {}; // the errors in here are made on purpose
 
 // The ten One Piece clips with the most downloads, as the API gives them: clip 15 first, Episode 25 fourth

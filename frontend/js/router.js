@@ -2,6 +2,7 @@
 //   #/                    the home page
 //   #/shows/one-piece     the page of one show
 //   #/anime-search        the anime search page
+//   #/packs               the packs page
 // Anything else is "not-found".
 
 // the API only accepts lowercase letters, digits and hyphens in a slug (app/validation.py)
@@ -14,6 +15,9 @@ export function findPage(hash) {
     return { name: "home" };
   }
 
+  if (hash === "#/packs" || hash === "#/packs/") {
+    return { name: "packs" };
+  }
   if (hash === "#/anime-search" || hash === "#/anime-search/") {
     return { name: "anime-search" };
   }

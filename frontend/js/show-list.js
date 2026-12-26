@@ -7,6 +7,7 @@
 
 export const WATCH_HERE = "Watch here";
 export const ON_MEGA = "Opens on Mega";
+export const COMING_SOON = "Coming soon"; // no folder to open yet
 export const FILTERS = ["All", WATCH_HERE, ON_MEGA];
 
 // turns a show from GET /shows into one for the list
@@ -25,7 +26,7 @@ export function fromMega(show) {
     title: show.title,
     image: `images/${show.image}`,
     address: show.link,
-    label: ON_MEGA,
+    label: show.link ? ON_MEGA : COMING_SOON,
   };
 }
 

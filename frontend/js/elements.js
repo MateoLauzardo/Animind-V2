@@ -19,13 +19,13 @@ export function makeButton(className, text) {
   return button;
 }
 
-// The icons are drawn in index.html
-export function makeIcon(name) {
+// The icons are drawn in index.html, and so are the logos of the video editors
+export function makeIcon(name, kind = "icon") {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  svg.setAttribute("class", "icon");
+  svg.setAttribute("class", kind);
   svg.setAttribute("aria-hidden", "true");
-  use.setAttribute("href", `#icon-${name}`);
+  use.setAttribute("href", `#${kind}-${name}`);
   svg.append(use);
   return svg;
 }

@@ -121,3 +121,48 @@ test("one search at a time, and none after leaving", async () => {
   await settle();
   assert.ok(!page.text().includes("We couldn't"));
 });
+
+
+//SECTION - an image from anywhere on the page
+
+function sendToPage(name, details) {
+  const event = Object.assign(new Event(name, { cancelable: true }), details);
+  fakeDocument.dispatchEvent(event);
+  return event;
+}
+
+test("a pasted and a dropped image are chosen, and nothing is sent", async () => {
+  for (const [name, holder] of [["paste", "clipboardData"], ["drop", "dataTransfer"]]) {
+    const page = open();
+    sendToPage(name, { [holder]: { files: [image] } });
+    await settle();
+    assert.ok(page.text().includes("Choose another"), name);
+    assert.equal(waiting.length, 0);
+    page.leave();
+  }
+});
+
+test("pasted text changes nothing, and dragged text stays with the browser", () => {
+  const page = open();
+  sendToPage("paste", { clipboardData: { files: [] } });
+  const drag = sendToPage("dragover", { dataTransfer: { types: ["text/plain"], files: [] } });
+  assert.equal(drag.defaultPrevented, false);
+  assert.ok(page.text().includes("Choose an image"));
+  page.leave();
+});
+
+test("after leaving, the page doesn't listen any more", () => {
+  const page = open();
+  page.leave();
+  sendToPage("paste", { clipboardData: { files: [image] } });
+  assert.ok(!page.text().includes("Choose another"));
+});
+
+test("the image can't change during a search", async () => {
+  const page = open();
+  page.choose(image);
+  await page.press("Search");
+  sendToPage("paste", { clipboardData: { files: [new File(["text"], "notes.txt", { type: "text/plain" })] } });
+  assert.ok(!page.text().includes("We couldn't read that image."));
+  page.leave();
+});

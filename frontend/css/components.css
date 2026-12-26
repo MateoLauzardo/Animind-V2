@@ -32,7 +32,8 @@
   padding: 0 16px;
   border: 1px solid var(--control);
   border-radius: 8px;
-  background: transparent;
+  background: var(--panel);
+  box-shadow: var(--top-light);
   color: var(--text);
   font: 600 1rem/1.5 var(--font);
   cursor: pointer;
@@ -40,17 +41,17 @@
 }
 
 .button:hover {
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .button.main {
   border-color: transparent;
-  background: var(--accent);
+  background: var(--white-panel);
   color: var(--on-accent);
 }
 
 .button.main:hover {
-  background: var(--accent-hover);
+  background: var(--white-panel-light);
 }
 
 .button:disabled,
@@ -86,36 +87,78 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 24px;
+  gap: 0 8px;
+  font: 500 0.8125rem/1 var(--control-font);
 }
 
+/* A small round button that opens into a search box when it is used, and stays open while it has text.
+   The controls look 32px high, but a click or a tap counts in 44px */
 .search {
   position: relative;
   display: flex;
   align-items: center;
-  width: 280px;
+  width: 44px;
+  transition: width var(--slow) var(--ease);
+}
+
+.search:focus-within,
+.search:has(input:not(:placeholder-shown)) {
+  width: 240px;
+}
+
+.search::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border: 1px solid var(--control-line);
+  border-radius: 16px;
+  background: var(--panel-light);
+  box-shadow: var(--top-light);
+}
+
+.search:hover::before {
+  border-color: var(--control);
+}
+
+.search:has(input:focus-visible)::before {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .search > .icon {
   position: absolute;
-  left: 12px;
-  color: var(--muted);
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--text);
   pointer-events: none;
 }
 
 .search input {
+  position: relative;
   width: 100%;
   min-height: 44px;
-  padding: 0 44px 0 40px;
-  border: 1px solid var(--control);
-  border-radius: 8px;
-  background: var(--surface);
+  padding: 0 0 0 44px;
+  border: 0;
+  outline: none; /* the round box above has it */
+  background: transparent;
   color: var(--text);
   font: inherit;
+  cursor: pointer;
+}
+
+.search input:focus,
+.search input:not(:placeholder-shown) {
+  padding: 0 44px 0 38px;
+  cursor: text;
 }
 
 .search input::placeholder {
   color: var(--muted);
+  opacity: 0;
+}
+
+.search input:focus::placeholder {
   opacity: 1;
 }
 
@@ -127,63 +170,78 @@
 .search .icon-button {
   position: absolute;
   right: 0;
+  background: none;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0 6px;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+/* a thin line between the groups */
+.controls .chips::before {
+  content: "";
+  width: 1px;
+  height: 18px;
+  margin-right: 2px;
+  background: var(--control-line);
 }
 
 .chip {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 44px;
+  min-height: 32px;
+  margin: 6px 0;
   padding: 0 16px;
-  border: 1px solid var(--control);
-  border-radius: 22px;
-  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--top-light);
+  color: var(--muted);
+  font: 500 0.8125rem/1 var(--control-font);
   cursor: pointer;
-  transition: background-color var(--quick) var(--ease);
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease);
 }
 
-/* the real radio button covers the chip, so clicks and arrow keys work as usual */
+/* the real radio button covers the chip and a little more, so clicks and arrow keys work as usual */
 .chip input {
   position: absolute;
-  inset: 0;
+  inset: -7px 0;
   margin: 0;
+  width: 100%;
+  height: 44px;
   opacity: 0;
   cursor: pointer;
 }
 
-.chip .icon {
-  display: none;
-}
-
 .chip:hover {
-  background: var(--raised);
+  border-color: var(--control);
+  color: var(--text);
 }
 
 .chip:has(input:checked) {
   border-color: transparent;
-  background: var(--accent);
+  background: var(--white-panel);
   color: var(--on-accent);
-}
-
-/* the check mark means the choice isn't shown by colour alone */
-.chip:has(input:checked) .icon {
-  display: block;
 }
 
 .chip:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* phones zoom in on an input with smaller text */
+@media (pointer: coarse) {
+  .search input {
+    font-size: 1rem;
+  }
 }
 
 /* Grids */
@@ -200,6 +258,12 @@
 .card-grid.shows {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: var(--show-gap, 4px);
+}
+
+/* black behind a dimmed tile, so the shapes in the background don't show through it */
+.card-grid.shows > li {
+  border-radius: 4px;
+  background: var(--bg);
 }
 
 /* The window that the show grid scrolls in. js/show-window.js measures --tile-height. The half row says
@@ -229,7 +293,7 @@
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .thumbnail img {
@@ -238,7 +302,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--quick) var(--ease);
+  transition: transform var(--zoom) ease-out;
 }
 
 /* Show card: the image, with the title drawn on it. A show that plays here also has a small label */
@@ -249,33 +313,7 @@
   border-radius: 4px;
   color: var(--text);
   text-decoration: none;
-  transition: transform var(--quick) var(--ease), opacity var(--quick) var(--ease);
-}
-
-.show-card:hover {
-  z-index: 1; /* above its neighbours */
-  transform: perspective(800px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); /* js/tilt.js */
-}
-
-/* The glow, twice as big as the image, so its edge never shows. White only: the artwork is the colour.
-   Below the label, so the label stays as easy to read */
-.show-card .thumbnail::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: radial-gradient(circle closest-side, var(--glow), transparent);
-  opacity: 0;
-  transform: translate(var(--glow-x, 0), var(--glow-y, 0));
   transition: opacity var(--quick) var(--ease);
-}
-
-.show-card:focus-visible .thumbnail::after {
-  opacity: 1;
-}
-
-/* in the middle for the keyboard, wherever the mouse was before */
-.show-card:focus-visible:not(:hover) .thumbnail::after {
-  transform: none;
 }
 
 /* While one tile has the keyboard focus or the mouse, the others dim */
@@ -285,10 +323,6 @@
 
 /* a touch screen keeps "hover" on the last tile that was touched, so it is left out */
 @media (hover: hover) {
-  .show-card:hover .thumbnail::after {
-    opacity: 1;
-  }
-
   .card-grid.shows:has(.show-card:hover) .show-card:not(:focus-visible, :hover) {
     opacity: var(--dimmed);
   }
@@ -329,7 +363,7 @@
 .show-card:focus-visible img,
 .clip-card:hover img,
 .clip-card:has(.clip-open:focus-visible) img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 /* The hover edge and the focus ring. Outlines, not borders, so nothing moves. Inside the card, because
@@ -364,12 +398,13 @@
   position: relative;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: var(--top-light);
   transition: background-color var(--quick) var(--ease);
 }
 
 .clip-card:not(.loading):hover {
-  background: var(--raised);
+  background: var(--panel-light);
 }
 
 .clip-card .thumbnail {
@@ -510,7 +545,7 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--raised);
+  background: var(--panel-light);
   box-shadow: 0 8px 24px var(--image-shade);
   animation: menu-in var(--quick) var(--ease);
 }
@@ -565,7 +600,7 @@
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
   color: var(--text);
 }
 
@@ -650,8 +685,23 @@ html:has(.popup[open]) {
 }
 
 @media (max-width: 599px) {
-  .search {
+  /* no room to open on the same line, so it is always open */
+  .search,
+  .search:focus-within,
+  .search:has(input:not(:placeholder-shown)) {
     width: 100%;
+  }
+
+  .search input {
+    padding: 0 44px 0 38px;
+  }
+
+  .search input::placeholder {
+    opacity: 1;
+  }
+
+  .controls .chips::before {
+    display: none;
   }
 
   .card-grid:not(.shows) {
@@ -670,9 +720,12 @@ html:has(.popup[open]) {
 /* Anime search page */
 .image-search {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 16px;
-  margin-top: 8px;
+  width: 100%;
+  max-width: 800px;
+  margin: 8px auto 0;
+  text-align: center;
 }
 
 .image-search > p,
@@ -680,26 +733,96 @@ html:has(.popup[open]) {
   margin: 0;
 }
 
+.image-stage {
+  width: 100%;
+  margin: 16px 0;
+}
+
 .image-box {
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 16px;
-  width: 100%;
-  min-height: 320px;
-  padding: 24px;
-  border: 2px dashed var(--control);
-  border-radius: 10px;
+  min-height: 360px;
+  padding: 32px 24px;
+  border: 2px dashed var(--control-line);
+  border-radius: 16px;
+  background: var(--panel);
+  cursor: pointer;
+  transition: background-color var(--slow) var(--ease), border-color var(--slow) var(--ease);
 }
 
+.image-box.chosen {
+  border-style: solid;
+}
+
+.image-box:not(.searching):hover,
 .image-box.dragging {
-  border-color: var(--accent);
-  background: var(--surface);
+  border-color: var(--text);
+  background: var(--panel-light);
+}
+
+.image-box.searching {
+  cursor: default;
+}
+
+/* The folder opens under the mouse, and when an image is dragged over the page */
+.folder {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  fill: var(--raised);
+  stroke: var(--text);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.folder-front {
+  fill: var(--surface);
+  transform-origin: 50% 82%;
+  transition: transform var(--slow) var(--ease);
+}
+
+.image-box:hover .folder-front,
+.image-box.dragging .folder-front {
+  transform: skewX(-14deg) scaleY(0.82);
+}
+
+.folder-image {
+  transition: transform var(--slow) var(--ease);
+}
+
+.image-box:hover .folder-image,
+.image-box.dragging .folder-image {
+  transform: translateY(-3px);
 }
 
 .image-preview {
+  position: relative;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+.image-box.chosen .image-preview {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* a line of light goes down over the image while the search runs */
+.image-box.searching .image-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 3px solid var(--text);
+  background: linear-gradient(transparent 60%, var(--text));
+  opacity: 0.5;
+  animation: scan 1400ms linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
 }
 
 /* the whole image, whatever its shape */
@@ -707,11 +830,15 @@ html:has(.popup[open]) {
   display: block;
   max-width: 100%;
   max-height: 360px;
-  border-radius: 4px;
 }
 
 .image-preview p {
   margin: 0;
+}
+
+.image-search > .button {
+  min-width: 200px;
+  border-radius: 22px;
 }
 
 .search-results {
@@ -719,14 +846,529 @@ html:has(.popup[open]) {
 }
 
 .search-results .message {
-  justify-items: start;
   padding: 16px 0;
 }
 
 .search-result {
   display: grid;
   gap: 8px;
-  padding: 16px 0;
+  padding: 32px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--top-light), var(--under-light);
+}
+
+.search-result .popup-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+}
+
+.sure-bar {
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.sure-bar-filled {
+  height: 100%;
+  background: linear-gradient(90deg, var(--control), var(--accent));
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-box:hover .folder *,
+  .image-box.dragging .folder * {
+    transform: none;
+  }
+
+  .image-box.searching .image-preview::after {
+    display: none;
+  }
+}
+
+/* The panel with video editors, at the end of the home page */
+.editors {
+  margin-top: 64px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-dark);
+}
+
+.editors-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-dark-bar);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.editors-format {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.editors-body {
+  display: grid;
+  padding: 48px 32px 32px;
+}
+
+.editors .section-heading {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.editors-text {
+  max-width: 48ch;
+  margin: 8px auto 40px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.editors-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editor {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 128px;
+  padding: 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-dark-item);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 599px) {
+  .editors-body {
+    padding: 32px 16px 16px;
+  }
+
+  .editors-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* The three big numbers */
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 96px 0 0;
+  text-align: center;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.counter dd {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; /* the numbers don't shake while they count */
+}
+
+.counter dt {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+@media (max-width: 599px) {
+  .counters {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* The packs page: one row for each pack */
+.packs-heading,
+.packs-intro {
+  text-align: center;
+}
+
+/* the three tabs fit on one line on a phone */
+@media (max-width: 599px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 12px;
+  }
+
+  .site-header .nav-link {
+    margin: 0;
+    padding-inline: 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+}
+
+.packs {
+  width: 100%;
+  max-width: 860px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-dark-item);
+}
+
+.pack-picture {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 208px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--panel-light);
+}
+
+.pack-picture .thumbnail {
+  width: 100%;
+}
+
+.pack-picture .logo {
+  width: 60%;
+  height: auto;
+}
+
+.pack-words {
+  flex: 1;
+}
+
+.pack-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.pack-words p {
+  margin: 0;
+}
+
+.pack-words .details {
+  margin-top: 4px;
+}
+
+.pack-get,
+.pack-soon {
+  flex: none;
+}
+
+.pack-soon {
+  color: var(--muted);
+}
+
+@media (max-width: 599px) {
+  .pack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pack-picture {
+    width: 100%;
+  }
+}
+
+/* What is Animind: words on the left, and a wall of pictures that fades into the page. Below it three parts */
+.what-is {
+  --side: max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
+  margin-top: 96px;
+}
+
+.what-is-top {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 480px;
+  padding-inline: var(--side);
+}
+
+.what-is-wall {
+  position: absolute;
+  inset: 0 var(--side) 0 44%;
+  height: fit-content;
+  margin-block: auto; /* in the middle, next to the words */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: center;
+  gap: 2px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 45%),
+    linear-gradient(to bottom, transparent, black 12%, black 75%, transparent);
+  mask-composite: intersect;
+}
+
+.what-is-wall .thumbnail {
+  border-radius: 4px;
+}
+
+.what-is-words {
+  position: relative;
+  max-width: min(460px, 44%); /* next to the pictures, not over them */
+}
+
+.what-is-heading {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.what-is-words p {
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.what-is-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  padding: 32px var(--side) 0;
+}
+
+.what-is-parts h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.what-is-parts p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The questions: a list, with the open answer next to it. The answer is in the list right after its question,
+   and the grid puts it in the second column */
+.questions {
+  margin-top: 112px;
+}
+
+.questions-heading {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+
+.question-list {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 32px;
+}
+
+.question-group {
+  grid-column: 1;
+  margin: 0;
+  padding: 20px 16px 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.question-group:first-child {
+  padding-top: 0;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  grid-column: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.question:hover {
+  background: var(--panel-dark-item);
+}
+
+.question[aria-expanded="true"] {
+  border-color: var(--line);
+  background: var(--panel-light);
+}
+
+.question[aria-expanded="true"]::after {
+  content: "\2192" / ""; /* an arrow to the answer, which screen readers skip */
+  font-weight: 400;
+}
+
+.answer {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: start;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-dark);
+  animation: answer-in 250ms var(--ease);
+}
+
+.answer[hidden] {
+  display: none;
+}
+
+@keyframes answer-in {
+  from { opacity: 0; }
+}
+
+.answer-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.answer-text {
+  margin: 12px 0 24px;
+}
+
+.answer-pictures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.answer-pictures .thumbnail {
+  border-radius: 4px;
+}
+
+.answer-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-points li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-dark-item);
+}
+
+.answer-points h4 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.answer-points p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+@media (max-width: 899px) {
+  .question-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question[aria-expanded="true"]::after {
+    rotate: 90deg; /* the answer is below it */
+  }
+
+  .answer {
+    align-self: stretch;
+    margin: 8px 0 16px;
+    padding: 20px;
+  }
+
+  .what-is-parts {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .what-is-top {
+    display: block;
+    min-height: 0;
+  }
+
+  .what-is-words {
+    max-width: none;
+  }
+
+  .what-is-wall {
+    position: static;
+    height: auto;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    max-height: 300px;
+    margin: 0 calc(-1 * var(--side));
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .what-is-parts,
+  .answer-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    animation: none;
+  }
 }
 
 /* Loading, empty and error messages */

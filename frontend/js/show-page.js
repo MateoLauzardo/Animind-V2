@@ -6,6 +6,7 @@ import { make, makeBackLink, makeButton, makeErrorMessage, makeHeading, makeIcon
   makeThumbnail, markNewTab } from "./elements.js";
 import { loadShow } from "./load-show.js";
 import { moreOnMega } from "./mega-shows.js";
+import { revealOnScroll } from "./reveal.js";
 
 const LOADING_CARDS = 8; // two rows on a wide window
 
@@ -113,6 +114,7 @@ export function makeShowPage(slug) {
       grid.append(card);
     }
     results.replaceChildren(grid);
+    revealOnScroll([...grid.children], `clips of ${slug}`);
   }
 
   function showProblem(error) {

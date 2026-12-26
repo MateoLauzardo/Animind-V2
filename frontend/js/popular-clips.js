@@ -4,6 +4,7 @@ import { getPopularClips } from "./api.js";
 import { closeClipMenu } from "./clip-menu.js";
 import { openClipPopup } from "./clip-popup.js";
 import { make } from "./elements.js";
+import { revealOnScroll } from "./reveal.js";
 import { makeClipCard } from "./show-page.js";
 
 // Returns the box for the page, and leave() for when the visitor goes to another page
@@ -39,6 +40,7 @@ export function makePopularClips() {
       }
       box.append(heading, grid);
       box.hidden = false;
+      revealOnScroll([heading, ...grid.children], "popular clips");
     } catch (error) {
       console.error(error);
     }

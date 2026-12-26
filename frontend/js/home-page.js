@@ -1,15 +1,21 @@
 // The home page: every show in a grid, with search, filter and sort. The shows from Mega are in a file, so
 // they are there at once. The ones from the API join them when they arrive.
+import { makeQuestions, makeWhatIs } from "./about.js";
 import { getShows } from "./api.js";
+import { makeCounters } from "./counters.js";
+import { makeEditors } from "./editors.js";
 import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage } from "./elements.js";
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
+import { moreShows, ONE_PIECE_ON_MEGA, withOnePiece } from "./more-shows.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
+import { revealOnScroll } from "./reveal.js";
 import { makeRise } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 import { makeShowWindow } from "./show-window.js";
+import { slideTiles } from "./slide.js";
 
 const ORDERS = ["A to Z", "Z to A"];
 const LOADING_CARDS = 10; // two rows on a wide window
@@ -55,7 +61,11 @@ function makeSearchBox(onChange) {
   });
 
   box.append(makeIcon("search"), input, clearButton);
-  return { box, input, clear };
+  function write(text) {
+    input.value = text;
+    clearButton.hidden = false;
+  }
+  return { box, input, clear, write };
 }
 
 // A row of chips where one is chosen, the first one to begin with
@@ -72,7 +82,7 @@ function makeChips(name, choices, onChange) {
     input.value = choice;
     input.checked = choice === choices[0];
     input.addEventListener("change", onChange);
-    chip.append(input, makeIcon("check"), choice);
+    chip.append(input, choice);
     group.append(chip);
     inputs.push(input);
   }
@@ -92,8 +102,15 @@ function makeChips(name, choices, onChange) {
 // how far down the grid was when the visitor left the home page, for when they come back
 let keptPlace = 0;
 
+// what the visitor searched for in the footer. The next home page starts with it
+let firstSearch = "";
+
+export function startSearchWith(text) {
+  firstSearch = text;
+}
+
 export function makeHomePage() {
-  const shows = megaShows.map(fromMega);
+  const shows = [...megaShows, ...moreShows].map(fromMega);
   let status = "loading"; // of the shows from the API: "loading", "ready" or "failed"
   const hero = makeHeroVideo();
 
@@ -108,10 +125,19 @@ export function makeHomePage() {
   const sort = makeChips("Sort", ORDERS, showNewMatches);
   const controls = make("div", "controls");
   controls.append(search.box, filter.group, sort.group);
+  if (firstSearch !== "") {
+    search.write(firstSearch);
+    firstSearch = "";
+    keptPlace = 0;
+  }
 
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
   const popularClips = makePopularClips();
+  const editors = makeEditors();
+  const counters = makeCounters();
+  const whatIs = makeWhatIs();
+  const questions = makeQuestions();
   const problem = make("div"); // the error, when the API can't be reached
 
   // the window with the grid, or a message
@@ -167,9 +193,11 @@ export function makeHomePage() {
 
   // after a new search, filter or sort. A show that arrives late leaves the grid where it is
   function showNewMatches() {
-    showMatches();
-    showWindow.goToTop();
-    rise.update();
+    slideTiles(grid, showWindow.box, () => {
+      showMatches();
+      showWindow.goToTop();
+      rise.update();
+    });
   }
 
   function leave() {
@@ -187,26 +215,36 @@ export function makeHomePage() {
     showMatches();
 
     try {
-      shows.push(...(await getShows()).map(fromApi));
+      const stored = withOnePiece((await getShows()).map(fromApi));
+      const withoutCopy = shows.filter((show) => show !== ONE_PIECE_ON_MEGA); // there after a failed try
+      shows.splice(0, shows.length, ...withoutCopy, ...stored);
       status = "ready";
     } catch (error) {
       console.error(error);
       status = "failed";
+      if (!shows.includes(ONE_PIECE_ON_MEGA)) {
+        shows.push(ONE_PIECE_ON_MEGA);
+      }
       problem.append(makeErrorMessage("We couldn't load all the shows.", "Try again", () => {
         heading.focus({ preventScroll: true }); // the button that has the focus now goes away
         load();
       }));
     }
-    showMatches();
-    rise.update();
+    slideTiles(grid, showWindow.box, () => {
+      showMatches();
+      rise.update();
+    });
   }
 
   load();
   rise.start(); // the shows from Mega are in the grid by now
+  revealOnScroll([editors.box, ...editors.items], "editors");
+  revealOnScroll([...counters.children], "counters");
+  revealOnScroll([...whatIs.children, ...questions.children], "about");
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results,
-      popularClips.box],
+      popularClips.box, editors.box, counters, whatIs, questions],
     leave: leave,
   };
 }

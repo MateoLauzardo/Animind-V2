@@ -3,11 +3,12 @@
   color-scheme: dark;
 
   /* colours */
-  --bg: #0A0A0B;
-  --surface: #131315;
-  --raised: #1E1E21;
-  --line: #2A2A2E;
+  --bg: #000000;
+  --surface: #08080A;
+  --raised: #17171A;
+  --line: #222226;
   --control: #7A808D;
+  --control-line: #3A3A40; /* the edge of the small round controls */
   --text: #F2F3F5;
   --muted: #A9AFBA;
   --accent: #F2F3F5;
@@ -15,17 +16,31 @@
   --on-accent: #0A0A0B;
   --danger: #FF8A80;
   --focus: #7CC4FF;
+  /* Every panel goes from dark grey at the top to almost black, with a fine grain. --image-shade and the
+     images themselves have none of this */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .07 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --panel: var(--grain), linear-gradient(#101012, #020203);
+  --panel-light: var(--grain), linear-gradient(#1A1A1D, #070708); /* under the mouse, and on top of a panel */
+  --panel-dark: var(--grain), linear-gradient(#030304, #020202); /* the video editors and the footer */
+  --panel-dark-bar: var(--grain), linear-gradient(#0A0A0B, #070708);
+  --panel-dark-item: var(--grain), linear-gradient(#070708, #040405);
+  --white-panel: linear-gradient(#FFFFFF, #C6C9D0); /* the chosen control and the main button */
+  --white-panel-light: linear-gradient(#FFFFFF, #E2E4E9);
+  --top-light: inset 0 1px 0 rgb(255 255 255 / 7%); /* the thin light edge on top of a panel */
+  --under-light: 0 28px 44px -30px rgb(255 255 255 / 28%); /* a soft light below a big panel */
+  --footer-light: rgb(255 255 255 / 22%); /* the light below the footer */
   --image-shade: rgb(0 0 0 / 60%); /* behind text on an image. Never lighter */
   --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
-  --glow: rgb(255 255 255 / 25%); /* on the show tile under the mouse */
   --dimmed: 0.6; /* the other show tiles */
 
   /* type */
   --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --control-font: "DM Sans", Inter, "Helvetica Neue", Arial, sans-serif; /* one that is on the device */
 
   /* movement */
   --quick: 150ms;
   --slow: 200ms;
+  --zoom: 400ms; /* the image under the mouse */
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* layout */

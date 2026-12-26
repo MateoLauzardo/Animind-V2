@@ -1,10 +1,11 @@
 // The show tiles fade in and rise into place, each one once until the page is loaded again: the ones in view
 // when the home page opens, one shortly after the other, and the ones further down the first time the
 // visitor scrolls to them. Nothing is hidden in the CSS, so if this doesn't run, the tiles are simply there.
+import { EASE, makeViewCheck, wantsLessMovement } from "./motion.js";
+
 const DISTANCE = 24; // pixels
 const ONE_TILE = 350; // milliseconds
 const LAST_START = 250; // milliseconds, so all of it takes 600
-const EASE = "cubic-bezier(0.2, 0, 0, 1)"; // the same as --ease in css/tokens.css
 
 let opened = false; // the home page has been opened before
 const seen = new Set(); // the addresses of the shows whose tile has been in view
@@ -42,16 +43,9 @@ export function makeRise(grid, scrollBox) {
     observer.unobserve(tile);
   }
 
-  // the tiles in the part of the scroll window that is inside the browser window
   function tilesInView() {
-    const box = scrollBox.getBoundingClientRect();
-    const top = Math.max(box.top, 0);
-    const bottom = Math.min(box.bottom, window.innerHeight);
-
-    return [...grid.children].filter((tile) => {
-      const place = tile.getBoundingClientRect();
-      return place.bottom > top && place.top < bottom;
-    });
+    const isInView = makeViewCheck(scrollBox);
+    return [...grid.children].filter((tile) => isInView(tile.getBoundingClientRect()));
   }
 
   function update() {
@@ -89,7 +83,7 @@ export function makeRise(grid, scrollBox) {
   function start() {
     const first = !opened;
     opened = true;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (wantsLessMovement()) {
       return;
     }
     // just before the first time the tiles are painted, so they don't flash

@@ -15,11 +15,24 @@
 <body>
   <!-- The icons, drawn for this project. js/elements.js uses them by name -->
   <svg hidden>
+    <!-- the marks of the video editors (js/editors.js), drawn here by hand and not taken from a file -->
+    <symbol id="logo-premiere" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="9" style="fill: var(--line)"/><text x="24" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" style="fill: var(--text)">Pr</text></symbol>
+    <symbol id="logo-after-effects" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="9" style="fill: var(--line)"/><text x="24" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" style="fill: var(--text)">Ae</text></symbol>
+    <symbol id="logo-davinci" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5" style="fill: var(--line); stroke: var(--accent-hover)" stroke-width="2.5"/><g style="fill: var(--text)"><path id="petal" d="M24 22.5C16.5 19 17 9 24 8.500C31 9 31.5 19 24 22.500z"/><use href="#petal" transform="rotate(120 24 24)"/><use href="#petal" transform="rotate(240 24 24)"/></g></symbol>
+    <symbol id="logo-vegas" viewBox="0 0 48 48"><path d="M7 20V41H41V7H7V13H14L24 33L34 13" fill="none" style="stroke: var(--accent-hover)" stroke-width="4.5"/></symbol>
+    <symbol id="logo-filmora" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" style="fill: var(--line)"/><path d="M13 17l8-8 7.5 7.5-8 8zM29.5 17.500l7.5 7.5-15.5 15-7.5-7.500z" style="fill: var(--text)"/></symbol>
+    <symbol id="logo-capcut" viewBox="0 0 48 48"><path d="M45 11.500L6 32v2a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5v-1M45 36.500L6 16v-2a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v1" fill="none" style="stroke: var(--text)" stroke-width="4.5"/></symbol>
+    <symbol id="logo-kinemaster" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" style="fill: var(--muted)"/><text x="24.5" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" style="fill: var(--bg)">K</text><g style="fill: var(--bg)"><circle cx="24" cy="7.5" r="2.6"/><circle cx="39.7" cy="18.9" r="2.6"/><circle cx="33.7" cy="37.3" r="2.6"/><circle cx="14.3" cy="37.3" r="2.6"/><circle cx="8.3" cy="18.9" r="2.6"/></g></symbol>
+    <symbol id="logo-alight" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" style="fill: var(--line)"/><path d="M10 24a14 14 0 0 1 28 0c0 5-2 9-5 12M16 24a8 8 0 0 1 16 0c0 5-3 9-7 11M22 24a2 2 0 0 1 4 0c0 3-2 5-5 7" fill="none" style="stroke: var(--text)" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="logo-folder" viewBox="0 0 96 64"><path d="M14 12a4 4 0 0 1 4-4h20l7 7h33a4 4 0 0 1 4 4v33a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" style="fill: var(--line)"/><path d="M24 18h48v22H24z" style="fill: var(--text)"/><path d="M30 24h26M30 29h18" fill="none" style="stroke: var(--muted)" stroke-width="2"/><path d="M12 30a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4l-2 24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" style="fill: var(--muted)"/><text x="48" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" style="fill: var(--bg)">Ae</text></symbol>
     <symbol id="icon-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></symbol>
     <symbol id="icon-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.2"/><path d="M4 16.5a6 6 0 0 1 12 0"/></symbol>
+    <symbol id="icon-film" viewBox="0 0 20 20"><path d="M3 4h14v12H3zM7 4v12M13 4v12M3 8h4M3 12h4M13 8h4M13 12h4"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 20 20"><path d="M6 2.5h8v15H6zM9 15h2"/></symbol>
     <symbol id="icon-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
     <symbol id="icon-play" viewBox="0 0 20 20"><path d="M7 4.5v11l8.5-5.5z"/></symbol>
-    <symbol id="icon-pause" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></symbol>
     <symbol id="icon-out" viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7"/></symbol>
     <symbol id="icon-error" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v5M10 13.8v.01"/></symbol>
     <symbol id="icon-more" viewBox="0 0 20 20"><path d="M10 4.5v.01M10 10v.01M10 15.5v.01" stroke-width="3"/></symbol>
@@ -31,6 +44,7 @@
     <nav aria-label="Main">
       <a class="nav-link" href="#/" data-page="home">Shows</a>
       <a class="nav-link" href="#/anime-search" data-page="anime-search">Anime search</a>
+      <a class="nav-link" href="#/packs" data-page="packs">Packs</a>
     </nav>
   </header>
 
