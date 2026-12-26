@@ -66,6 +66,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: PRs #13, #22 (#14) and #24 (#15) are merged. ui-coder's style preview (#23) is built and
+  Mateo is looking at it. The API needs a redeploy by Mateo (#25). GO.
 - 2026-12-26: Mateo supplied the Mega titles and links (specs/context/mega-shows.md). The Mega-shows
   issue still waits for the images. GO.
 - 2026-12-26: Phase 0 is tagged `checkpoint-phase-0` at 06d8da7. Phase 1 issues are #14 to #21, plus

@@ -9,7 +9,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 2. Is Mega show 11 "Cyberpunk" really Cyberpunk: Edgerunners? Default: "Cyberpunk", as given.
 3. Branch protection on main is off. Default: agents still never push to main.
 4. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
-5. Redeploy the API after PR #22 is merged (#25). Until then the live API accepts `POST /shows` without a key.
+5. Redeploy the API: PR #22 is merged (#25). Until then the live API accepts `POST /shows` without a key.
 6. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 
 ## Log
