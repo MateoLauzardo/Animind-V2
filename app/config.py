@@ -78,3 +78,29 @@ def get_cors_origins():
             origins.append(origin)
     
     return origins
+
+
+
+# Tentative: how many clips one address can upload in one period. 0 turns the limit off
+def get_upload_limit():
+    return get_whole_number("UPLOAD_LIMIT", 10)
+
+
+# Tentative: how long that period is, in seconds. 0 turns the limit off too
+def get_upload_limit_seconds():
+    return get_whole_number("UPLOAD_LIMIT_SECONDS", 3600)
+
+
+# reads an optional setting that must be 0 or more, not set (or empty) means the default
+def get_whole_number(name, default):
+
+    text = os.getenv(name)
+
+    if not text:
+        return default
+
+    # isdecimal is False for "-1", "1.5" and "ten"
+    if not text.isdecimal():
+        raise RuntimeError(f"{name} must be a whole number, 0 or more.")
+
+    return int(text)

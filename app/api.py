@@ -23,6 +23,15 @@ def create_app(service, admin_key, cors_origins=None):
     def require_admin():
         if not is_admin():
             raise UnauthorizedError()
+
+
+    # the address the request came from
+    # our load balancer adds the real address at the END of X-Forwarded-For,
+    # everything before it was sent by the visitor and can be fake
+    def get_visitor_address():
+        forwarded = request.headers.get("X-Forwarded-For", "")
+        last = forwarded.split(",")[-1].strip()
+        return last or request.remote_addr
     
 
     # runs after EVERY request, also for errors and for the OPTIONS request a browser sends first
@@ -49,7 +58,7 @@ def create_app(service, admin_key, cors_origins=None):
     @app.errorhandler(ClipServiceError)
     def handle_error(error):
         # return "error": str(self) , status code 
-        return jsonify(error.to_dict()), error.status_code
+        return jsonify(error.to_dict()), error.status_code, error.headers
     
     
     
@@ -142,6 +151,10 @@ def create_app(service, admin_key, cors_origins=None):
     def upload_clip_route(slug:str):
         
         
+        # check BEFORE reading the file, so a blocked upload costs us almost nothing
+        if not is_admin():
+            service.check_upload_limit(get_visitor_address())
+
         # comes from request 
         title_given = request.form.get("title")
         file_given = request.files.get("file")
