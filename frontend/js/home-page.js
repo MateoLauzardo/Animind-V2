@@ -2,6 +2,7 @@
 import { getShows } from "./api.js";
 import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage, makeThumbnail }
   from "./elements.js";
+import { makeHeroVideo } from "./hero-video.js";
 import { chooseView, countText, fromApi } from "./show-list.js";
 
 const ORDERS = ["A to Z", "Z to A"];
@@ -89,6 +90,7 @@ function makeSortChips(onChange) {
 
 export function makeHomePage() {
   let shows = [];
+  const hero = makeHeroVideo();
 
   const heading = makeHeading("Collection");
   heading.classList.add("centred");
@@ -145,5 +147,9 @@ export function makeHomePage() {
   }
 
   load();
-  return { title: "Animind", parts: [heading, count, controls, results] };
+  return {
+    title: "Animind",
+    parts: [hero.box, heading, count, controls, results],
+    leave: hero.stop,
+  };
 }

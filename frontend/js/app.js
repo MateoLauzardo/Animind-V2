@@ -23,10 +23,16 @@ function makeNotFoundPage() {
   };
 }
 
+let page;
+
 function showPage() {
   const address = findPage(window.location.hash);
 
-  let page;
+  // a page with something running, like the hero video, stops it when the visitor leaves
+  if (page && page.leave) {
+    page.leave();
+  }
+
   if (address.name === "home") {
     page = makeHomePage();
   } else if (address.name === "show") {
