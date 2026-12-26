@@ -1,6 +1,7 @@
 // The card of one show in the grid. The whole card is one link.
 import { make, makeThumbnail, openInNewTab } from "./elements.js";
 import { ON_MEGA } from "./show-list.js";
+import { followPointer } from "./tilt.js";
 
 // The images have the title drawn on them, so the card's own title is hidden text for screen readers.
 // Without an image it is visible, so a card always has a name
@@ -27,5 +28,6 @@ export function makeShowCard(show) {
   }
 
   card.append(thumbnail, title, place);
+  followPointer(card);
   return card;
 }

@@ -215,6 +215,16 @@
   display: none; /* for browsers that don't know scrollbar-width */
 }
 
+/* The window waits a little lower until the visitor scrolls down to it (js/rise.js) */
+.show-window {
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+}
+
+.show-window.waiting-to-rise {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
 /* The 16:9 box for an image. Without an image it is a plain placeholder */
 .thumbnail {
   position: relative;
@@ -242,6 +252,49 @@
   border-radius: 4px;
   color: var(--text);
   text-decoration: none;
+  transition: transform var(--quick) var(--ease), opacity var(--quick) var(--ease);
+}
+
+.show-card:hover {
+  z-index: 1; /* above its neighbours */
+  transform: perspective(800px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); /* js/tilt.js */
+}
+
+/* The glow, twice as big as the image, so its edge never shows. White only: the artwork is the colour.
+   Below the label, so the label stays as easy to read */
+.show-card .thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle closest-side, var(--glow), transparent);
+  opacity: 0;
+  transform: translate(var(--glow-x, 0), var(--glow-y, 0));
+  transition: opacity var(--quick) var(--ease);
+}
+
+.show-card:focus-visible .thumbnail::after {
+  opacity: 1;
+}
+
+/* in the middle for the keyboard, wherever the mouse was before */
+.show-card:focus-visible:not(:hover) .thumbnail::after {
+  transform: none;
+}
+
+/* While one tile has the keyboard focus or the mouse, the others dim */
+.card-grid.shows:has(.show-card:focus-visible) .show-card:not(:focus-visible, :hover) {
+  opacity: var(--dimmed);
+}
+
+/* a touch screen keeps "hover" on the last tile that was touched, so it is left out */
+@media (hover: hover) {
+  .show-card:hover .thumbnail::after {
+    opacity: 1;
+  }
+
+  .card-grid.shows:has(.show-card:hover) .show-card:not(:focus-visible, :hover) {
+    opacity: var(--dimmed);
+  }
 }
 
 /* only without an image */
@@ -595,5 +648,16 @@ html:has(.popup[open]) {
   .show-card img,
   .clip-card img {
     transform: none !important;
+  }
+
+  /* nothing grows, and the grid doesn't wait to rise */
+  .show-card img,
+  .clip-card img {
+    transform: none !important;
+  }
+
+  .show-window.waiting-to-rise {
+    opacity: 1;
+    transform: none;
   }
 }
