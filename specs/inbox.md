@@ -7,9 +7,8 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
 1. Data and image files for the 38 Mega shows: title, image (16:9, about 800px wide, under 150 KB), Mega link. The Mega-shows issue isn't filed until they are here.
 2. Branch protection on main is off. Default: agents still never push to main.
-3. db/migration_add_status.sql has no undo comment. Default: leave it as it is.
-4. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
-5. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
+3. Local setup, both yours: add `http://localhost:3000` to CORS_ORIGINS (Phase 1), and the `minio` hosts-file line (Phase 2).
+4. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 
 ## Log
 - [done, Mateo: white accent, keep the rest as written] 2026-12-26, ui-coder (#3): style guide choices, with defaults. Show images: answered,
@@ -41,7 +40,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
   `http://minio:9000`, so preview and download links should carry a name that only works inside
   Docker. Read from the code, not confirmed by running it. Mateo: add `127.0.0.1 minio` to the
   Windows hosts file? No code change. Local stack only. Default: nothing changes; needed by Phase 2.
-- [open] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
+- [done, Mateo: leave it as it is] 2026-12-26, db-coder (no issue): db/migration_add_status.sql has no undo comment, which
   Non-negotiable 9 requires of every migration. Mateo: add one? Default: leave it as it is.
 - [open] 2026-12-26, lead (no issue): GitHub shows main as not protected. Mateo: turn on branch
   protection (require a PR and CI). Default: agents still never push to main.

@@ -21,7 +21,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
 
 ## Phase 1: Shows list and show page
 - **Goal:** a visitor can browse real data from the API.
-- **Lanes:** backend (task 1), ui (tasks 2-7)
+- **Lanes:** backend (task 1), ui (tasks 2-8)
 - **Tasks:**
   1. backend-coder (P1, label `backend`, the first backend issue): `POST /shows` needs the admin key
      (`X-Admin-Key`, 401 `UnauthorizedError` without it), like the other admin routes. Update the
@@ -43,6 +43,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
   7. ui-coder, before the first screenshots: tooling/shoot.py stops when a page doesn't answer 200, and
      opens a new page for each route (reviewer's notes on PR #11). In Git Bash, run it with
      `MSYS_NO_PATHCONV=1`, or use PowerShell.
+  8. ui-coder, right after task 2: a one-page visual style preview built from docs/STYLE_GUIDE.md, for
+     Mateo to look at (#23).
 - **Real-example test:** a fixture of One Piece shows all 15 episodes, not the first 10. Backend:
   `POST /shows` without the key gives 401 and creates no show; with it, it gives 201.
 - **Done when:** both pages work against the local API and against fixtures, and `POST /shows` is
@@ -56,7 +58,8 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
      `frontend/images/`, both supplied by Mateo first. Agents download nothing and make nothing up.
      Every Mega show has its image from this first issue: 16:9, cropped to fit, about 800px wide and
      under 150 KB. The home page joins this list with `GET /shows`, and search and sort run in the
-     browser over both.
+     browser over both. If `GET /shows` fails, the Mega shows still appear, with a short error for the
+     rest (Tentative).
   2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
      that Mega limits free downloads.
   3. The show grid's filter: "Watch here" or "Opens on Mega".
