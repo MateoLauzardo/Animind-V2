@@ -30,6 +30,9 @@ export function makeClipCard(clip, onOpen) {
     thumbnail.append(make("span", "clip-duration", duration));
   }
   open.append(thumbnail, make("span", "clip-title", clip.title));
+  if (clip.show_title) { // only in a list with clips of several shows
+    open.append(make("span", "details clip-show", clip.show_title));
+  }
 
   const footer = make("div", "clip-footer");
   const details = `${sizeText(clip.size_bytes)} · ${downloadsText(clip.download_count)}`;

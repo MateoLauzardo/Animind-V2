@@ -36,9 +36,10 @@ export function durationText(duration) {
   return `${minutes}:${twoDigits(seconds)}`;
 }
 
-// What a screen reader says for the button on a clip card: "Play Episode 25, 23 minutes 40 seconds"
+// What a screen reader says for the button on a clip card: "Play Episode 25, 23 minutes 40 seconds",
+// or "Play Episode 25 from One Piece, ..." in a list with clips of several shows
 export function clipButtonName(clip) {
-  const name = `Play ${clip.title}`;
+  const name = clip.show_title ? `Play ${clip.title} from ${clip.show_title}` : `Play ${clip.title}`;
   if (!clip.duration_seconds) {
     return name;
   }

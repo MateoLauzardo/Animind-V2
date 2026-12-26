@@ -103,6 +103,19 @@ body {
   text-align: center;
 }
 
+/* a part of a page below its main part */
+.section-heading {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.popular-clips {
+  margin-top: 32px;
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
