@@ -178,6 +178,10 @@ answer, instead of guessing.
 ## Frontend
 Before changing anything in frontend/ that people see, read docs/STYLE_GUIDE.md and follow it. While
 it says it is waiting for Mateo's references, build no visuals.
+The ui-coder uses the `frontend-design` skill when building or restyling visible pages, but
+docs/STYLE_GUIDE.md always wins: dark only, white accent, 16:9 images, no logo or fonts unless Mateo
+provides them. No new use of the Playwright or figma plugins unless Mateo asks. tooling/shoot.py and
+browser checks with the Playwright package in .venv stay as they are.
 The site is dark only: no light mode and no theme switch (specs/decisions.md, 2026-12-26).
 Check every change in a real browser at 1440px and at 768px, with before and after
 screenshots (owners/mateo.md, "Screenshots"). They stay local: agents can't upload images, and
