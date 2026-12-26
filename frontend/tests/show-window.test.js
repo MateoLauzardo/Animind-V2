@@ -75,3 +75,45 @@ test("the place is restored once, and a new search goes to the top", () => {
   measure();
   assert.equal(showWindow.box.scrollTop, 0);
 });
+
+// like a real element, it can't scroll further than the grid is long
+function limitScrolling(box, furthest) {
+  let place = 0;
+  box.furthest = furthest;
+  Object.defineProperty(box, "scrollTop", {
+    get: () => place,
+    set: (value) => { place = Math.min(value, box.furthest); },
+  });
+}
+
+test("the place is right when One Piece arrives late and adds a row", () => {
+  const showWindow = makeTestWindow(451);
+  limitScrolling(showWindow.box, 345); // 25 shows in 5 rows
+  showWindow.display(makeGrid(135));
+  measure();
+  assert.equal(showWindow.box.scrollTop, 345);
+
+  showWindow.box.furthest = 484; // One Piece starts the sixth row
+  measure();
+  assert.equal(showWindow.box.scrollTop, 451);
+});
+
+test("a late show doesn't move a visitor who has scrolled or searched", () => {
+  const scrolled = makeTestWindow(451);
+  limitScrolling(scrolled.box, 345);
+  scrolled.display(makeGrid(135));
+  measure();
+  scrolled.box.scrollTop = 200;
+  scrolled.box.furthest = 484;
+  measure();
+  assert.equal(scrolled.box.scrollTop, 200);
+
+  const searched = makeTestWindow(451);
+  limitScrolling(searched.box, 345);
+  searched.display(makeGrid(135));
+  measure();
+  searched.goToTop();
+  searched.box.furthest = 484;
+  measure();
+  assert.equal(searched.box.scrollTop, 0);
+});

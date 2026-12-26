@@ -207,6 +207,7 @@
   --rows: 2.5;
   max-height: min(var(--rows) * var(--tile-height, 135px) + 2 * var(--show-gap), 70vh);
   overflow: hidden auto;
+  overflow-anchor: none; /* a show that arrives late doesn't move the window */
   scrollbar-width: none;
 }
 
