@@ -69,6 +69,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: PRs #33 (home page) and #34 are merged. The show page (#20, PR #36) is approved and waits for
+  Mateo to merge. ui-coder is on the hero video (#35); Mateo's file is there. Then #37, a small bug. GO.
 - 2026-12-26: Mateo approved the style preview (#23), and PR #27 is merged. The home page (#19) is next. GO.
 - 2026-12-26: Mateo approved the hero video for the home page. Its issue is filed when #19 is merged. GO.
 - 2026-12-26: Mateo redeployed the API with #14 and saw `POST /shows` return 401 without the admin key on

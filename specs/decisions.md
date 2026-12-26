@@ -3,6 +3,12 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **ui-coder uses the `frontend-design` skill** when building or restyling visible
+  pages. docs/STYLE_GUIDE.md always wins: dark only, white accent, 16:9 images, no logo or fonts unless
+  Mateo provides them. The home page (#19), show page (#20) and style preview (#23) were built without the
+  skill, from Mateo's references and the style guide; the hero video (#35) is the first to use it.
+- 2026-12-26, Mateo: no new use of the Playwright or figma plugins unless Mateo asks. The lead reads this
+  as leaving tooling/shoot.py and the browser checks with the Playwright package in .venv as they are.
 - 2026-12-26, Mateo: branch protection on main stays off for now. It is to be turned on before the site
   goes public (now.md). Agents still never push to main.
 - 2026-12-26, Mateo (#23): **style preview approved** as it is, including the show images under 60% black
