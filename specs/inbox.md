@@ -9,7 +9,7 @@ The open items, most blocking first, one line each. Keep it under 10; older item
 2. Local setup: the `minio` hosts-file line, needed to try the pop-up on the local stack (#84). Mateo adds it.
 3. One small playable clip, uploaded and approved locally, for the same check (#84).
 4. The thumbnails go live (#76): migration, deploy, the One Piece image, the script. HTTPS comes before the steps that send the admin key.
-5. The site goes public (#77): Mateo has the lead's plan. Open: which domain, and whether Mateo accepts the legal risk of public anime clips.
+5. The site goes public (#77): Mateo has the lead's plan. The domain is animindclips.com, and the API is redeployed. Open: whether Mateo accepts the legal risk of public anime clips.
 6. The contracts for popular clips, clip search and the upload limit are the lead's proposals (decisions.md). Default: built as proposed.
 7. May the chosen filter do without its check mark? Default: no, ui-coder brings it back in the next batch.
 8. The FAQ says new clips come every week. Is that right? Default: it stays, as on the old site. Asked in ui-coder's tab.
