@@ -6,7 +6,11 @@ Source: Mateo's answers in #1 and specs/decisions.md. He asked for a dark theme 
 feel of https://animeclips.online/clips/. Never copy that site's code, logo, text or images, and never
 download anything from it.
 
-**Tentative** marks a choice Mateo didn't make. It was picked so work can go on, and he can change it.
+Mateo approved this guide on 2026-12-26 (#3): a white accent, "Animind" as plain text, the device's own
+font, and the rest as written here.
+
+**Tentative** marks a detail an agent picked and Mateo didn't ask for himself. Build it as written; he can
+still change it.
 
 ## What the reference shows
 From nine screenshots Mateo took on 2026-12-26. They stay on his PC as references only, and nothing in
@@ -28,14 +32,14 @@ sections follow Mateo's written answer and stay Tentative.
 
 ## Principles
 1. **The artwork is the colour.** The page stays dark and quiet, so thumbnails stand out.
-2. **One accent colour.** It marks what the visitor can do or has chosen, never decoration.
+2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
 3. **Always say where a click goes.** A visitor knows before clicking that a show opens on Mega.
 4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
 
 ## Colours
 Dark only: no light mode and no theme switch. The page sets `color-scheme: dark`, so scrollbars and
-form controls are dark too. All values are Tentative. Use the variable, never the hex value, outside
-the file that defines them.
+form controls are dark too. Mateo chose the white accent; the exact values are Tentative. Use the
+variable, never the hex value, outside the file that defines them.
 
 | Variable | Value | Use |
 |---|---|---|
@@ -46,20 +50,23 @@ the file that defines them.
 | `--control` | `#7A808D` | borders of inputs and buttons |
 | `--text` | `#F2F3F5` | main text |
 | `--muted` | `#A9AFBA` | details such as size and duration |
-| `--accent` | `#FFB23E` | main button, chosen filter, current page |
-| `--accent-hover` | `#FFC871` | main button on hover |
-| `--on-accent` | `#17120A` | text on the accent |
+| `--accent` | `#F2F3F5` | fill of the main button and of the chosen filter and sort chips |
+| `--accent-hover` | `#D3D6DC` | main button on hover |
+| `--on-accent` | `#0A0A0B` | text on the accent |
 | `--danger` | `#FF8A80` | error icon and heading |
 | `--focus` | `#7CC4FF` | keyboard focus ring |
 
 **Contrast** (calculated with the WCAG formula). The lowest result for each colour is on `--raised`:
-text 14.9, muted 7.5, accent 9.2, danger 7.2, focus 8.8, control 4.2. Text on the accent is 10.3. Text
-needs at least 4.5; borders and focus rings need at least 3. A new colour pair needs the same check.
+text 14.9, muted 7.5, accent 14.9, danger 7.2, focus 8.8, control 4.2. Text on the accent is 17.8, and
+13.5 on hover. Text needs at least 4.5; borders and focus rings need at least 3. A new colour pair needs the same check.
+
+The accent is the same white as `--text`, so it only works as a fill, never as coloured text. In the
+header, the current page is `--text` with `aria-current="page"`, and the other links are `--muted`.
 
 Never show meaning by colour alone: a chosen filter also has a check mark, and an error also has words.
 
 ## Type
-Tentative: the device's own font, because Mateo hasn't provided one and nothing is downloaded.
+The device's own font (Mateo, #3). Nothing is downloaded.
 `system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
 
 | Use | Size / line height | Weight |
@@ -85,8 +92,8 @@ Tentative: the device's own font, because Mateo hasn't provided one and nothing 
 - Anything clickable is at least 44px high.
 
 ## Page structure
-**Header**, on every page: the name "Animind" as plain text on the left (Tentative, until Mateo provides
-a logo), then links in the middle. "Shows" goes to the home page. "Anime search" is added only when that
+**Header**, on every page: the name "Animind" as plain text on the left (Mateo, #3), then
+links in the middle. "Shows" goes to the home page. "Anime search" is added only when that
 page is built. No login, perks, events or blog. The header is slim and stays at the top while scrolling,
 as in the reference. It is solid `--surface` with a `--line` edge below, so images never show through it.
 Set `scroll-padding-top` to its height, so it never covers the item with keyboard focus.
@@ -222,4 +229,3 @@ pop-up, the player box says "Loading preview…".
 ## Not covered yet
 - The anime search page. It gets its own section before it is built, including the notice that the
   visitor's image is sent to trace.moe.
-- Logo and fonts, if Mateo provides them.
