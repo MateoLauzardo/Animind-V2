@@ -7,6 +7,7 @@ import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { makeShowCard } from "./show-card.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
+import { makeShowWindow } from "./show-window.js";
 
 const ORDERS = ["A to Z", "Z to A"];
 const LOADING_CARDS = 10; // two rows on a wide window
@@ -80,8 +81,14 @@ function makeChips(name, choices, onChange) {
   function reset() {
     inputs[0].checked = true;
   }
-  return { group, chosen, reset };
+  function isFirst() {
+    return inputs[0].checked;
+  }
+  return { group, chosen, reset, isFirst };
 }
+
+// how far down the grid was when the visitor left the home page, for when they come back
+let keptPlace = 0;
 
 export function makeHomePage() {
   const shows = megaShows.map(fromMega);
@@ -94,9 +101,9 @@ export function makeHomePage() {
   const count = make("p", "details show-count");
   count.setAttribute("aria-live", "polite");
 
-  const search = makeSearchBox(showMatches);
-  const filter = makeChips("Filter", FILTERS, showMatches);
-  const sort = makeChips("Sort", ORDERS, showMatches);
+  const search = makeSearchBox(showNewMatches);
+  const filter = makeChips("Filter", FILTERS, showNewMatches);
+  const sort = makeChips("Sort", ORDERS, showNewMatches);
   const controls = make("div", "controls");
   controls.append(search.box, filter.group, sort.group);
 
@@ -104,8 +111,9 @@ export function makeHomePage() {
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
   const problem = make("div"); // the error, when the API can't be reached
 
-  // the grid or a message
+  // the window with the grid, or a message
   const results = make("div", "show-results");
+  const showWindow = makeShowWindow(keptPlace);
   const grid = make("ul", "card-grid shows");
   const items = new Map(); // the grid item of every show, made once
 
@@ -121,12 +129,14 @@ export function makeHomePage() {
   function clearAll() {
     search.clear();
     filter.reset();
-    showMatches();
+    showNewMatches();
   }
 
-  function display(part) {
-    if (part !== grid || !grid.isConnected) {
-      results.replaceChildren(part);
+  function displayGrid(part) {
+    showWindow.display(part);
+    // putting the window in again would lose its place and the keyboard focus
+    if (results.firstElementChild !== showWindow.box) {
+      results.replaceChildren(showWindow.box);
     }
   }
 
@@ -138,16 +148,30 @@ export function makeHomePage() {
 
     if (view.kind === "list") {
       updateItems(grid, view.shows.map(itemOf));
-      display(grid);
+      displayGrid(grid);
     } else if (view.kind === "loading") {
-      display(makeLoadingGrid());
+      displayGrid(makeLoadingGrid());
     } else if (view.kind === "empty") {
-      display(makeMessage("No shows yet."));
+      results.replaceChildren(makeMessage("No shows yet."));
     } else if (view.kind === "no-match") {
-      display(makeMessage("No shows match your search.", "Clear search and filter", clearAll));
+      results.replaceChildren(
+        makeMessage("No shows match your search.", "Clear search and filter", clearAll));
     } else {
       results.replaceChildren(); // the error above says enough
     }
+  }
+
+  // after a new search, filter or sort. A show that arrives late leaves the grid where it is
+  function showNewMatches() {
+    showMatches();
+    showWindow.goToTop();
+  }
+
+  function leave() {
+    hero.stop();
+    // coming back starts with an empty search, so the place only fits if that is how it was left
+    const unchanged = search.input.value === "" && filter.isFirst() && sort.isFirst();
+    keptPlace = unchanged ? showWindow.box.scrollTop : 0;
   }
 
   async function load() {
@@ -173,6 +197,6 @@ export function makeHomePage() {
   return {
     title: "Animind",
     parts: [hero.box, heading, count, controls, megaMessage, problem, results],
-    leave: hero.stop,
+    leave: leave,
   };
 }
