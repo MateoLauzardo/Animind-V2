@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Style preview - Animind</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style-preview.css">
+  <script type="module" src="js/style-preview.js"></script>
+</head>
+<body>
+  <!-- The icons, drawn for this project. Used with <svg class="icon"><use href="#icon-..."> -->
+  <svg hidden>
+    <symbol id="icon-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="icon-out" viewBox="0 0 20 20"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 20 20"><path d="M10 4.5v.01M10 10v.01M10 15.5v.01" stroke-width="3"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 20 20"><path d="M7 4.5v11l8.5-5.5z"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 20 20"><path d="M10 3v9.5M6 9l4 4 4-4M4 16.5h12"/></symbol>
+    <symbol id="icon-error" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v5M10 13.8v.01"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="site-name" href="index.html#/">Animind</a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="index.html#/">Shows</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-heading">Style preview</h1>
+    <p class="preview-intro">Every part of the site's look on one page, for Mateo to check. Nothing here is
+      real: the shows and clips are test data, the pictures are drawn shapes standing in for artwork, and no
+      button loads or downloads anything.</p>
+    <p class="preview-intro"><span class="tentative">Tentative</span> marks a detail an agent picked. It can
+      still change.</p>
+    <nav class="preview-contents" aria-label="On this page">
+      <a href="#colours">Colours</a>
+      <a href="#type">Type</a>
+      <a href="#controls">Header and controls</a>
+      <a href="#shows">Show cards</a>
+      <a href="#clips">Clip cards and menu</a>
+      <a href="#popup">Pop-up</a>
+      <a href="#states">States</a>
+    </nav>
+
+    <section class="preview-section" id="colours">
+      <h2>Colours</h2>
+      <p class="preview-note">Dark only, with white as the accent: Mateo's choices.
+        <span class="tentative">Tentative: the exact values</span></p>
+      <ul class="swatches" id="swatches"></ul>
+    </section>
+
+    <section class="preview-section" id="type">
+      <h2>Type</h2>
+      <p class="preview-note">The visitor's own system font: Mateo's choice.
+        <span class="tentative">Tentative: the sizes</span></p>
+      <div id="type-samples"></div>
+    </section>
+
+    <section class="preview-section" id="controls">
+      <h2>Header and controls</h2>
+      <p class="preview-note">The header is at the top of this page and stays there while you scroll.
+        <span class="tentative">Tentative: its height</span></p>
+
+      <h3>Buttons</h3>
+      <div class="sample-row">
+        <button class="button main" type="button">Main button</button>
+        <button class="button" type="button">Second button</button>
+        <button class="button main" type="button" disabled>Getting link…</button>
+      </div>
+
+      <h3>Keyboard focus ring</h3>
+      <p class="preview-note">Press Tab anywhere on this page to see the real one. These two always show it.</p>
+      <div class="sample-row">
+        <button class="button ring-sample" type="button">Button with focus</button>
+        <button class="button main ring-sample" type="button">Main button with focus</button>
+      </div>
+
+      <p class="preview-note" style="margin-top: 24px">The search, filter and sort row is below, with the
+        show cards it works on.</p>
+    </section>
+
+    <section class="preview-section" id="shows">
+      <h2>Show cards</h2>
+      <p class="preview-note">Hover over a card, or reach it with Tab. Search, filter and sort work on these
+        samples. The cards don't open anything here. The filter reaches the real site with the Mega shows.
+        <span class="tentative">Tentative: hover, spacing, corners, Z to A, and the Mega message</span></p>
+
+      <h3 class="page-heading centred">Collection</h3>
+      <p class="details" id="show-count" aria-live="polite" style="text-align: center"></p>
+
+      <div class="controls">
+        <div class="search">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="search" type="search" placeholder="Search shows" aria-label="Search shows" autocomplete="off">
+          <button class="icon-button" id="clear-search" type="button" aria-label="Clear search" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+          </button>
+        </div>
+        <fieldset class="chips" id="filter-chips"><legend class="hidden-text">Filter</legend></fieldset>
+        <fieldset class="chips" id="sort-chips"><legend class="hidden-text">Sort</legend></fieldset>
+      </div>
+
+      <p class="details" id="mega-message" style="margin: 24px 0 0; text-align: center">Shows marked Opens on
+        Mega are stored on Mega, which limits free downloads.</p>
+      <div class="full-width">
+        <ul class="card-grid shows" id="show-grid"></ul>
+        <div class="message" id="no-match" hidden>
+          <p>No shows match your search.</p>
+          <button class="button" id="clear-all" type="button">Clear search and filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="clips">
+      <h2>Clip cards and menu</h2>
+      <p class="preview-note">Click a card for the pop-up, or the three dots for the menu. The third clip has no
+        known duration, so none is shown. Most have no image, so they show the plain placeholder.
+        <span class="tentative">Tentative: hover and the menu's look</span></p>
+      <ul class="card-grid" id="clip-grid"></ul>
+    </section>
+
+    <section class="preview-section" id="popup">
+      <h2>Pop-up</h2>
+      <p class="preview-note">Closes with the Close button, Escape or a click outside. A player with the
+        browser's own controls goes where the text is. The video waits for the visitor to press play.
+        <span class="tentative">Tentative: its look, and waiting for play</span></p>
+      <div class="sample-row" id="popup-buttons"></div>
+    </section>
+
+    <section class="preview-section" id="states">
+      <h2>Loading, empty and error states</h2>
+      <p class="preview-note"><span class="tentative">Tentative: all the wording</span></p>
+
+      <h3>Loading shows</h3>
+      <ul class="card-grid shows" id="show-skeletons" aria-hidden="true"></ul>
+      <h3>Loading clips</h3>
+      <ul class="card-grid" id="clip-skeletons" aria-hidden="true"></ul>
+
+      <h3>Messages</h3>
+      <div class="message-grid" id="messages"></div>
+    </section>
+  </main>
+
+  <dialog class="popup" id="clip-popup" aria-labelledby="popup-title">
+    <div class="popup-top">
+      <h2 class="popup-title" id="popup-title"></h2>
+      <button class="icon-button" id="popup-close" type="button" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="player" id="popup-player"></div>
+    <div class="popup-bottom">
+      <span class="details" id="popup-details"></span>
+      <button class="button main" id="popup-download" type="button">Download</button>
+    </div>
+  </dialog>
+</body>
+</html>

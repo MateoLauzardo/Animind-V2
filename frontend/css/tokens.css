@@ -15,9 +15,16 @@
   --on-accent: #0A0A0B;
   --danger: #FF8A80;
   --focus: #7CC4FF;
+  --image-shade: rgb(0 0 0 / 60%); /* over an image that has text on it. Never lighter */
+  --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
 
   /* type */
   --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* movement */
+  --quick: 150ms;
+  --slow: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* layout */
   --page-width: 1280px;

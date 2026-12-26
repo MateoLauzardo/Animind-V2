@@ -1,0 +1,138 @@
+/* Only for style-preview.html: the layout around the samples. The samples use the site's own CSS. */
+.preview-intro {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.preview-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.preview-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.preview-section {
+  padding-top: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.preview-section h2,
+.preview-section h3:not(.page-heading) {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.preview-section h2 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.preview-section h3:not(.page-heading) {
+  margin-top: 24px;
+  font-size: 1rem;
+}
+
+.preview-note {
+  max-width: 70ch;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.tentative {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px dashed var(--control);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch-colour {
+  height: 64px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+}
+
+.swatch code,
+.swatch span {
+  display: block;
+}
+
+.type-sample {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.type-clip-title {
+  font-weight: 600;
+}
+
+.sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* shows the keyboard ring without needing the keyboard */
+.ring-sample {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* the show grid uses the full width of the window */
+.full-width {
+  margin: 24px calc(50% - 50cqw);
+}
+
+body {
+  container-type: inline-size;
+}
+
+.message-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.message-grid > div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.preview-section .message-grid h3 {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@media (max-width: 599px) {
+  .type-sample {
+    grid-template-columns: 1fr;
+  }
+}
