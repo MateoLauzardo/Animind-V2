@@ -113,8 +113,8 @@ Set `scroll-padding-top` to its height, so it never covers the item with keyboar
 grid in the order the API gives.
 
 ## Hero video
-Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is the one
-thing on the site that moves on its own.
+Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is one of
+the two things on the site that move on their own (rule 4).
 - **Never cropped:** the whole picture shows (`object-fit: contain`), at most 60% of the window height, on
   black. Its captions sit near the edges, so cropping would cut them off.
 - Muted, looping, plays by itself, and plays inside the page on phones (`playsinline`).
