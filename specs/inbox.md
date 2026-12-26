@@ -5,7 +5,7 @@ Format: `- [open|done] date, who (#issue): the question or decision, and the def
 
 ## Short list
 The open items, most blocking first, one line each. Keep it under 10; older items stay in the Log.
-1. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up #41.
+1. About 12 more Mega shows (title, link and image). Also new versions of code-geass.jpg and steins-gate.jpg, whose drawn titles are misspelled. Neither holds up anything.
 2. Local setup: the `minio` hosts-file line, needed by Phase 2. Mateo does it himself.
 3. Hosting and HTTPS. Phase 5 (CloudFront or a domain). Nothing to do now.
 

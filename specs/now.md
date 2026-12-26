@@ -5,7 +5,7 @@
 Kept by the lead. If you are a new lead, start here, then mission.md, decisions.md and inbox.md.
 No agent writes GO. It counts once Mateo's GO is in this file on origin/main.
 
-**Focus:** Phase 1, shows list and show page (specs/context/roadmap.md).
+**Focus:** Phase 4, Mega shows (specs/context/roadmap.md). Phase 2, the clip pop-up, comes next.
 **Allowed during HOLD:** the lead drafts plans in specs/ and collects questions in inbox.md.
 
 ## Before GO (Mateo)
@@ -69,6 +69,9 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: **Phase 1 is done**, tagged `checkpoint-phase-1` at 4d42e01 after the reviewer checked it: 273
+  backend and 58 frontend tests passed, none skipped, main's CI green. The Mega shows (#41) are built and
+  in review as PR #43, with Mateo's 25 images. GO.
 - 2026-12-26: the Mega-shows issue is filed (#41). Mateo's 26 images are checked: all 800x450 .jpg, under
   115 KB. It starts when they are in frontend/images/ and #39 and #40 are merged. GO.
 - 2026-12-26: PRs #33 (home page) and #34 are merged. The show page (#20, PR #36) is approved and waits for
