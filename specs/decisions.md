@@ -9,8 +9,10 @@ Anything decided in chat is written here (or in an issue) the same day.
   thumbnail route in the backend is only for AWS shows (One Piece). Phase 3 keeps only the clip
   frame-grab and the backend thumbnails for AWS shows. Replaces the part of the thumbnail contract
   that gave Mega shows a backend thumbnail.
-- 2026-12-26, lead, Tentative: Mega shows then need no row in `shows`. The earlier decision made them
-  rows only so they could have a backend thumbnail. Asked in inbox.md.
+- 2026-12-26, Mateo: **Mega shows live only in the frontend data file**, with no database rows. Only AWS
+  shows (One Piece) come from the API. Search and sort run in the browser over both lists together.
+  Replaces the earlier decision of the same day that made each Mega show a row in `shows`.
+- 2026-12-26, Mateo: show images in `frontend/images/` are about 800px wide and under 150 KB each.
 - 2026-12-26, Mateo (#3): **style guide.** "White accent, as in animeclips. Keep the rest as ui-coder
   wrote it." The accent is white, not amber. The rest of the guide in PR #9 stays as written, with
   "Animind" as plain text and the visitor's system font.

@@ -6,7 +6,8 @@ settles one, recorded in specs/decisions.md.
 ## What it does, step by step
 1. **Shows list (home page):** the site shows every show in one grid: the stored ones from
    `GET /shows?limit=100` (the default page is only 10) and the Mega ones from the frontend data
-   file. It has show search, A-Z sort and one filter ("Watch here" / "Opens on Mega").
+   file. Show search, A-Z sort and one filter ("Watch here" / "Opens on Mega") run in the browser
+   over both lists.
 2. **Show page:** for a stored show, it calls `GET /shows/<slug>/clips?limit=100` and shows a
    grid of clips.
 3. **Pop-up:** clicking a clip asks for a fresh preview link and plays it in a `<video controls>`.
@@ -55,7 +56,8 @@ site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in fr
 - Not stored by us. Mateo supplies the title, thumbnail image and Mega link of each one, starting with
   the 38 shows on the old site; agents never invent, scrape or download them.
 - The title, link and image name are in one data file in frontend/, and the images are in
-  `frontend/images/`. The backend isn't involved.
+  `frontend/images/`, about 800px wide and under 150 KB each. Mega shows have no database rows, and
+  the backend isn't involved.
 - Each Mega show has one link or button that opens its Mega folder page. Nothing from Mega plays or is
   listed on our site.
 - Mega limits free visitors' downloads, so show a plain message about it.

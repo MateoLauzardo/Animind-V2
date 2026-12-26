@@ -66,6 +66,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo decided that Mega shows live only in the frontend data file, with their images. The
+  Mega-shows issue waits for the data and images from Mateo. GO.
 - 2026-12-26: Mateo answered the style guide questions (#3): 16:9 images, white accent, the rest as
   written. ui-coder finishes PR #9. #2 is closed, and #4 is merged (PR #11). Phase 0 is done when #9 is
   on main. GO.

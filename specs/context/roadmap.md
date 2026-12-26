@@ -34,7 +34,7 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
   3. ui-coder: API client: lists, paging, and one way to report errors, including error bodies that
      aren't JSON.
   4. ui-coder: shows list page (home), requesting `?limit=100`, with show search and A-Z sort in the
-     browser, loading, empty and error states and a placeholder for a missing poster.
+     browser (built so Phase 4 can add the Mega list to the same search and sort), loading, empty and error states and a placeholder for a missing poster.
   5. ui-coder: show page with the clip grid, requesting `?limit=100`: title, size, duration (may be
      null) and download count. Same three states, plus "show not found" for a 404.
   6. ui-coder: a frontend job in the existing CI that runs `node --test` (shared file .github/; the two
@@ -53,12 +53,14 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 0.**
 - **Tasks:**
   1. The data file in frontend/ (title, Mega link and image name for each show) and the image files in
      `frontend/images/`, both supplied by Mateo first. Agents download nothing and make nothing up.
-     Every Mega show has its image from this first issue: 16:9, cropped to fit.
+     Every Mega show has its image from this first issue: 16:9, cropped to fit, about 800px wide and
+     under 150 KB. The home page joins this list with `GET /shows`, and search and sort run in the
+     browser over both.
   2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
      that Mega limits free downloads.
   3. The show grid's filter: "Watch here" or "Opens on Mega".
 - **Needs from Mateo, before the issue is filed:** the title, image file and Mega link of each of the 38
-  shows. No row in `shows` (Tentative, decisions.md, 2026-12-26).
+  shows. No database rows: Mega shows live only in the data file (decisions.md, 2026-12-26).
 - **Real-example test:** one show from Mateo's file shows its image and opens the right Mega folder
   page, and "Opens on Mega" hides One Piece.
 - **Done when:** every show in the data file shows its image and opens its Mega folder, and no link was
