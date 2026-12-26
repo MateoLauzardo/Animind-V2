@@ -3,6 +3,12 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#41): **show images are used as they are.** The tile shows the image with its drawn
+  title: no visible title of our own, and no darkening except behind the small label. The show's name
+  stays as hidden text for search and screen readers. Replaces the 60% black layer on show images from
+  the approved style preview (#23). code-geass.jpg and steins-gate.jpg have misspelled drawn titles; they
+  stay, and Mateo replaces them later. The lead applies the same to One Piece, whose image also has its
+  title drawn on it, once it has one in Phase 3 (Tentative).
 - 2026-12-26, Mateo: **ui-coder uses the `frontend-design` skill** when building or restyling visible
   pages. docs/STYLE_GUIDE.md always wins: dark only, white accent, 16:9 images, no logo or fonts unless
   Mateo provides them. The home page (#19), show page (#20) and style preview (#23) were built without the

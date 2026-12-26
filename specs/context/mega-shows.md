@@ -7,7 +7,8 @@ links: they are public share links, and the part after `#` belongs in them.
 - Mega shows live only in the frontend data file, with no database rows (specs/decisions.md).
 - **Number 1, One Piece, is an AWS show.** Its Mega link is only an extra "more on Mega" link. It is not a
   second One Piece card in the grid.
-- **Images:** Mateo supplies a 16:9 image for each show later. None are here yet.
+- **Images:** Mateo supplied a 16:9 image for each show on 2026-12-26, named by show, such as `k-on.jpg`.
+  The show's title is drawn on each one.
 - **More shows:** about 12 more will come from Mateo. The duplicate Sword Art Online link is removed.
 
 | # | Title | Mega folder | Note |
