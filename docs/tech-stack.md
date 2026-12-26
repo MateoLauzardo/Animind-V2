@@ -35,4 +35,6 @@ One line per library or service, with why it is here. A PR that adds one adds it
 Approved by Mateo, 2026-12-26 (#2).
 - **Plain HTML, CSS and JavaScript**, no framework and no build step: the site is two views and a
   pop-up, and the files work on any static host
+- **trace.moe** (public API, no key, #63): guesses the anime, episode and time from a visitor's screenshot.
+  The browser calls it directly. Free for 100 searches a day per visitor, and not for commercial use
 - **Node's built-in test runner** (`node --test`): frontend tests with no packages to install
