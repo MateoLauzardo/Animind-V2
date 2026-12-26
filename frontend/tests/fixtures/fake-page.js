@@ -1,5 +1,6 @@
 // A very small stand-in for the browser's document, because Node has no page. It only knows what
-// js/elements.js, js/grid.js and js/clip-popup.js use. Real browsers are checked by hand before each PR.
+// js/elements.js, js/grid.js, js/clip-popup.js and js/clip-menu.js use. Real browsers are checked by
+// hand before each PR.
 
 function makeFakeElement(tag) {
   const element = new EventTarget();
@@ -48,6 +49,10 @@ function makeFakeElement(tag) {
   element.classList = { add: (name) => { element.className += ` ${name}`; } };
   element.querySelector = (wantedTag) => findAll(element, (child) => child.tag === wantedTag)[0];
 
+  element.contains = (other) => other === element
+    || findAll(element, (child) => child === other).length > 0;
+  element.getBoundingClientRect = () => ({ bottom: 0 }); // a test can put it somewhere else
+
   element.focus = () => { fakeDocument.activeElement = element; };
   element.showModal = () => { element.open = true; };
   element.close = () => {
@@ -68,12 +73,13 @@ function makeFakeElement(tag) {
   return element;
 }
 
-export const fakeDocument = {
+// a real event also reaches the document, but here a test sends it there itself
+export const fakeDocument = Object.assign(new EventTarget(), {
   createElement: makeFakeElement,
   createElementNS: (space, tag) => makeFakeElement(tag),
   body: makeFakeElement("body"),
   activeElement: null,
-};
+});
 
 // every element inside this one that passes the check
 export function findAll(element, check) {
