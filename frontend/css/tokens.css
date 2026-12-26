@@ -8,6 +8,7 @@
   --raised: #1E1E21;
   --line: #2A2A2E;
   --control: #7A808D;
+  --control-line: #3A3A40; /* the edge of the small round controls */
   --text: #F2F3F5;
   --muted: #A9AFBA;
   --accent: #F2F3F5;
@@ -28,6 +29,7 @@
 
   /* type */
   --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --control-font: "DM Sans", Inter, "Helvetica Neue", Arial, sans-serif; /* one that is on the device */
 
   /* movement */
   --quick: 150ms;

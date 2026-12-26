@@ -2,10 +2,11 @@
 // they are there at once. The ones from the API join them when they arrive.
 import { getShows } from "./api.js";
 import { makeEditors } from "./editors.js";
-import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage } from "./elements.js";
+import { make, makeButton, makeErrorMessage, makeIcon, makeMessage } from "./elements.js";
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
+import { makePixelHeading, makePixelText } from "./pixel-text.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makeShowCard } from "./show-card.js";
 import { revealOnScroll } from "./reveal.js";
@@ -15,6 +16,7 @@ import { makeShowWindow } from "./show-window.js";
 import { slideTiles } from "./slide.js";
 
 const ORDERS = ["A to Z", "Z to A"];
+const PICTURES = { "A to Z": "A → Z", "Z to A": "Z → A" }; // these two are in pixel letters
 const LOADING_CARDS = 10; // two rows on a wide window
 
 function makeLoadingGrid() {
@@ -75,7 +77,7 @@ function makeChips(name, choices, onChange) {
     input.value = choice;
     input.checked = choice === choices[0];
     input.addEventListener("change", onChange);
-    chip.append(input, makeIcon("check"), choice);
+    chip.append(input, ...(PICTURES[choice] ? makePixelText(PICTURES[choice], choice) : [choice]));
     group.append(chip);
     inputs.push(input);
   }
@@ -100,8 +102,7 @@ export function makeHomePage() {
   let status = "loading"; // of the shows from the API: "loading", "ready" or "failed"
   const hero = makeHeroVideo();
 
-  const heading = makeHeading("Collection");
-  heading.classList.add("centred");
+  const heading = makePixelHeading("Collection");
 
   const count = make("p", "details show-count");
   count.setAttribute("aria-live", "polite");

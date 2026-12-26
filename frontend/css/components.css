@@ -86,36 +86,77 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 24px;
+  gap: 0 8px;
+  font: 500 0.8125rem/1 var(--control-font);
 }
 
+/* A small round button that opens into a search box when it is used, and stays open while it has text.
+   The controls look 32px high, but a click or a tap counts in 44px */
 .search {
   position: relative;
   display: flex;
   align-items: center;
-  width: 280px;
+  width: 44px;
+  transition: width var(--slow) var(--ease);
+}
+
+.search:focus-within,
+.search:has(input:not(:placeholder-shown)) {
+  width: 240px;
+}
+
+.search::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border: 1px solid var(--control-line);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.search:hover::before {
+  border-color: var(--control);
+}
+
+.search:has(input:focus-visible)::before {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .search > .icon {
   position: absolute;
-  left: 12px;
-  color: var(--muted);
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--text);
   pointer-events: none;
 }
 
 .search input {
+  position: relative;
   width: 100%;
   min-height: 44px;
-  padding: 0 44px 0 40px;
-  border: 1px solid var(--control);
-  border-radius: 8px;
-  background: var(--surface);
+  padding: 0 0 0 44px;
+  border: 0;
+  outline: none; /* the round box above has it */
+  background: transparent;
   color: var(--text);
   font: inherit;
+  cursor: pointer;
+}
+
+.search input:focus,
+.search input:not(:placeholder-shown) {
+  padding: 0 44px 0 38px;
+  cursor: text;
 }
 
 .search input::placeholder {
   color: var(--muted);
+  opacity: 0;
+}
+
+.search input:focus::placeholder {
   opacity: 1;
 }
 
@@ -127,47 +168,59 @@
 .search .icon-button {
   position: absolute;
   right: 0;
+  background: none;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0 6px;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+/* a thin line between the groups */
+.controls .chips::before {
+  content: "";
+  width: 1px;
+  height: 18px;
+  margin-right: 2px;
+  background: var(--control-line);
 }
 
 .chip {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 44px;
+  min-height: 32px;
+  margin: 6px 0;
   padding: 0 16px;
-  border: 1px solid var(--control);
-  border-radius: 22px;
-  color: var(--text);
+  border: 1px solid var(--control-line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 500 0.8125rem/1 var(--control-font);
   cursor: pointer;
-  transition: background-color var(--quick) var(--ease);
+  transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease);
 }
 
-/* the real radio button covers the chip, so clicks and arrow keys work as usual */
+/* the real radio button covers the chip and a little more, so clicks and arrow keys work as usual */
 .chip input {
   position: absolute;
-  inset: 0;
+  inset: -7px 0;
   margin: 0;
+  width: 100%;
+  height: 44px;
   opacity: 0;
   cursor: pointer;
 }
 
-.chip .icon {
-  display: none;
-}
-
 .chip:hover {
-  background: var(--raised);
+  border-color: var(--control);
+  color: var(--text);
 }
 
 .chip:has(input:checked) {
@@ -176,14 +229,31 @@
   color: var(--on-accent);
 }
 
-/* the check mark means the choice isn't shown by colour alone */
-.chip:has(input:checked) .icon {
-  display: block;
-}
-
 .chip:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Words in pixel letters (js/pixel-text.js). The height is a multiple of their 7 rows, so they stay sharp */
+.pixel-text {
+  display: block;
+  height: 21px;
+  fill: currentColor;
+}
+
+.chip .pixel-text {
+  height: 7px;
+}
+
+.page-heading .pixel-text {
+  margin: 10px auto;
+}
+
+/* phones zoom in on an input with smaller text */
+@media (pointer: coarse) {
+  .search input {
+    font-size: 1rem;
+  }
 }
 
 /* Grids */
@@ -715,8 +785,23 @@ html:has(.popup[open]) {
 }
 
 @media (max-width: 599px) {
-  .search {
+  /* no room to open on the same line, so it is always open */
+  .search,
+  .search:focus-within,
+  .search:has(input:not(:placeholder-shown)) {
     width: 100%;
+  }
+
+  .search input {
+    padding: 0 44px 0 38px;
+  }
+
+  .search input::placeholder {
+    opacity: 1;
+  }
+
+  .controls .chips::before {
+    display: none;
   }
 
   .card-grid:not(.shows) {
