@@ -119,9 +119,7 @@ body {
 /* The size comes from the window and not from the video, so the page doesn't jump */
 .hero {
   position: relative;
-  width: 100%; /* stays this wide when the height reaches its limit */
-  aspect-ratio: 16 / 9;
-  max-height: 60vh;
+  height: min(56.25vw, 60vh); /* 16:9 across the window, or 60% of its height */
   margin: -32px 0 32px; /* right below the header */
   background: #000;
 }
@@ -159,16 +157,6 @@ body {
 
 .show-results {
   margin-top: 32px;
-}
-
-/* Look A of issue #47, until Mateo has chosen: the header and the hero video line up with the grid.
-   Without the class on <body> it is look B */
-.layout-a .site-header {
-  padding: 0 max(var(--page-margin), calc((100% - var(--page-width)) / 2 + var(--page-margin)));
-}
-
-.layout-a .page > .hero {
-  grid-column: 2;
 }
 
 /* Show page */
