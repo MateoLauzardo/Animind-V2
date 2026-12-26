@@ -22,7 +22,7 @@ links: they are public share links, and the part after `#` belongs in them.
 | 8 | Tokyo Revengers | https://mega.nz/folder/1GJRgQqZ#B1c7zWjROw2OraaSPzsjDQ | |
 | 9 | Dragon Ball | https://mega.nz/folder/D0Aj1STK#qPQLan-RZZ8vMyr2Itm0tg | |
 | 10 | Chainsaw Man | https://mega.nz/folder/9LxVmLSC#rR1SlPN4GbL51yUShCClxg | |
-| 11 | Cyberpunk | https://mega.nz/folder/f0gFnY6K#hQMUzSPJ3N15lwZfbMiQFQ | Title to confirm: may be Cyberpunk: Edgerunners |
+| 11 | Cyberpunk: Edgerunners | https://mega.nz/folder/f0gFnY6K#hQMUzSPJ3N15lwZfbMiQFQ | |
 | 12 | Demon Slayer | https://mega.nz/folder/MVJSiJYJ#IvwA_RC92tkwsgBImVgJLw | |
 | 13 | Attack on Titan | https://mega.nz/folder/UE4QWIoS#I6NyzQOMVbB_grKdvEVHPg | |
 | 14 | Bleach | https://mega.nz/folder/l40HiSyb#Tmie46lC73wFCV1mQ4rXkg | |
