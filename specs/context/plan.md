@@ -54,7 +54,7 @@ site served over HTTPS (GitHub Pages) can't call it until Mateo puts HTTPS in fr
 
 ## Mega shows
 - Not stored by us. Mateo supplies the title, thumbnail image and Mega link of each one, starting with
-  the 38 shows on the old site; agents never invent, scrape or download them.
+  the list in specs/context/mega-shows.md (25 Mega shows, about 12 more to come); agents never invent, scrape or download them.
 - The title, link and image name are in one data file in frontend/, and the images are in
   `frontend/images/`, about 800px wide and under 150 KB each. Mega shows have no database rows, and
   the backend isn't involved.
