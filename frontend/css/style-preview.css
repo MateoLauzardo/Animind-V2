@@ -102,15 +102,6 @@
   outline-offset: 2px;
 }
 
-/* the show grid uses the full width of the window */
-.full-width {
-  margin: 24px calc(50% - 50cqw);
-}
-
-body {
-  container-type: inline-size;
-}
-
 .message-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
