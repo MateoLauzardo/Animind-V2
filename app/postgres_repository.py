@@ -121,16 +121,16 @@ class PostgresClipRepository(ClipRepository):
 
     # create clip
     # NOTE - we don't pass status, the database column defaults to 'pending' so every new clip waits for approval
-    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None):
+    def create(self, show_id, title, file_key, size_bytes, duration_seconds = None, thumbnail_key=None):
 
         with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
             with conn.cursor() as cur:
 
                 try:
                     cur.execute(
-                        "INSERT INTO clips (show_id, title, file_key, size_bytes, duration_seconds) "
-                        "VALUES (%s, %s, %s, %s, %s) RETURNING *",
-                        (show_id, title, file_key, size_bytes, duration_seconds),
+                        "INSERT INTO clips (show_id, title, file_key, size_bytes, duration_seconds, thumbnail_key) "
+                        "VALUES (%s, %s, %s, %s, %s, %s) RETURNING *",
+                        (show_id, title, file_key, size_bytes, duration_seconds, thumbnail_key),
                     )
 
                 # if other show was there
