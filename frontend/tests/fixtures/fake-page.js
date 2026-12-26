@@ -1,5 +1,5 @@
 // A very small stand-in for the browser's document, because Node has no page. It only knows what
-// js/elements.js and js/grid.js use. Real browsers are checked by hand before each PR.
+// js/elements.js, js/grid.js and js/clip-popup.js use. Real browsers are checked by hand before each PR.
 
 function makeFakeElement(tag) {
   const element = new EventTarget();
@@ -33,7 +33,32 @@ function makeFakeElement(tag) {
       element.parent = null;
     }
   };
+  element.prepend = (child) => put(child, 0);
+  element.replaceChildren = (...children) => {
+    for (const child of [...element.children]) {
+      if (typeof child !== "string") {
+        child.remove();
+      }
+    }
+    element.children = [];
+    element.append(...children);
+  };
   element.setAttribute = (name, value) => { element.attributes[name] = value; };
+  element.removeAttribute = (name) => { delete element[name]; };
+  element.classList = { add: (name) => { element.className += ` ${name}`; } };
+  element.querySelector = (wantedTag) => findAll(element, (child) => child.tag === wantedTag)[0];
+
+  element.focus = () => { fakeDocument.activeElement = element; };
+  element.showModal = () => { element.open = true; };
+  element.close = () => {
+    if (element.open) {
+      element.open = false;
+      element.dispatchEvent(new Event("close"));
+    }
+  };
+  // a video
+  element.pause = () => { element.paused = true; };
+  element.load = () => {};
 
   Object.defineProperty(element, "textContent", {
     get: () => element.children
@@ -46,6 +71,8 @@ function makeFakeElement(tag) {
 export const fakeDocument = {
   createElement: makeFakeElement,
   createElementNS: (space, tag) => makeFakeElement(tag),
+  body: makeFakeElement("body"),
+  activeElement: null,
 };
 
 // every element inside this one that passes the check

@@ -33,13 +33,14 @@ async function readErrorMessage(response) {
   return `The API answered ${response.status}`;
 }
 
-async function getList(path, timeLimit) {
+// asks the API for something and gives back its JSON, or throws an ApiError
+async function getJson(path, timeLimit) {
   // stops the request when the time is up, also when the answer has started but never finishes
   const signal = AbortSignal.timeout(timeLimit);
 
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}?limit=${PAGE_SIZE}`, { signal: signal });
+    response = await fetch(`${API_BASE_URL}${path}`, { signal: signal });
   } catch {
     throw new ApiError("no-connection", "The API didn't answer");
   }
@@ -49,19 +50,30 @@ async function getList(path, timeLimit) {
     throw new ApiError(kind, await readErrorMessage(response), response.status);
   }
 
-  let list;
   try {
-    list = await response.json();
+    return await response.json();
   } catch {
     if (signal.aborted) {
       throw new ApiError("no-connection", "The API didn't finish its answer");
     }
     throw new ApiError("failed", "The API's answer wasn't JSON", response.status);
   }
+}
+
+async function getList(path, timeLimit) {
+  const list = await getJson(`${path}?limit=${PAGE_SIZE}`, timeLimit);
   if (!Array.isArray(list)) {
-    throw new ApiError("failed", "The API's answer wasn't a list", response.status);
+    throw new ApiError("failed", "The API's answer wasn't a list");
   }
   return list;
+}
+
+async function getLink(path, timeLimit) {
+  const answer = await getJson(path, timeLimit);
+  if (!answer || typeof answer.url !== "string" || !/^https?:/.test(answer.url)) {
+    throw new ApiError("failed", "The API's answer had no link");
+  }
+  return answer.url;
 }
 
 // the time limit is only passed in by the tests, so they don't have to wait 10 seconds
@@ -71,4 +83,14 @@ export function getShows(timeLimit = API_TIME_LIMIT_MS) {
 
 export function getClips(slug, timeLimit = API_TIME_LIMIT_MS) {
   return getList(`/shows/${encodeURIComponent(slug)}/clips`, timeLimit);
+}
+
+// Both links only work for a while, so ask for a new one each time
+export function getPreviewLink(clipId, timeLimit = API_TIME_LIMIT_MS) {
+  return getLink(`/clips/${clipId}/preview-url`, timeLimit);
+}
+
+// The API counts a download every time this is asked. Only for a click on Download
+export function getDownloadLink(clipId, timeLimit = API_TIME_LIMIT_MS) {
+  return getLink(`/clips/${clipId}/download-url`, timeLimit);
 }

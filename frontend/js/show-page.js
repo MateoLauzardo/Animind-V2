@@ -1,4 +1,5 @@
 // The page of one show: all its clips in a grid.
+import { openClipPopup } from "./clip-popup.js";
 import { clipButtonName, clipCountText, downloadsText, durationText, sizeText } from "./clip-text.js";
 import { make, makeBackLink, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage,
   makeThumbnail, markNewTab } from "./elements.js";
@@ -7,12 +8,14 @@ import { moreOnMega } from "./mega-shows.js";
 
 const LOADING_CARDS = 8; // two rows on a wide window
 
-function makeClipCard(clip) {
+// onOpen(clip, button) runs when the visitor chooses this clip
+function makeClipCard(clip, onOpen) {
   const card = make("li", "clip-card");
 
-  // the pop-up opens from this button in Phase 2. Until then it does nothing
   const open = makeButton("clip-open");
   open.setAttribute("aria-label", clipButtonName(clip));
+  open.setAttribute("aria-haspopup", "dialog");
+  open.addEventListener("click", () => onOpen(clip, open));
 
   const thumbnail = makeThumbnail(clip.thumbnail_url);
   // under the image, so it only shows when there is no image or it can't load
@@ -67,6 +70,18 @@ export function makeShowPage(slug) {
   const count = make("p", "details clip-count");
   count.setAttribute("aria-live", "polite");
   const results = make("div");
+  let popup = null;
+
+  function openPopup(clip, button) {
+    popup = openClipPopup(clip, button);
+  }
+
+  // the pop-up lies over every page, so it closes when the address changes
+  function leave() {
+    if (popup) {
+      popup.close();
+    }
+  }
 
   function setTitle(title) {
     heading.textContent = title;
@@ -86,7 +101,7 @@ export function makeShowPage(slug) {
     count.textContent = clipCountText(clips.length);
     const grid = make("ul", "card-grid");
     for (const clip of clips) {
-      grid.append(makeClipCard(clip));
+      grid.append(makeClipCard(clip, openPopup));
     }
     results.replaceChildren(grid);
   }
@@ -112,5 +127,9 @@ export function makeShowPage(slug) {
   }
 
   load();
-  return { title: "Animind", parts: [makeBackLink(), heading, count, ...makeMegaLinks(slug), results] };
+  return {
+    title: "Animind",
+    parts: [makeBackLink(), heading, count, ...makeMegaLinks(slug), results],
+    leave: leave,
+  };
 }
