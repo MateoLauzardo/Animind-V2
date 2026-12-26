@@ -3,6 +3,8 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#3): show images are wide, 16:9, like animeclips. Any image that isn't 16:9 is
+  cropped to fit.
 - 2026-12-26, Mateo: **questions go through the lead.** Agents never ask Mateo to comment on a GitHub
   issue or PR. They send the lead one short question with a default. The lead asks Mateo in chat, one
   at a time, then posts the answer on the issue and records it here. That counts as the answer on the
