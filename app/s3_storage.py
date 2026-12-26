@@ -10,12 +10,18 @@ class S3FileStorage(FileStorage):
     def __init__(self, bucket, endpoint_url, access_key, secret_key):
 
         # we set these values via terminal command 
-        self.client = boto3.client(
-                "s3",
-                endpoint_url= endpoint_url, # where is the S3 server?
-                aws_access_key_id= access_key, # who are you? username 
-                aws_secret_access_key= secret_key, # who are you? password 
-            )
+        client_settings = {}
+        
+        # no endpoint means real AWS S3, boto3 already knows where that is
+        if endpoint_url is not None:
+            client_settings["endpoint_url"] = endpoint_url # where is the S3 server?
+        
+        # no keys at all means boto3 finds the credentials on its own (the IAM role on AWS)
+        if access_key is not None or secret_key is not None:
+            client_settings["aws_access_key_id"] = access_key # who are you? username 
+            client_settings["aws_secret_access_key"] = secret_key # who are you? password 
+        
+        self.client = boto3.client("s3", **client_settings)
         
         self.bucket = bucket # we keep variable of bucket as we need to be able to write, read and delete from it 
         self.endpoint_url = endpoint_url

@@ -41,9 +41,30 @@ def test_missing_bucket_raises(monkeypatch):
         get_s3_settings()
 
 
-##SECTION - a missing endpoint raises
-def test_missing_endpoint_raises(monkeypatch):
+##SECTION - the endpoint is optional (real AWS S3 has none), so a missing one comes back as None
+def test_missing_endpoint_returns_none(monkeypatch):
     monkeypatch.setenv("S3_BUCKET", "animind-clips")
+    monkeypatch.delenv("S3_ENDPOINT_URL", raising=False)
+
+    settings = get_s3_settings()
+
+    assert settings["bucket"] == "animind-clips"
+    assert settings["endpoint_url"] is None
+
+
+##SECTION - an empty endpoint counts as missing, so it also comes back as None
+def test_empty_endpoint_returns_none(monkeypatch):
+    monkeypatch.setenv("S3_BUCKET", "animind-clips")
+    monkeypatch.setenv("S3_ENDPOINT_URL", "")
+
+    settings = get_s3_settings()
+
+    assert settings["endpoint_url"] is None
+
+
+##SECTION - the bucket is still required when there is no endpoint
+def test_missing_bucket_and_endpoint_raises(monkeypatch):
+    monkeypatch.delenv("S3_BUCKET", raising=False)
     monkeypatch.delenv("S3_ENDPOINT_URL", raising=False)
 
     with pytest.raises(RuntimeError):

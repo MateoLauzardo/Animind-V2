@@ -29,15 +29,14 @@ def get_s3_settings():
     s3_settings = {} 
     
     bucket = os.getenv("S3_BUCKET")
-    endpoint_url = os.getenv("S3_ENDPOINT_URL")
+    # only MinIO needs an endpoint. On real AWS S3 it is unset (or empty), so we return None
+    endpoint_url = os.getenv("S3_ENDPOINT_URL") or None
     access_key = os.getenv("S3_ACCESS_KEY")
     secret_key = os.getenv("S3_SECRET_KEY")
     
     
     if not bucket:
         raise RuntimeError("S3_BUCKET environment variable is not set.")
-    if not endpoint_url:
-        raise RuntimeError("S3_ENDPOINT_URL environment variable is not set.")
     
     
     s3_settings = {
