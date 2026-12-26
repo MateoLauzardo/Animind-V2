@@ -24,7 +24,7 @@ them goes into the site.
 - Colour comes almost only from the artwork.
 
 **Left out on purpose:** the news bar, events, perks, blog and newsletter (not wanted, or not asked
-for), the grain over the whole page (it would also cover the video), the large banner image (we have
+for), grain over the whole page (it would also cover the video; panels have a fine one), the large banner image (we have
 Mateo's own hero video instead), and their pixel lettering.
 **Not in the screenshots:** a hovered tile, the clip menu, the clip pop-up and the 768px layout. Those
 sections follow Mateo's written answer and stay Tentative.
@@ -34,22 +34,26 @@ sections follow Mateo's written answer and stay Tentative.
 1. **The artwork is the colour.** The page stays dark and quiet, so thumbnails stand out.
 2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
 3. **Always say where a click goes.** The message above the grid says that most shows open on Mega.
-4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
-   Two exceptions, both on the home page: the hero video, and the show tiles that rise into place once when
-   the page opens (Mateo, 2026-12-26).
+4. **Movement is slow and quiet.** Most of it answers the visitor: hover, focus, open, close and scroll. Four
+   things move on their own (Mateo, 2026-12-26): the hero video, the background, the parts that rise when a
+   page opens, and the counters, which count up once. All of it stops with reduced motion.
+5. **No neon and no colour of our own** (Mateo, 2026-12-26). Black, white and grey only, also on hover.
+   The logos of the video editors are grey too.
 
 ## Colours
 Dark only: no light mode and no theme switch. The page sets `color-scheme: dark`, so scrollbars and
-form controls are dark too. Mateo chose the white accent; the exact values are Tentative. Use the
+form controls are dark too. Mateo chose the white accent, the black page and the darker panels; the exact
+values are Tentative. Use the
 variable, never the hex value, outside the file that defines them.
 
 | Variable | Value | Use |
 |---|---|---|
-| `--bg` | `#0A0A0B` | page |
-| `--surface` | `#131315` | header, clip cards, search box, pop-up |
-| `--raised` | `#1E1E21` | menus, a hovered clip card, placeholders |
-| `--line` | `#2A2A2E` | dividers and clip card edges (decoration only) |
+| `--bg` | `#000000` | page |
+| `--surface` | `#08080A` | under the panels, inputs |
+| `--raised` | `#17171A` | menus, placeholders |
+| `--line` | `#222226` | dividers and clip card edges (decoration only) |
 | `--control` | `#7A808D` | borders of inputs and buttons |
+| `--control-line` | `#3A3A40` | edge of the small round controls (decoration only) |
 | `--text` | `#F2F3F5` | main text |
 | `--muted` | `#A9AFBA` | details such as size and duration |
 | `--accent` | `#F2F3F5` | fill of the main button and of the chosen filter and sort chips |
@@ -58,9 +62,16 @@ variable, never the hex value, outside the file that defines them.
 | `--danger` | `#FF8A80` | error icon and heading |
 | `--focus` | `#7CC4FF` | keyboard focus ring |
 
-**Contrast** (calculated with the WCAG formula). The lowest result for each colour is on `--raised`:
-text 14.9, muted 7.5, accent 14.9, danger 7.2, focus 8.8, control 4.2. Text on the accent is 17.8, and
-13.5 on hover. Text needs at least 4.5; borders and focus rings need at least 3. A new colour pair needs the same check.
+**Panels** (Mateo, 2026-12-26: "this gradient look", then darker with less grain): the header, cards, buttons
+and boxes go from dark grey at the top to almost black, with a very fine grain and a thin light edge on top.
+The video editors, "What is Animind" and the footer are the darkest. The main button and the chosen chip go
+from white to light grey. The values are the `--panel` and `--white-panel` variables. Never on an image.
+
+**Contrast** (calculated with the WCAG formula). The lowest result for each colour is on the lightest panel,
+`#1A1A1D`: text 15.6, muted 7.9, danger 7.6, focus 9.3, control 4.4. Text on the accent is 17.8, 13.6 on hover
+and 11.9 at the darkest end of the white gradient. `--control-line` is only 1.5, so it never marks something
+alone: the text or icon in the control does. Text needs at least 4.5; borders and focus rings need at
+least 3. A new colour pair needs the same check.
 
 The accent is the same white as `--text`, so it only works as a fill, never as coloured text. In the
 header, the current page is `--text` with `aria-current="page"`, and the other links are `--muted`.
@@ -71,6 +82,9 @@ Never show meaning by colour alone: a chosen filter also has a check mark, and a
 The device's own font (Mateo, #3). Nothing is downloaded.
 `system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
 
+The small round controls use `--control-font`, also only fonts that are on the device. No blocky or pixel
+letters anywhere (Mateo, 2026-12-26).
+
 | Use | Size / line height | Weight |
 |---|---|---|
 | Page heading | 32 / 40px (26 / 32px under 600px wide) | 700 |
@@ -80,6 +94,8 @@ The device's own font (Mateo, #3). Nothing is downloaded.
 | Body, buttons, inputs | 16 / 24px | 400, buttons 600 |
 | Details | 14 / 20px | 400 |
 
+- The new parts of the home page and the Packs page have larger headings than this table (Tentative; the sizes
+  are in `components.css`).
 - Set sizes in `rem`, so the browser's text size setting works.
 - Numbers that line up (duration, size) use `font-variant-numeric: tabular-nums`.
 - Headings and buttons use sentence case, not capitals.
@@ -94,47 +110,59 @@ The device's own font (Mateo, #3). Nothing is downloaded.
 - Corners: 4px on show cards, 10px on clip cards and the pop-up, 8px on buttons and inputs, round only
   on filter and sort chips.
 - Shadows only on things that float: the menu and the pop-up.
-- Anything clickable is at least 44px high.
+- Anything clickable is at least 44px high. The filter and sort chips look 32px high (Mateo's
+  example, 2026-12-26), but the area that takes the click is 44px.
 
 ## Page structure
 **Header**, on every page: the name "Animind" as plain text on the left (Mateo, #3), then
-links in the middle. "Shows" goes to the home page. "Anime search" is added only when that
-page is built. No login, perks, events or blog. The header is slim and stays at the top while scrolling,
-as in the reference. It is solid `--surface` with a `--line` edge below, so images never show through it.
+links in the middle: "Shows" (the home page), "Anime search" and "Packs" (Mateo, 2026-12-26).
+No login, perks, events or blog. The header is slim and stays at the top while scrolling,
+as in the reference. It is a panel with a `--line` edge below. It is never see-through, so images don't show through it.
 Set `scroll-padding-top` to its height, so it never covers the item with keyboard focus.
 
 **Home page**, top to bottom:
 1. The hero video.
 2. Heading "Collection" and the number of shows displayed, centred.
-3. One centred row with the search box, the filter, the sort control and the "Surprise me" button.
+3. One centred row with the search box, the filter, the sort control and, once it is built (#53), the
+   "Surprise me" button.
 4. The show grid.
 5. "Popular clips" (#72, Tentative): the 10 most downloaded clips, as clip cards with the name of their show.
    Without clips, or without an answer from the API, this part isn't there.
+6. "Take the clips into your editor": the logos of eight video editors.
+7. Three counters.
+8. "What is Animind".
+9. "Frequently asked questions".
+
+Mateo asked for parts 6 to 9 on 2026-12-26; their order is Tentative. See "More on the home page". There is no
+"Most popular" row of shows: Mateo tried it and had it removed.
+
+**Footer**, on every page (Mateo, 2026-12-26): see "Footer".
 
 **Show page**, top to bottom: a "Shows" link back, the show title, the number of clips, then the clip
 grid in the order the API gives.
 
 ## Hero video
-Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It is one of
-the two things on the site that move on their own (rule 4).
+Mateo's own video, `frontend/media/hero.mp4` (20 seconds, 16:9). Only on the home page. It moves on its own
+(rule 4).
 - **Never cropped:** the whole picture shows (`object-fit: contain`), at most 60% of the window height, on
   black. Its captions sit near the edges, so cropping would cut them off.
 - Muted, looping, plays by itself, and plays inside the page on phones (`playsinline`).
-- **Pause button:** always visible in a corner, on a dark backing, with the accessible name "Pause video"
-  or "Play video". Nothing else sits on top of the video.
-- **Screen readers** hear one short name for the video, "Animind intro video, no sound" (Tentative), and the
-  pause button.
+- **No pause button** and nothing else on top of the video (Mateo, 2026-12-26). Known gap: WCAG 2.2.2 asks for
+  a way to stop movement that lasts longer than 5 seconds. Only the reduced motion setting stops it (#75).
+- **Screen readers** hear one short name for the video, "Animind intro video, no sound" (Tentative).
 - **Poster:** one frame of the video with the "AniMind" name. It shows until the video plays, and stays
   if the video can't load or play, or the browser blocks autoplay. No error message.
-- **With `prefers-reduced-motion: reduce`:** only the poster shows and the video isn't downloaded. The
-  visitor can still press play.
+- **With `prefers-reduced-motion: reduce`:** only the poster shows and the video isn't downloaded.
 - The space is reserved from the start, so the page doesn't jump. The show grid never waits for the video.
 
 ## Search, filter and sort
 - They work on the shows already loaded, as the visitor types. There is no submit button.
+- **Look** (Mateo's example, 2026-12-26): small, round and centred. The search is a round button with an icon
+  that grows into a box when it has the focus or text. The chosen chip is white.
 - **Search box:** a visible label or icon plus an accessible name, "Search shows". It ignores capitals
   and spaces at the ends. A clear button appears when it has text.
 - **Filter:** one group of chips where one is chosen: "All" (the default), "Watch here", "Opens on Mega".
+  A show that is "Coming soon" is only under "All".
 - **Sort:** two chips where one is chosen, "A to Z" (the default) and "Z to A". Z to A is in the
   reference, but Mateo asked only for A to Z, so it is Tentative.
 - **"Surprise me"** (Mateo, 2026-12-26, #53): a normal button that opens a random show from the ones
@@ -171,12 +199,14 @@ fit. It can take keyboard focus, and a focused tile always scrolls fully into vi
 - Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
 - The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
   new tab with `rel="noopener noreferrer"`.
-- **Tilt and glow** (Mateo, 2026-12-26, #51): the tile tilts towards the pointer, at most about 6 degrees, and
-  a soft white glow follows it. Keyboard focus gets the glow, centred, without the tilt. No tilt on
-  touch screens. The glow is white only, because the artwork is the colour.
+- **Coming soon** (Mateo's shows without a link, 2026-12-26): the same tile with the label "Coming soon", like
+  "Watch here". It isn't a link and doesn't take the keyboard focus.
+- **One Piece is always there.** Without it in the API, its tile opens Mateo's Mega folder. The local test show
+  `compose-test` is never displayed.
 - **The others dim** (#51): while one tile has the pointer or the keyboard focus, the other tiles go to about
   60% opacity (Tentative).
-- **Hover and focus** (Tentative): the image grows to 1.04 inside its box. On hover the card also gets
+- **Hover and focus** (Mateo, 2026-12-26: a small zoom, no neon and no leaning): the image grows to 1.06
+  inside its box in 400ms. This replaces the tilt and the glow of #51. On hover the card also gets
   a 1px `--text` edge with a 1px `--bg` line inside it, so it can be seen on a bright image too.
 - **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
   the next card. It is 2px of `--focus` with a 2px `--bg` line inside it (Tentative), because `--focus`
@@ -191,7 +221,7 @@ their Mega folder in a new tab. Mega limits free downloads." Wording is Tentativ
   download count, such as "399 MiB · 12 downloads".
 - `duration_seconds` can be null: then leave the duration out. Never show "0:00" or "unknown".
 - Clicking the card opens the pop-up.
-- **Hover and focus** (Tentative): the card changes to `--raised`, the image grows to 1.04 inside its box
+- **Hover and focus** (Tentative): the card gets lighter, the image grows to 1.06 inside its box in 400ms
   and a play icon appears on it.
 - The duration and the play icon sit on black at 60% or darker, in `--text`, so they can be read on any
   image.
@@ -221,7 +251,7 @@ same shape. No stock picture and no broken-image icon.
   clicked again until the answer arrives.
 
 ## Buttons and inputs
-- **Main button:** `--accent` with `--on-accent` text. At most one on screen per task.
+- **Main button:** the white gradient of `--accent` with `--on-accent` text. At most one on screen per task.
 - **Second button:** no fill, a `--control` border and `--text`.
 - **Input:** `--surface` with a `--control` border.
 - **Focus:** a 2px `--focus` outline, 2px away from the item, using `:focus-visible`. Never remove it
@@ -234,12 +264,18 @@ same shape. No stock picture and no broken-image icon.
 - Easing: `cubic-bezier(0.2, 0, 0, 1)`. Animate only `opacity`, `transform` and colours.
 - **Page opens** (Mateo, 2026-12-26, #78): the show tiles in view fade in and rise about 24px, once, with a
   short stagger, all within about 600ms (Tentative). Tiles further down do the same the first time
-  the visitor scrolls to them (Tentative, #91). Each tile does it once: not again after a search, a filter
+  the visitor scrolls to them (Mateo, #91). Each tile does it once: not again after a search, a filter
   or a sort. With reduced motion they are simply there.
 - **Search, filter and sort** (Mateo, 2026-12-26, #52): tiles that stay slide to their new place and new
   ones fade in, 200ms. The results, the count and clicks never wait for it.
-- With `prefers-reduced-motion: reduce`, nothing grows, tilts or slides, and no glow moves. Changes
-  happen at once, and the hero video doesn't start.
+- **Other parts of a page** (Mateo, 2026-12-26) fade in and rise 32px in 600ms the first time the visitor
+  scrolls to them. A part with the keyboard focus is visible at once. The parts of the anime search page and
+  the Packs page do it each time the page opens.
+- **Background** (Mateo, 2026-12-26), behind every page: slow white dust and a few soft shapes near the sides,
+  white and grey. The shapes move away from the mouse, and a click makes them spin. They aren't on the anime
+  search page, and are never in front of text or images.
+- With `prefers-reduced-motion: reduce`, nothing grows, slides or counts, the background stands still, and
+  the hero video doesn't start. Changes happen at once.
 
 ## Loading, empty and error states
 Every view that asks the API for something has all three. Wording is Tentative.
@@ -279,16 +315,42 @@ pop-up, the player box says "Loading preview…".
   cards and visible below clip cards. A screen reader would otherwise say it twice.
 
 ## Anime search page (Tentative)
-- Its own route, with "Anime search" in the header. The same centred column as the show page.
+- Its own route, with "Anime search" in the header. The same centred column as the show page. Its parts fade
+  in when it opens (Mateo, 2026-12-26).
 - From top to bottom: the heading "Anime search", one line on what it does, the image box, the notice, the
   "Search" button, then the result.
-- **Image box:** a large area with a dashed `--control` border and the button "Choose an image". An image can
-  also be dropped on it. The chosen image is shown inside it, whole, with the button "Choose another".
+- **Image box** (Mateo, 2026-12-26: calm, white and grey, no neon): a large panel with a folder that opens
+  on hover, and the button "Choose an image". An image can also be pasted, or dropped anywhere on the page. The
+  chosen image is shown inside it, whole, with the button "Choose another". A white line scans it during a search.
 - **Notice, always above the button:** "Your image is sent to trace.moe, which guesses the anime. It is not
   sent to us." Nothing is sent before the visitor presses "Search".
 - **Result:** the title as a heading, then the episode if there is one, the time such as "12:34", and how
-  sure it is, such as "96% sure". Under 90% it says "This is probably not the right anime."
+  sure it is, such as "96% sure", with a bar that says the same. Under 90% it says "This is probably not the right anime."
 - **Messages:** "No match found.", "We couldn't read that image.", "That image is too large.", "You've used
   today's free searches. Try again tomorrow.", "The search is busy. Try again in a moment." and "We
   couldn't reach the search."
 - No pictures or videos from trace.moe.
+
+## More on the home page (Mateo, 2026-12-26)
+Built after Mateo's own example pictures, which are references only.
+- **Video editors:** a very dark panel with eight editors, each with its logo and name. The logos are drawn by
+  hand as SVG.
+- **Counters:** "50+ Anime", "1,000+ Anime clips" and "10,000+ Minutes of footage". Mateo's numbers, not
+  counted by the site. Screen readers only hear the end number.
+- **What is Animind:** short words next to a wall of Mateo's own show images that fades into the page, then
+  three short parts. It stays inside the column.
+- **FAQ:** a list of questions in groups. One is always open, next to the list, or below its question on a
+  phone. Each answer has three show images and three short parts. The images aren't the ones in the wall.
+- Only Mateo's own images, never pictures from the web (AGENTS.md, Non-negotiable 5).
+- An answer in the FAQ has to be true today. If the site changes, the answer changes with it.
+
+## Packs page (Mateo, 2026-12-26)
+- "Packs" in the header. One panel per pack: a picture or a folder icon, the title, one line on what is in it,
+  the kind of files, and "Download".
+- A small pack is a zip on the site. A large one opens Mateo's Google Drive folder in a new tab, and the panel
+  says so. A pack with neither says "Coming soon".
+- Mateo says the After Effects presets are community presets that are free to share.
+
+## Footer (Mateo, 2026-12-26)
+- A very dark panel at the bottom of every page: the name in plain white, the links, thanks to trace.moe, and
+  "Find a show", which opens the home page with that search. Only things that exist are in it.
