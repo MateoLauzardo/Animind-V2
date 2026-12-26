@@ -3,7 +3,6 @@ import { burst } from "./backdrop.js";
 import { make, makeButton, makeErrorMessage, makeMessage } from "./elements.js";
 import { EASE, wantsLessMovement } from "./motion.js";
 import { makePixelHeading } from "./pixel-text.js";
-import { followPointer } from "./tilt.js";
 import { searchImage } from "./trace-moe.js";
 
 const MESSAGES = {
@@ -62,11 +61,9 @@ export function makeAnimeSearchPage() {
   let searching = false;
   const left = new AbortController(); // stops a search when the visitor goes to another page
 
-  // the box leans towards the mouse, and the stage around it stands still
   const stage = make("div", "image-stage");
   const box = make("div", "image-box");
   stage.append(box);
-  followPointer(box);
   const input = make("input");
   input.type = "file";
   input.accept = "image/*";

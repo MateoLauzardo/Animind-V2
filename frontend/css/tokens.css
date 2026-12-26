@@ -24,7 +24,6 @@
   --rainbow: var(--neon-pink), var(--neon-red), var(--neon-yellow), var(--neon-green), var(--neon-blue);
   --image-shade: rgb(0 0 0 / 60%); /* behind text on an image. Never lighter */
   --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
-  --glow: rgb(255 255 255 / 25%); /* on the show tile under the mouse */
   --dimmed: 0.6; /* the other show tiles */
 
   /* type */
@@ -34,6 +33,7 @@
   /* movement */
   --quick: 150ms;
   --slow: 200ms;
+  --zoom: 1200ms; /* the image under the mouse */
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* layout */

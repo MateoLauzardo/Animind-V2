@@ -317,7 +317,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--quick) var(--ease);
+  transition: transform var(--zoom) ease-out;
 }
 
 /* Show card: the image, with the title drawn on it. A show that plays here also has a small label */
@@ -328,33 +328,7 @@
   border-radius: 4px;
   color: var(--text);
   text-decoration: none;
-  transition: transform var(--quick) var(--ease), opacity var(--quick) var(--ease);
-}
-
-.show-card:hover {
-  z-index: 1; /* above its neighbours */
-  transform: perspective(800px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); /* js/tilt.js */
-}
-
-/* The glow, twice as big as the image, so its edge never shows. White only: the artwork is the colour.
-   Below the label, so the label stays as easy to read */
-.show-card .thumbnail::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: radial-gradient(circle closest-side, var(--glow), transparent);
-  opacity: 0;
-  transform: translate(var(--glow-x, 0), var(--glow-y, 0));
   transition: opacity var(--quick) var(--ease);
-}
-
-.show-card:focus-visible .thumbnail::after {
-  opacity: 1;
-}
-
-/* in the middle for the keyboard, wherever the mouse was before */
-.show-card:focus-visible:not(:hover) .thumbnail::after {
-  transform: none;
 }
 
 /* While one tile has the keyboard focus or the mouse, the others dim */
@@ -364,10 +338,6 @@
 
 /* a touch screen keeps "hover" on the last tile that was touched, so it is left out */
 @media (hover: hover) {
-  .show-card:hover .thumbnail::after {
-    opacity: 1;
-  }
-
   .card-grid.shows:has(.show-card:hover) .show-card:not(:focus-visible, :hover) {
     opacity: var(--dimmed);
   }
@@ -408,7 +378,7 @@
 .show-card:focus-visible img,
 .clip-card:hover img,
 .clip-card:has(.clip-open:focus-visible) img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 /* The hover edge and the focus ring. Outlines, not borders, so nothing moves. Inside the card, because
@@ -812,10 +782,8 @@ html:has(.popup[open]) {
   to { --around: 360deg; }
 }
 
-/* half as much as a show tile, because this one is much bigger. js/tilt.js */
 .image-box:hover {
   box-shadow: 0 0 44px -4px var(--neon-blue);
-  transform: perspective(1200px) rotateX(calc(var(--turn-x, 0deg) / 2)) rotateY(calc(var(--turn-y, 0deg) / 2));
 }
 
 .image-box.dragging {
