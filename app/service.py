@@ -127,6 +127,52 @@ class ClipService():
             self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
 
         return clips
+
+
+
+    ##SECTION - the most downloaded clips from every show
+    # a new download doesn't clear the cache, so it can take up to 60 seconds to show here
+    def list_popular_clips(self, limit, offset):
+
+        validate_pagination(limit, offset)
+
+        # a slug can't contain "_", so this key never mixes with the list of a show called "popular"
+        key = f"clips:_popular:{limit}:{offset}"
+
+        # look in the cache first
+        if self.cache is not None:
+            cached = self.cache.get(key)
+            if cached is not None:
+                return cached
+
+        # not in the cache, so ask the repository and remember the answer
+        clips = self.add_show_names(self.clips.list_popular(limit, offset))
+
+        if self.cache is not None:
+            self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
+
+        return clips
+
+
+
+    # adds show_slug and show_title to every clip, for lists that mix clips from different shows
+    # all the shows are fetched together, so a page of 100 clips doesn't make 100 queries
+    def add_show_names(self, clips):
+
+        show_ids = set()
+        for clip in clips:
+            show_ids.add(clip["show_id"])
+
+        shows_by_id = {}
+        for show in self.shows.list_by_ids(show_ids):
+            shows_by_id[show["id"]] = show
+
+        for clip in clips:
+            show = shows_by_id[clip["show_id"]]
+            clip["show_slug"] = show["slug"]
+            clip["show_title"] = show["title"]
+
+        return clips
         
     
     

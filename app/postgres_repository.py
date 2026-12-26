@@ -94,6 +94,21 @@ class PostgresShowRepository(ShowRepository):
                 return shows
 
 
+    # every show whose id is in show_ids, in one query. ids that don't exist are left out
+    def list_by_ids(self, show_ids):
+
+        with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
+            with conn.cursor() as cur:
+
+                cur.execute(
+                    "SELECT * from shows WHERE id = ANY(%s) ORDER BY id", (list(show_ids),)
+                )
+
+                shows = cur.fetchall()
+
+                return shows
+
+
 
 
 
@@ -193,6 +208,24 @@ class PostgresClipRepository(ClipRepository):
 
                 return clips
 
+
+
+
+    # approved clips from every show, most downloads first, and the lowest id first when they are equal
+    def list_popular(self, limit, offset):
+
+        with psycopg.connect(self.database_url, row_factory=dict_row) as conn:
+            with conn.cursor() as cur:
+
+                cur.execute(
+                    "SELECT * from clips WHERE status = 'approved' "
+                    "ORDER BY download_count DESC, id LIMIT %s OFFSET %s",
+                    (limit, offset,)
+                )
+
+                clips = cur.fetchall()
+
+                return clips
 
 
 

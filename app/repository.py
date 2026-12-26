@@ -25,6 +25,10 @@ class ShowRepository(ABC):
     @abstractmethod
     def list(self, limit, offset):
         pass 
+
+    @abstractmethod
+    def list_by_ids(self, show_ids):
+        pass
     
 
 
@@ -54,6 +58,10 @@ class ClipRepository(ABC):
     
     @abstractmethod
     def list_by_status(self, status, limit, offset):
+        pass
+
+    @abstractmethod
+    def list_popular(self, limit, offset):
         pass
 
     @abstractmethod
@@ -130,6 +138,17 @@ class InMemoryShowRepository(ShowRepository):
             sectioned_list.append(dict(self.__shows[show_id ]))
             
         return sectioned_list 
+
+
+    # every show whose id is in show_ids, ids that don't exist are left out
+    def list_by_ids(self, show_ids):
+
+        matching = []
+        for show_id in sorted(self.__shows):
+            if show_id in show_ids:
+                matching.append(dict(self.__shows[show_id]))
+
+        return matching
             
         
         
@@ -238,6 +257,16 @@ class InMemoryClipRepository(ClipRepository):
                 matching.append(dict(clip))
         matching_sorted = sorted(matching, key=lambda clip: clip["id"])
         return matching_sorted[offset : offset + limit]
+
+    # approved clips from every show, most downloads first, and the lowest id first when they are equal
+    def list_popular(self, limit, offset):
+        approved = []
+        for clip in self.__clip_dict.values():
+            if clip["status"] == "approved":
+                approved.append(dict(clip))
+        # the minus puts the biggest download count first
+        approved_sorted = sorted(approved, key=lambda clip: (-clip["download_count"], clip["id"]))
+        return approved_sorted[offset : offset + limit]
 
     def approve(self, clip_id):
         if clip_id not in self.__clip_dict:
