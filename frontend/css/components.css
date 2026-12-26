@@ -913,8 +913,7 @@ html:has(.popup[open]) {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--panel);
-  box-shadow: var(--top-light), var(--under-light);
+  background: var(--panel-dark);
 }
 
 .editors-bar {
@@ -924,6 +923,7 @@ html:has(.popup[open]) {
   min-height: 48px;
   padding: 0 16px;
   border-bottom: 1px solid var(--line);
+  background: var(--panel-dark-bar);
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -972,8 +972,8 @@ html:has(.popup[open]) {
   padding: 16px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--panel);
-  box-shadow: var(--top-light);
+  background: var(--panel-dark-item);
+  color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.25rem;
   text-align: center;
