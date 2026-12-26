@@ -205,7 +205,7 @@ body {
   margin: 48px auto 96px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--panel-dark-bar);
+  background: var(--panel-dark);
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -343,6 +343,8 @@ body {
   gap: 4px 24px;
   padding: 16px 32px;
   border-top: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
+  background: var(--panel-dark-bar);
   font-size: 0.8125rem;
 }
 
