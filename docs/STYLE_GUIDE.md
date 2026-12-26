@@ -189,7 +189,7 @@ their Mega folder in a new tab. Mega limits free downloads." Wording is Tentativ
 ## Thumbnail placeholder
 Used when `thumbnail_url` is null or missing, or the image fails to load. A plain `--raised` box in the
 same shape. No stock picture and no broken-image icon.
-- **Show card:** the title, centred, and the label. This is the only time the card shows its own title.
+- **Show card:** the title, centred, and the label on a stored show. This is the only time the card shows its own title.
 - **Clip card:** the first letter of the title in `--muted`, because the title is below the image.
 
 ## Pop-up
