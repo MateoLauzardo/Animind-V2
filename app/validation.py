@@ -1,5 +1,5 @@
 import re 
-from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError, InvalidPaginationError
+from app.errors import FileTooLargeError, InvalidFileError, InvalidSlugError, InvalidPaginationError, InvalidSearchError
 
 
 # slug = a short url friendly version of name written in lowercase with hyphens instead of spaces. This slug will be used in URL later 
@@ -71,6 +71,21 @@ def validate_pagination(limit, offset):
 
     if offset < 0:
         raise InvalidPaginationError("offset cannot be negative")
-    
 
 
+
+# Tentative: the longest text somebody can search for
+MAX_SEARCH_LENGTH = 100
+
+# the text must already be trimmed
+def validate_search_text(text):
+
+    if not text or not isinstance(text, str):
+        raise InvalidSearchError("q is required")
+
+    if len(text) > MAX_SEARCH_LENGTH:
+        raise InvalidSearchError(f"q can be at most {MAX_SEARCH_LENGTH} characters")
+
+    # Postgres can't store this character, so asking for it would crash
+    if "\x00" in text:
+        raise InvalidSearchError("q has a character that is not allowed")

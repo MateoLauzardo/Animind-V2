@@ -3,7 +3,8 @@
 from app.validation import validate_slug
 from app.errors import ClipNotFoundError, InvalidFileError, StoredFileNotFoundError, TooManyUploadsError
 import uuid
-from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key, validate_image_key
+from app.validation import validate_video, validate_size, validate_pagination, validate_storage_key
+from app.validation import validate_image_key, validate_search_text
 
 MAX_CLIP_BYTES = 100 * 1024 * 1024
 
@@ -170,6 +171,19 @@ class ClipService():
             self.cache.set(key, clips, CLIPS_CACHE_SECONDS)
 
         return clips
+
+
+
+    ##SECTION - approved clips from every show whose title contains the text
+    # not cached, because almost every search is a different text
+    def search_clips(self, text, limit, offset):
+
+        text = text.strip()
+
+        validate_search_text(text)
+        validate_pagination(limit, offset)
+
+        return self.add_thumbnail_urls(self.add_show_names(self.clips.search(text, limit, offset)))
 
 
 
