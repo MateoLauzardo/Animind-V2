@@ -30,6 +30,7 @@ export function makeFooter(onSearch) {
     makeLinks("Pages", [
       { text: "Shows", address: "#/" },
       { text: "Anime search", address: "#/anime-search" },
+      { text: "Packs", address: "#/packs" },
     ]),
     makeLinks("Thanks to", [{ text: "trace.moe", address: "https://trace.moe", newTab: true }]));
 

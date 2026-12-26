@@ -4,6 +4,7 @@ import { showShapes, startBackdrop } from "./backdrop.js";
 import { makeBackLink, makeHeading } from "./elements.js";
 import { makeFooter } from "./footer.js";
 import { makeHomePage, startSearchWith } from "./home-page.js";
+import { makePacksPage } from "./packs-page.js";
 import { fadeIn, revealOnScroll } from "./reveal.js";
 import { findPage } from "./router.js";
 import { makeShowPage } from "./show-page.js";
@@ -33,6 +34,8 @@ function showPage() {
     page = makeShowPage(address.slug);
   } else if (address.name === "anime-search") {
     page = makeAnimeSearchPage();
+  } else if (address.name === "packs") {
+    page = makePacksPage();
   } else {
     page = makeNotFoundPage();
   }

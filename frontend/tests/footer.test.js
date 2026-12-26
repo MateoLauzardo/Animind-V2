@@ -11,7 +11,7 @@ globalThis.document = fakeDocument;
 
 test("every link goes to a page that exists, or opens in a new tab", () => {
   const links = findAll(makeFooter(() => {}), (part) => part.tag === "a");
-  assert.equal(links.length, 3);
+  assert.equal(links.length, 4);
 
   for (const link of links) {
     if (link.href.startsWith("#")) {
