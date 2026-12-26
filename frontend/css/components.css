@@ -1,0 +1,590 @@
+/* The parts the pages are built from: buttons, the control row, cards, the clip menu, the pop-up and
+   the messages. Sizes and behaviour come from docs/STYLE_GUIDE.md. */
+
+/* Text for screen readers only */
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: 600 1rem/1.5 var(--font);
+  cursor: pointer;
+  transition: background-color var(--quick) var(--ease);
+}
+
+.button:hover {
+  background: var(--raised);
+}
+
+.button.main {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.main:hover {
+  background: var(--accent-hover);
+}
+
+.button:disabled,
+.button:disabled:hover {
+  border-color: var(--control);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--raised);
+}
+
+/* The control row: search, filter and sort */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+}
+
+.search > .icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 44px 0 40px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* our own clear button replaces the one some browsers add */
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search .icon-button {
+  position: absolute;
+  right: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--control);
+  border-radius: 22px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--quick) var(--ease);
+}
+
+/* the real radio button covers the chip, so clicks and arrow keys work as usual */
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip .icon {
+  display: none;
+}
+
+.chip:hover {
+  background: var(--raised);
+}
+
+.chip:has(input:checked) {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* the check mark means the choice isn't shown by colour alone */
+.chip:has(input:checked) .icon {
+  display: block;
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* show images read as one wall */
+.card-grid.shows {
+  gap: 4px;
+}
+
+/* The 16:9 box for an image. Without an image it is a plain placeholder */
+.thumbnail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--raised);
+}
+
+.thumbnail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--quick) var(--ease);
+}
+
+/* Show card: the title sits on the darkened image */
+.show-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.show-card .thumbnail:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--image-shade);
+}
+
+.show-card-title {
+  position: absolute;
+  inset: 0 16px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+.show-card-title > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.show-card-label {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.show-card-label .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.show-card:hover img,
+.show-card:focus-visible img,
+.clip-card:hover img,
+.clip-card:has(.clip-open:focus-visible) img {
+  transform: scale(1.04);
+}
+
+/* The hover edge and the focus ring. Outlines, not borders, so nothing moves. Inside the card, because
+   the next one is only 4px away, and on their own layer, because the image would cover them */
+.show-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.show-card:hover::after {
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+}
+
+.show-card:focus-visible {
+  outline: none;
+}
+
+.show-card:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Clip card: the text sits below the image */
+.clip-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: background-color var(--quick) var(--ease);
+}
+
+.clip-card:hover {
+  background: var(--raised);
+}
+
+.clip-card .thumbnail {
+  border-radius: 9px 9px 0 0;
+}
+
+.thumbnail-letter {
+  color: var(--muted);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.clip-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* makes the whole card open the pop-up, with the menu button on top of it */
+.clip-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.clip-open:focus-visible {
+  outline: none;
+}
+
+.clip-open:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.clip-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 12px 16px 0;
+  line-height: 1.375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.clip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 4px 16px;
+}
+
+.details {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.clip-duration,
+.clip-play {
+  position: absolute;
+  background: var(--image-shade);
+  color: var(--text);
+}
+
+.clip-duration {
+  right: 8px;
+  bottom: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.clip-play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--quick) var(--ease);
+}
+
+.clip-card:hover .clip-play,
+.clip-card:has(.clip-open:focus-visible) .clip-play {
+  opacity: 1;
+}
+
+/* Clip menu */
+.menu-area {
+  position: relative;
+  z-index: 0;
+}
+
+.menu-area:has(.menu:not([hidden])) {
+  z-index: 1;
+}
+
+.menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 200px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 8px 24px var(--image-shade);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: var(--line);
+}
+
+.menu button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Pop-up */
+.popup {
+  width: min(960px, 100% - 48px);
+  max-width: none;
+  max-height: calc(100% - 48px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.popup::backdrop {
+  background: var(--page-shade);
+}
+
+.popup[open] {
+  animation: popup-in var(--slow) var(--ease);
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* the page behind doesn't scroll, and the space of its scrollbar stays, so a long page doesn't move */
+html:has(.popup[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.popup-top,
+.popup-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 8px 8px 16px;
+}
+
+.popup-bottom {
+  flex-wrap: wrap;
+  padding: 16px;
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.player {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  text-align: center;
+}
+
+@media (max-width: 599px) {
+  .search {
+    width: 100%;
+  }
+
+  .card-grid:not(.shows) {
+    gap: 16px;
+  }
+
+  .popup {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* Loading, empty and error messages */
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.message p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.message.error p {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* grey shapes while loading. They stay still on purpose */
+.skeleton {
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.skeleton-line {
+  height: 16px;
+  margin: 16px;
+}
+
+.skeleton-line.short {
+  width: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .show-card img,
+  .clip-card img {
+    transform: none !important;
+  }
+}
