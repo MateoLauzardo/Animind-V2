@@ -3,6 +3,8 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#23): **style preview approved** as it is, including the show images under 60% black
+  and the card sizes (5 across at 1440px, 3 at 768px).
 - 2026-12-26, Mateo: **hero video at the top of the home page**, from his own file (Animind_Website.mp4, 5.5
   MB, 20 seconds), used as it is, with no compression. That includes its "animind.com" ending and the
   image search scene, which Phase 5 delivers. The whole video shows, never cropped, at most 60% of the
