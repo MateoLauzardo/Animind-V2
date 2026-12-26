@@ -570,6 +570,20 @@ html:has(.popup[open]) {
   padding: 16px;
 }
 
+/* Previous and Next stay in the same place, whatever the text and the button after them say */
+.popup-steps {
+  display: flex;
+  gap: 8px;
+}
+
+.popup-bottom .details {
+  margin-right: auto;
+}
+
+.popup-bottom .main {
+  margin-left: auto; /* also on its own line, on a narrow screen */
+}
+
 .popup-title {
   margin: 0;
   font-size: 1.25rem;
