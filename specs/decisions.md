@@ -17,7 +17,8 @@ Anything decided in chat is written here (or in an issue) the same day.
   Same fields as popular clips. Not cached.
 - 2026-12-26, lead, Tentative (#71): **upload limit.** 10 uploads per hour for each address, 429 above it, as
   settings; 0 turns it off. A counter in Redis that fails open. An admin isn't limited. The address is
-  the last one in `X-Forwarded-For`.
+  the last one in `X-Forwarded-For`. If CloudFront goes in front of the load balancer, that becomes
+  CloudFront's address and visitors would share one limit, so the API must change first (#77).
 - 2026-12-26, Mateo (#56): **the show grid scrolls inside a cut-off window**, like the collection section on
   Mateo's old site (mateolauzardo.github.io), instead of all shows being laid out. That site is a
   reference for this feature only. More interaction too: the other tiles dim on hover, and the grid
