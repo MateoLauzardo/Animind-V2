@@ -126,6 +126,12 @@ body {
   margin-top: 32px;
 }
 
+/* Show page */
+.clip-count {
+  min-height: 1.25rem;
+  margin: 8px 0 24px;
+}
+
 @media (max-width: 599px) {
   .page-heading {
     font-size: 1.625rem;

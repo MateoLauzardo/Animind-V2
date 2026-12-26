@@ -36,6 +36,12 @@ export function makeHeading(text) {
   return heading;
 }
 
+export function makeBackLink() {
+  const link = make("a", "back-link", "Back to shows");
+  link.href = "#/";
+  return link;
+}
+
 // A thumbnail box. The image only joins it when there is one, and leaves again when it can't load.
 // The empty box is the plain placeholder
 export function makeThumbnail(imageAddress) {
