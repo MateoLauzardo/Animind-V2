@@ -34,6 +34,6 @@
 
 @media (max-width: 599px) {
   :root {
-    --page-margin: 16px;
+    --page-margin: 24px;
   }
 }
