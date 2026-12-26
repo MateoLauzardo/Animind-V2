@@ -62,16 +62,11 @@ body {
 
 .site-name {
   justify-self: start;
-  background: linear-gradient(100deg, var(--rainbow), var(--neon-pink)) 0 / 200% 100%;
+  background: linear-gradient(100deg, var(--rainbow), var(--neon-pink)) 0 / 200% 100%; /* a part of the colours */
   background-clip: text;
   color: transparent;
   font-size: 1.25rem;
   font-weight: 700;
-  transition: background-position 600ms var(--ease);
-}
-
-.site-name:hover {
-  background-position: 100% 0;
 }
 
 /* Windows high contrast has no gradients in text */
