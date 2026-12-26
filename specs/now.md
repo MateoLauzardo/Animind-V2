@@ -69,6 +69,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: the Mega shows (#41) and the loading count (#45) are merged; the reviewer checks Phase 4 next.
+  ui-coder is on #47 (the show grid in a centred column), and Mateo chooses between two looks. GO.
 - 2026-12-26: **Phase 1 is done**, tagged `checkpoint-phase-1` at 4d42e01 after the reviewer checked it: 273
   backend and 58 frontend tests passed, none skipped, main's CI green. The Mega shows (#41) are built and
   in review as PR #43, with Mateo's 25 images. GO.

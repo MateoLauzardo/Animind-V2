@@ -3,6 +3,13 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo (#47): **the show grid sits in a centred column** and doesn't touch the edges of the
+  window: at most about 1280px wide, with at least 24px on each side on small screens. The thin gaps and
+  the tile style stay. Replaces the full-width grid from the animeclips reference. Still open: whether
+  the header and the hero video join the column. Mateo chooses from screenshots.
+- 2026-12-26, Mateo's lead, for Phase 2 (Tentative): the three-dots menu is its own issue after the
+  pop-up; the download count on a card changes only when the page is loaded again; "Try again" after a
+  slow download answer may count twice.
 - 2026-12-26, Mateo (#41): **show images are used as they are.** The tile shows the image with its drawn
   title: no visible title of our own, and no darkening except behind the small label. The show's name
   stays as hidden text for search and screen readers. Replaces the 60% black layer on show images from
