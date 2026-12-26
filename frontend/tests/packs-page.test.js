@@ -40,3 +40,15 @@ test("the presets are a zip on this site with all 22 presets in it", () => {
   assert.equal(link.attributes.download, "");
   assert.equal(link.target, undefined);
 });
+
+test("the other packs open their own Google Drive folder in a new tab", () => {
+  const packs = PACKS.filter((pack) => pack.link);
+  assert.deepEqual(packs.map((pack) => pack.title), ["Light leaks", "Overlays and textures"]);
+  assert.notEqual(packs[0].link, packs[1].link);
+  for (const pack of packs) {
+    assert.match(pack.link, /^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]{33}$/);
+    const [link] = findAll(makePack(pack), (part) => part.tag === "a");
+    assert.equal(link.target, "_blank");
+    assert.equal(link.rel, "noopener noreferrer");
+  }
+});

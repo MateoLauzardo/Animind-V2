@@ -10,12 +10,12 @@ export const PACKS = [
     file: "packs/after-effects-presets.zip" },
   { title: "Light leaks",
     text: "5 light leak videos to lay over your clips.",
-    details: "MP4 files for any video editor.",
-    link: null },
+    details: "MP4 files for any video editor. Opens Google Drive.",
+    link: "https://drive.google.com/drive/folders/1enbrndKKAv31mhO3KZ3O0VFKepmNoG4D" },
   { title: "Overlays and textures",
     text: "Film burns, ink, smoke, particles, sparkles, VHS static and paper textures.",
-    details: "Video and image files for any video editor.",
-    link: null },
+    details: "Video and image files for any video editor. Opens Google Drive.",
+    link: "https://drive.google.com/drive/folders/1c36I7I77Bypgz6UBTmPT8ZJU1doxJ1qm" },
 ];
 
 export function makePack(pack) {
