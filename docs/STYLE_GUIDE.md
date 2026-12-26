@@ -33,7 +33,7 @@ sections follow Mateo's written answer and stay Tentative.
 ## Principles
 1. **The artwork is the colour.** The page stays dark and quiet, so thumbnails stand out.
 2. **White is the accent.** A white fill marks the main action or what is chosen, never decoration.
-3. **Always say where a click goes.** A visitor knows before clicking that a show opens on Mega.
+3. **Always say where a click goes.** The message above the grid says that most shows open on Mega.
 4. **Movement answers the visitor.** Things move on hover, focus, open and close, never on their own.
    The hero video on the home page is the one exception (Mateo, 2026-12-26).
 
@@ -150,13 +150,12 @@ row at 768px, and 5 at 1440px and wider.
   them, so the card adds no visible title of its own (Mateo, 2026-12-26).
 - The show's name is hidden text in the card, for screen readers. Search, filter and sort use the title
   from the data, so they never depend on the drawn one.
-- One label in the bottom left corner: "Watch here" or "Opens on Mega", in `--text` on its own small
-  backing of black at 60%. That gives a contrast of at least 5.1 on any image, even a white one. Don't
+- A Mega show has no label on its tile (Mateo, 2026-12-26, #50). A stored show keeps one in the bottom
+  left corner, "Watch here" (Tentative), in `--text` on its own small backing of black at 60%. That gives a contrast of at least 5.1 on any image, even a white one. Don't
   make the backing lighter. Nothing else on the image is darkened.
 - **No image, or it fails to load:** the placeholder, with the title visible and centred (20px, at most 2
   lines), so a card is never without a name.
-- "Opens on Mega" has an arrow icon pointing out of the box, and its accessible name adds "opens in a
-  new tab".
+- The hidden text of a Mega show also says that it opens on Mega in a new tab.
 - **Thumbnail shape: 16:9** (Mateo, #3). Any other shape is cropped to fit: the image fills the box from
   its centre (`object-fit: cover`). The file itself is never changed.
 - Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
@@ -169,8 +168,8 @@ row at 768px, and 5 at 1440px and wider.
   alone is too faint on a bright image that isn't darkened.
 - The edge and the ring are outlines, not borders, so nothing moves when they appear.
 
-**Mega message**, above the grid whenever Mega shows are displayed: "Shows marked Opens on Mega are
-stored on Mega, which limits free downloads." Wording is Tentative.
+**Mega message**, above the grid whenever Mega shows are displayed: "Most shows open
+their Mega folder in a new tab. Mega limits free downloads." Wording is Tentative.
 
 ## Clip card
 - A 16:9 thumbnail with the duration in a corner, then the title (at most 2 lines), then size and
