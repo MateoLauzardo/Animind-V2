@@ -54,7 +54,7 @@ test("a Mega show opens its own folder in a new tab and says so", () => {
   assert.equal(card.href, "https://mega.nz/folder/QDFjXCpY#hxFwmvSi8_avjMqxOPEHew");
   assert.equal(card.target, "_blank");
   assert.equal(card.rel, "noopener noreferrer");
-  assert.ok(card.textContent.endsWith("Opens on Mega, opens in a new tab"));
+  assert.equal(card.textContent, "Fullmetal AlchemistOpens on Mega in a new tab");
 });
 
 test("a stored show opens its page in the same tab", () => {
@@ -63,6 +63,18 @@ test("a stored show opens its page in the same tab", () => {
   assert.equal(card.href, "#/shows/one-piece");
   assert.equal(card.target, undefined);
   assert.ok(card.textContent.endsWith("Watch here"));
+});
+
+test("only a stored show has a visible label", () => {
+  const mega = makeShowCard(alchemist);
+  assert.equal(withClass(mega, "show-card-label").length, 0);
+  assert.equal(withClass(mega, "icon").length, 0);
+  // the name and where it opens are both there for screen readers
+  assert.deepEqual(withClass(mega, "hidden-text").map((part) => part.textContent),
+    ["Fullmetal Alchemist", "Opens on Mega in a new tab"]);
+
+  const stored = makeShowCard(fromApi(apiShows[0]));
+  assert.equal(withClass(stored, "show-card-label")[0].textContent, "Watch here");
 });
 
 
