@@ -6,6 +6,7 @@ import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { makeShowCard } from "./show-card.js";
+import { riseOnce } from "./rise.js";
 import { chooseView, FILTERS, fromApi, fromMega, ON_MEGA, statusText } from "./show-list.js";
 import { makeShowWindow } from "./show-window.js";
 
@@ -114,6 +115,7 @@ export function makeHomePage() {
   // the window with the grid, or a message
   const results = make("div", "show-results");
   const showWindow = makeShowWindow(keptPlace);
+  riseOnce(showWindow.box);
   const grid = make("ul", "card-grid shows");
   const items = new Map(); // the grid item of every show, made once
 

@@ -17,6 +17,8 @@
   --focus: #7CC4FF;
   --image-shade: rgb(0 0 0 / 60%); /* behind text on an image. Never lighter */
   --page-shade: rgb(0 0 0 / 70%); /* behind the pop-up */
+  --glow: rgb(255 255 255 / 25%); /* on the show tile under the mouse */
+  --dimmed: 0.6; /* the other show tiles */
 
   /* type */
   --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
