@@ -8,7 +8,7 @@ import { make, makeButton, makeErrorMessage, makeHeading, makeIcon, makeMessage 
 import { updateItems } from "./grid.js";
 import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
-import { moreShows, ONE_PIECE } from "./more-shows.js";
+import { moreShows, ONE_PIECE_ON_MEGA, withOnePiece } from "./more-shows.js";
 import { makePopularClips } from "./popular-clips.js";
 import { makePopularShows } from "./popular-shows.js";
 import { makeShowCard } from "./show-card.js";
@@ -134,6 +134,7 @@ export function makeHomePage() {
 
   const megaMessage = make("p", "details mega-message",
     "Most shows open their Mega folder in a new tab. Mega limits free downloads.");
+  const popularShows = makePopularShows();
   const popularClips = makePopularClips();
   const editors = makeEditors();
   const counters = makeCounters();
@@ -216,17 +217,17 @@ export function makeHomePage() {
     showMatches();
 
     try {
-      const stored = (await getShows()).map(fromApi);
-      for (const show of stored) {
-        if (show.address === ONE_PIECE.address) {
-          show.image ??= ONE_PIECE.image;
-        }
-      }
-      shows.push(...stored);
+      const stored = withOnePiece((await getShows()).map(fromApi));
+      const withoutCopy = shows.filter((show) => show !== ONE_PIECE_ON_MEGA); // there after a failed try
+      shows.splice(0, shows.length, ...withoutCopy, ...stored);
+      popularShows.setOnePiece(stored.find((show) => show.title === ONE_PIECE_ON_MEGA.title));
       status = "ready";
     } catch (error) {
       console.error(error);
       status = "failed";
+      if (!shows.includes(ONE_PIECE_ON_MEGA)) {
+        shows.push(ONE_PIECE_ON_MEGA);
+      }
       problem.append(makeErrorMessage("We couldn't load all the shows.", "Try again", () => {
         heading.focus({ preventScroll: true }); // the button that has the focus now goes away
         load();
@@ -245,7 +246,7 @@ export function makeHomePage() {
   revealOnScroll([whoWeAre, ...questions.children], "about");
   return {
     title: "Animind",
-    parts: [hero.box, makePopularShows(), heading, count, controls, megaMessage, problem, results,
+    parts: [hero.box, popularShows.box, heading, count, controls, megaMessage, problem, results,
       popularClips.box, editors.box, counters, whoWeAre, questions],
     leave: leave,
   };

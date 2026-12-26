@@ -2,16 +2,16 @@
 // keyboard is on it. With reduced motion it stands still, and the visitor can scroll it.
 import { make, makeThumbnail, openInNewTab } from "./elements.js";
 import { megaShows } from "./mega-shows.js";
-import { ONE_PIECE } from "./more-shows.js";
+import { ONE_PIECE_ON_MEGA } from "./more-shows.js";
 import { fromMega } from "./show-list.js";
 
 // Tentative: a guess, which Mateo asked for. It isn't counted from anything
 export const POPULAR = ["Attack on Titan", "Naruto Shippuden", "Demon Slayer", "Jujutsu Kaisen", "Bleach",
   "Dragon Ball", "Chainsaw Man", "Death Note", "Code Geass"];
 
-export function popularShows() {
+export function popularShows(onePiece) {
   const found = POPULAR.map((title) => fromMega(megaShows.find((show) => show.title === title)));
-  return [{ title: "One Piece", ...ONE_PIECE }, ...found];
+  return [onePiece, ...found];
 }
 
 function makeRow(shows) {
@@ -38,14 +38,21 @@ export function makePopularShows() {
   heading.id = "popular-shows";
   box.setAttribute("aria-labelledby", heading.id);
 
-  // the same row twice, so there is no gap where it starts again. The second one is only for the eyes
-  const second = makeRow(popularShows());
-  second.setAttribute("aria-hidden", "true");
-  second.inert = true;
   const belt = make("div", "popular-belt");
-  belt.append(makeRow(popularShows()), second);
+
+  // The same row twice, so there is no gap where it starts again. The second one is only for the eyes. The home
+  // page calls this again when it knows whether One Piece has its own page
+  function setOnePiece(onePiece) {
+    const shows = popularShows(onePiece);
+    const second = makeRow(shows);
+    second.setAttribute("aria-hidden", "true");
+    second.inert = true;
+    belt.replaceChildren(makeRow(shows), second);
+  }
+  setOnePiece(ONE_PIECE_ON_MEGA);
+
   const frame = make("div", "popular-frame");
   frame.append(belt);
   box.append(heading, frame);
-  return box;
+  return { box, setOnePiece };
 }

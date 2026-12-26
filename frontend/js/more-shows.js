@@ -4,6 +4,9 @@
 // link is null when there is no folder to open yet. On the old site Invincible opened the folder of Chainsaw
 // Man, and Violet Evergarden the one of Tower of God, so those two have none here.
 
+import { moreOnMega } from "./mega-shows.js";
+import { ON_MEGA } from "./show-list.js";
+
 export const moreShows = [
   {
     title: "Kaiju No. 8",
@@ -92,5 +95,25 @@ export const moreShows = [
   },
 ];
 
-// One Piece comes from the API. Until it has an image there, it uses Mateo's own
-export const ONE_PIECE = { address: "#/shows/one-piece", image: "images/one-piece.jpg" };
+// One Piece is stored by us, so it comes from the API and has its own page. A database without it, like the one
+// on a developer's PC, or an API that can't be reached, leaves Mateo's Mega folder of it
+const ONE_PIECE_PAGE = "#/shows/one-piece";
+const ONE_PIECE_IMAGE = "images/one-piece.jpg"; // until the API has one
+export const ONE_PIECE_ON_MEGA = {
+  title: "One Piece",
+  image: ONE_PIECE_IMAGE,
+  address: moreOnMega.get("one-piece"),
+  label: ON_MEGA,
+};
+
+const TEST_SHOW = "#/shows/compose-test"; // made by a test of the local stack, not a real show
+
+// The shows from the API as the home page needs them: always with One Piece, and never with the test show
+export function withOnePiece(shows) {
+  const real = shows.filter((show) => show.address !== TEST_SHOW);
+  const stored = real.find((show) => show.address === ONE_PIECE_PAGE);
+  if (!stored) {
+    return [...real, ONE_PIECE_ON_MEGA];
+  }
+  return real.map((show) => (show === stored ? { ...show, image: show.image ?? ONE_PIECE_IMAGE } : show));
+}
