@@ -63,7 +63,7 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 Dated lines, newest first. What merged, what's waiting on whom.
 - 2026-12-26: `POST /shows` admin check scheduled as Phase 1 task 1, the first backend issue (P1),
   in roadmap.md and decisions.md. Checklist corrected: the setup commit (719c9f0) and the labels are
-  done. Planning changes not committed. HOLD.
+  done. Planning changes not committed. GO.
 - 2026-12-26: Mateo settled the last two inbox questions: the frame-grab script is in the `backend`
   lane, Tentative (AGENTS.md and owners/mateo.md updated), and each Mega show is a `shows` row with its
   link in the frontend data file, matched by slug. Timing for the rest: design references and stack
