@@ -1,7 +1,6 @@
 // The page where a visitor chooses a screenshot, and trace.moe guesses which anime it comes from.
-import { make, makeButton, makeErrorMessage, makeMessage } from "./elements.js";
+import { make, makeButton, makeErrorMessage, makeHeading, makeMessage } from "./elements.js";
 import { EASE, wantsLessMovement } from "./motion.js";
-import { makePixelHeading } from "./pixel-text.js";
 import { searchImage } from "./trace-moe.js";
 
 const MESSAGES = {
@@ -216,6 +215,8 @@ export function makeAnimeSearchPage() {
     forgetImage();
   }
 
+  const heading = makeHeading("Anime search");
+  heading.classList.add("centred");
   const form = make("div", "image-search");
   form.append(
     make("p", "", "Choose a screenshot to find out which anime, episode and moment it comes from."),
@@ -227,7 +228,7 @@ export function makeAnimeSearchPage() {
     results);
   return {
     title: "Anime search - Animind",
-    parts: [makePixelHeading("Anime search"), form],
+    parts: [heading, form],
     leave: leave,
   };
 }

@@ -1,13 +1,6 @@
 // The panel at the bottom of every page: the name, the links and a search for a show. Only things that
 // exist are in it.
 import { make, makeButton, markNewTab } from "./elements.js";
-import { makePixelText } from "./pixel-text.js";
-
-function makeTitle(text) {
-  const title = make("h2", "footer-title");
-  title.append(...makePixelText(text.toUpperCase(), text));
-  return title;
-}
 
 function makeLinks(title, links) {
   const box = make("div");
@@ -22,7 +15,7 @@ function makeLinks(title, links) {
     item.append(link);
     list.append(item);
   }
-  box.append(makeTitle(title), list);
+  box.append(make("h2", "footer-title", title), list);
   return box;
 }
 
@@ -30,8 +23,7 @@ function makeLinks(title, links) {
 export function makeFooter(onSearch) {
   const footer = make("footer", "site-footer");
 
-  const name = make("div", "footer-name");
-  name.append(...makePixelText("ANIMIND", "Animind"));
+  const name = make("div", "footer-name", "Animind");
 
   const columns = make("div", "footer-columns");
   columns.append(
@@ -47,9 +39,8 @@ export function makeFooter(onSearch) {
   input.placeholder = "Naruto";
   input.autocomplete = "off";
   input.setAttribute("aria-label", "Find a show");
-  const button = makeButton("footer-button");
+  const button = makeButton("footer-button", "Search");
   button.type = "submit";
-  button.append(...makePixelText("SEARCH", "Search"));
   form.append(input, button);
   form.addEventListener("submit", (event) => {
     event.preventDefault(); // stays on the page
@@ -58,7 +49,7 @@ export function makeFooter(onSearch) {
   });
 
   const right = make("div", "footer-right");
-  right.append(columns, makeTitle("Find a show"), form,
+  right.append(columns, make("h2", "footer-title", "Find a show"), form,
     make("p", "footer-note", "Most shows open their Mega folder in a new tab. Mega limits free downloads."));
 
   const bottom = make("div", "footer-bottom");

@@ -246,10 +246,10 @@ body {
   padding: 48px 24px;
   border-right: 1px solid var(--line);
   color: var(--text);
-}
-
-.footer-name .pixel-text {
-  height: 35px;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .footer-right {
@@ -266,10 +266,9 @@ body {
 .footer-title {
   margin: 0 0 12px;
   color: var(--text);
-}
-
-.footer-title .pixel-text {
-  height: 9px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
 }
 
 .footer-links {
@@ -330,15 +329,13 @@ body {
   border: 0;
   background: var(--white-panel);
   color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .footer-button:hover {
   background: var(--white-panel-light);
-}
-
-.footer-button .pixel-text {
-  height: 9px;
 }
 
 .footer-note {
