@@ -8,6 +8,7 @@ import { makeHeroVideo } from "./hero-video.js";
 import { megaShows } from "./mega-shows.js";
 import { moreShows, ONE_PIECE } from "./more-shows.js";
 import { makePopularClips } from "./popular-clips.js";
+import { makePopularShows } from "./popular-shows.js";
 import { makeShowCard } from "./show-card.js";
 import { revealOnScroll } from "./reveal.js";
 import { makeRise } from "./rise.js";
@@ -237,7 +238,7 @@ export function makeHomePage() {
   revealOnScroll([editors.box, ...editors.items], "editors");
   return {
     title: "Animind",
-    parts: [hero.box, heading, count, controls, megaMessage, problem, results,
+    parts: [hero.box, makePopularShows(), heading, count, controls, megaMessage, problem, results,
       popularClips.box, editors.box],
     leave: leave,
   };
