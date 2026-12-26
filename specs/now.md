@@ -66,6 +66,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: Mateo supplied the Mega titles and links (specs/context/mega-shows.md). The Mega-shows
+  issue still waits for the images. GO.
 - 2026-12-26: Phase 0 is tagged `checkpoint-phase-0` at 06d8da7. Phase 1 issues are #14 to #21, plus
   the style preview (#23). GO.
 - 2026-12-26: Phase 0's "Done when" is true on main: the stack, the style guide (Mateo merged PR #9)

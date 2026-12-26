@@ -63,8 +63,10 @@ Nothing is filed while specs/now.md says HOLD. **Current phase: 1.**
   2. A link or button per show that opens its Mega folder page in a new tab, with a plain message
      that Mega limits free downloads.
   3. The show grid's filter: "Watch here" or "Opens on Mega".
-- **Needs from Mateo, before the issue is filed:** the title, image file and Mega link of each of the 38
-  shows. No database rows: Mega shows live only in the data file (decisions.md, 2026-12-26).
+  4. An extra "more on Mega" link for One Piece, which stays an AWS show with one card. Tentative: on
+     its show page.
+- **Needs from Mateo, before the issue is filed:** an image file for each show. The titles and links are in
+  specs/context/mega-shows.md: 25 Mega shows so far, about 12 more to come. No database rows: Mega shows live only in the data file (decisions.md, 2026-12-26).
 - **Real-example test:** one show from Mateo's file shows its image and opens the right Mega folder
   page, and "Opens on Mega" hides One Piece.
 - **Done when:** every show in the data file shows its image and opens its Mega folder, and no link was

@@ -3,6 +3,11 @@
 Newest first. Who decided, and why. Change a decision by adding a line, never by editing history.
 Anything decided in chat is written here (or in an issue) the same day.
 
+- 2026-12-26, Mateo: **Mega titles and links supplied**, in specs/context/mega-shows.md. The links may be
+  public and committed. Agents never open them or download from them. Mateo supplies a 16:9 image for
+  each show later, and about 12 more shows will come.
+- 2026-12-26, Mateo: One Piece stays an AWS show. Its Mega link is only an extra "more on Mega" link.
+  Tentative (lead): that link is on the One Piece show page, and One Piece has one card in the grid.
 - 2026-12-26, Mateo: ui-coder builds a one-page visual style preview right after #15 (#23), so Mateo can
   see the whole look at once.
 - 2026-12-26, Mateo: db/migration_add_status.sql stays as it is, without an undo comment.
