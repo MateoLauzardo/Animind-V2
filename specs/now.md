@@ -69,6 +69,8 @@ checked that commit, the lead tags it `checkpoint-phase-<n>` and writes the tag 
 
 ## Status
 Dated lines, newest first. What merged, what's waiting on whom.
+- 2026-12-26: the Mega-shows issue is filed (#41). Mateo's 26 images are checked: all 800x450 .jpg, under
+  115 KB. It starts when they are in frontend/images/ and #39 and #40 are merged. GO.
 - 2026-12-26: PRs #33 (home page) and #34 are merged. The show page (#20, PR #36) is approved and waits for
   Mateo to merge. ui-coder is on the hero video (#35); Mateo's file is there. Then #37, a small bug. GO.
 - 2026-12-26: Mateo approved the style preview (#23), and PR #27 is merged. The home page (#19) is next. GO.

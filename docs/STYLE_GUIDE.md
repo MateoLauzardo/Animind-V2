@@ -141,10 +141,15 @@ clips. Show cards are 4px apart, so the images read as one wall. Clip cards are 
 under 600px wide, because they have text below the image. A page never scrolls sideways.
 
 ## Show card
-- The thumbnail fills the card, under a layer of black at 60%. The title is centred on top (20px, at
-  most 2 lines), with one label in the bottom left corner: "Watch here" or "Opens on Mega".
-- With that layer, `--text` has a contrast of at least 5.1 on any image, even a white one. Don't make
-  the layer lighter, on hover either. Text here is always `--text`, never `--muted` or `--accent`.
+- The image fills the card and isn't darkened. Mateo's images already have the show's title drawn on
+  them, so the card adds no visible title of its own (Mateo, 2026-12-26).
+- The show's name is hidden text in the card, for screen readers. Search, filter and sort use the title
+  from the data, so they never depend on the drawn one.
+- One label in the bottom left corner: "Watch here" or "Opens on Mega", in `--text` on its own small
+  backing of black at 60%. That gives a contrast of at least 5.1 on any image, even a white one. Don't
+  make the backing lighter. Nothing else on the image is darkened.
+- **No image, or it fails to load:** the placeholder, with the title visible and centred (20px, at most 2
+  lines), so a card is never without a name.
 - "Opens on Mega" has an arrow icon pointing out of the box, and its accessible name adds "opens in a
   new tab".
 - **Thumbnail shape: 16:9** (Mateo, #3). Any other shape is cropped to fit: the image fills the box from
@@ -152,10 +157,11 @@ under 600px wide, because they have text below the image. A page never scrolls s
 - Images load lazily. The box keeps its shape before the image arrives, so nothing jumps.
 - The whole card is one link. A stored show opens its show page. A Mega show opens its Mega folder in a
   new tab with `rel="noopener noreferrer"`.
-- **Hover and focus** (Tentative): the image grows to 1.04 inside its box, under the black layer. On hover
-  the card also gets a 1px `--text` edge. `--control` is too faint on a bright image (1.4).
+- **Hover and focus** (Tentative): the image grows to 1.04 inside its box. On hover the card also gets
+  a 1px `--text` edge with a 1px `--bg` line inside it, so it can be seen on a bright image too.
 - **Focus ring:** drawn inside the card (`outline-offset: -2px`), because the 4px gap would hide it behind
-  the next card. `--focus` has a contrast of at least 3 there.
+  the next card. It is 2px of `--focus` with a 2px `--bg` line inside it (Tentative), because `--focus`
+  alone is too faint on a bright image that isn't darkened.
 - The edge and the ring are outlines, not borders, so nothing moves when they appear.
 
 **Mega message**, above the grid whenever Mega shows are displayed: "Shows marked Opens on Mega are
@@ -179,7 +185,7 @@ stored on Mega, which limits free downloads." Wording is Tentative.
 ## Thumbnail placeholder
 Used when `thumbnail_url` is null or missing, or the image fails to load. A plain `--raised` box in the
 same shape. No stock picture and no broken-image icon.
-- **Show card:** nothing else in the box, because the title and label already sit on top of it.
+- **Show card:** the title, centred, and the label. This is the only time the card shows its own title.
 - **Clip card:** the first letter of the title in `--muted`, because the title is below the image.
 
 ## Pop-up
@@ -242,8 +248,8 @@ pop-up, the player box says "Loading preview…".
 - 1440px and 768px screenshots, and a look at 375px. No sideways scrolling, cut-off or overlapping text.
 - The whole page works with the keyboard alone, with focus always visible.
 - Every state above that the change touches has been opened in a real browser.
-- Thumbnails have empty alt text (`alt=""`), because the title is always written on or below them. A
-  screen reader would otherwise say it twice.
+- Thumbnails have empty alt text (`alt=""`), because the title is always there as text, hidden on show
+  cards and visible below clip cards. A screen reader would otherwise say it twice.
 
 ## Not covered yet
 - The anime search page. It gets its own section before it is built, including the notice that the
