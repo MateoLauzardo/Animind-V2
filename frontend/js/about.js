@@ -16,11 +16,11 @@ const PARTS = [
       + "it comes from." },
 ];
 
-// a wall of pictures behind the words, four in a row
-export const WALL = ["tokyo-revengers", "demon-slayer", "jujutsu-kaisen", "violet-evergarden",
-  "spy-x-family", "dragon-ball", "one-piece", "attack-on-titan",
-  "blue-lock", "chainsaw-man", "death-note", "cyberpunk-edgerunners",
-  "vinland-saga", "bleach", "code-geass", "naruto-shippuden"];
+// a wall of pictures next to the words, four in a row. None of them is in an answer below
+export const WALL = ["food-wars", "fullmetal-alchemist", "re-zero", "my-dress-up-darling",
+  "tower-of-god", "dragon-ball", "tokyo-revengers", "sword-art-online",
+  "black-clover", "jojos-bizarre-adventure", "naruto", "kaiju-no-8",
+  "star-wars-visions", "one-punch-man", "arcane", "the-promised-neverland"];
 
 // Every answer has three pictures and three short parts
 export const GROUPS = [

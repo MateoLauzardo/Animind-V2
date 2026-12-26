@@ -1167,7 +1167,9 @@ html:has(.popup[open]) {
 
 .what-is-wall {
   position: absolute;
-  inset: 0 0 0 42%;
+  inset: 0 var(--side) 0 44%;
+  height: fit-content;
+  margin-block: auto; /* in the middle, next to the words */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: center;
@@ -1379,10 +1381,11 @@ html:has(.popup[open]) {
 
   .what-is-wall {
     position: static;
+    height: auto;
     grid-template-columns: repeat(2, 1fr);
     align-content: start;
     max-height: 300px;
-    margin-inline: calc(-1 * var(--side));
+    margin: 0 calc(-1 * var(--side));
     mask-image: linear-gradient(to bottom, black 55%, transparent);
   }
 

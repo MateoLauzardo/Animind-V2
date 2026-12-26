@@ -61,6 +61,11 @@ test("every picture and icon is there, three for each answer", () => {
   }
 });
 
+test("no picture is used twice in the two sections", () => {
+  const images = [...WALL, ...all.flatMap((one) => one.images)];
+  assert.equal(new Set(images).size, images.length);
+});
+
 test("both sections are named by their heading", () => {
   for (const box of [makeWhatIs(), makeQuestions()]) {
     const [heading] = findAll(box, (part) => part.tag === "h2");
