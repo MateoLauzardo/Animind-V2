@@ -153,3 +153,37 @@ jobs:
       - name: Stop and remove everything
         if: always()
         run: docker compose down -v
+
+  # JOB 3: run the website's tests. They need no services and no installs, only Node
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # Every job gets its own new runner, so the code has to be downloaded again
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      # Install Node 24, the same version as on my own computer
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      # Run the tests, printed in a readable form AND saved in a plain form (tap) that is easy to search
+      # Node also reports success when it finds no tests or skips some, so look at the counts too
+      - name: Run the frontend tests
+        shell: bash
+        run: |
+          node --test \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=tap --test-reporter-destination=frontend-tests.txt \
+            "frontend/tests/*.test.js"
+          if ! grep -q "^# tests [1-9]" frontend-tests.txt; then
+            echo "No frontend tests ran."
+            exit 1
+          fi
+          if ! grep -q "^# skipped 0$" frontend-tests.txt; then
+            echo "Some frontend tests were skipped, but in CI every test must run."
+            exit 1
+          fi
